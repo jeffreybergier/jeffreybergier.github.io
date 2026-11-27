@@ -1259,6 +1259,16 @@
   status: not_been
   tags:
   - 行きたい
+- url: https://tabelog.com/tokyo/A1301/A130103/13285388/
+  dateAdded: "2026-11-28"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1301/A130103/13170716/
+  dateAdded: "2026-11-28"
+  status: not_been
+  tags:
+  - 行きたい
 
 # Not found / needs a manually chosen Tabelog restaurant URL.
 #

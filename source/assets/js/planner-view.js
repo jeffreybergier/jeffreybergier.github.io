@@ -88,7 +88,7 @@ const PlannerView = (() => {
     };
   }
 
-  const slotColumns = [['work_departure', 'Leave for work'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
+  const slotLabels = new Map([['work_departure', 'Leave for work'], ['lunch', 'Lunch'], ['dinner', 'Dinner']]);
   const compactDate = new Intl.DateTimeFormat(undefined, {
     timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric',
   });
@@ -118,12 +118,15 @@ const PlannerView = (() => {
   function renderEventRow(events, node) {
     const row = node('tr', null, 'planner-event-row');
     const cell = node('td');
-    cell.colSpan = slotColumns.length + 1;
+    cell.colSpan = slotLabels.size + 1;
     const list = node('ul', null, 'planner-list planner-day-events');
     for (const event of events) {
       const item = node('li', null, 'planner-day-event');
       const heading = node('div', null, 'planner-item-heading');
-      heading.append(node('span', eventTime(event), 'planner-event-time'), node('strong', event.title),
+      const slot = slotLabels.get(event.kind);
+      if (!slot || event.starts_at_utc) heading.append(node('span', eventTime(event), 'planner-event-time'));
+      if (slot) heading.append(node('span', slot, 'planner-badge'));
+      heading.append(node('strong', event.title),
         node('span', event.confirmed ? 'Confirmed' : 'Prospective', event.confirmed ? 'planner-badge planner-positive' : 'planner-badge'));
       item.append(heading);
       if (event.location) item.append(node('p', event.location, 'planner-meta'));
@@ -137,20 +140,18 @@ const PlannerView = (() => {
 
   function renderDailyPlan(snapshot, today, node) {
     const bySlot = new Map();
-    const ordinary = [];
     for (const event of snapshot.events) {
-      if (event.kind === 'event') ordinary.push(event);
-      else bySlot.set(`${event.date}/${event.kind}`, event);
+      if (slotLabels.has(event.kind)) bySlot.set(`${event.date}/${event.kind}`, event);
     }
     const first = shiftDate(today, -6);
     const last = shiftDate(today, 14);
-    const eventsByDate = groupEvents(ordinary, first);
+    const eventsByDate = groupEvents(snapshot.events, first);
     const panel = node('section', null, 'planner-panel');
     panel.append(node('h2', 'Daily plan'), node('p', 'Japan time (JST)', 'planner-meta'));
     const table = node('table', null, 'planner-days');
     const header = node('thead');
     const headings = node('tr');
-    for (const label of ['Date', ...slotColumns.map(([, label]) => label)]) {
+    for (const label of ['Date', ...slotLabels.values()]) {
       const cell = node('th', label);
       cell.scope = 'col';
       headings.append(cell);
@@ -165,7 +166,7 @@ const PlannerView = (() => {
       const heading = node('th', date === today ? `Today · ${dateLabel}` : dateLabel);
       heading.scope = 'rowgroup';
       row.append(heading);
-      for (const [slot] of slotColumns) {
+      for (const slot of slotLabels.keys()) {
         const plan = bySlot.get(`${date}/${slot}`);
         const cell = node('td', null, date >= today && !plan?.confirmed ? 'planner-slot-warning' : '');
         if (!plan) {

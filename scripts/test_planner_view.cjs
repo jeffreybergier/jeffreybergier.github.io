@@ -184,11 +184,12 @@ const document = { createElement(tag) {
 } };
 const flatten = (node) => [node, ...node.children.flatMap(flatten)];
 
-test('timed slots stay in their column once, and an ordinary start-only event stays below', () => {
+test('saved slots appear in both the audit and the timeline, ordered with ordinary events', () => {
   const output = document.createElement('div');
   const events = [
     { kind: 'dinner', date: '2027-01-03', title: 'Bistro', location: 'Station', notes: 'Window seat', confirmed: 1, starts_at_utc: '2027-01-03T10:00:00Z' },
     { kind: 'event', date: '2027-01-03', title: 'Hair appointment', starts_at_utc: '2027-01-03T09:00:00Z' },
+    { kind: 'lunch', date: '2027-01-03', title: 'Cafeteria', confirmed: 0 },
     { kind: 'event', date: '2027-01-03', title: 'Pick up parcel' },
   ];
   view().renderPlanner(output, { events, todos: [] }, new Date('2027-01-03T04:00:00Z'), document);
@@ -198,11 +199,18 @@ test('timed slots stay in their column once, and an ordinary start-only event st
   const time = date => new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
   assert.ok(flatten(slot).some(n => n.textContent === `${time(events[0].starts_at_utc)} · Bistro`));
   for (const detail of ['Station', 'Window seat']) assert.ok(flatten(slot).some(n => n.textContent === detail));
-  assert.ok(!flatten(scheduled).some(n => n.textContent.includes('Bistro')));
-  for (const value of [time(events[1].starts_at_utc), 'Hair appointment', 'Time not set']) {
-    assert.ok(flatten(scheduled).some(n => n.textContent === value));
-  }
-  assert.ok(!flatten(scheduled).some(n => n.textContent === 'All day'));
+  assert.ok(flatten(today.children[0].children[2]).some(n => n.textContent === 'Cafeteria'));
+  assert.equal(today.children[0].children[1].textContent, 'Not decided');
+  const items = flatten(scheduled).filter(n => n.tag === 'li');
+  assert.deepEqual(items.map(item => flatten(item).find(n => n.tag === 'strong').textContent),
+    ['Hair appointment', 'Bistro', 'Cafeteria', 'Pick up parcel']);
+  const itemText = (index) => flatten(items[index]).map(n => n.textContent);
+  assert.ok(itemText(0).includes(time(events[1].starts_at_utc)));
+  for (const value of [time(events[0].starts_at_utc), 'Dinner', 'Station', 'Window seat']) assert.ok(itemText(1).includes(value));
+  assert.ok(itemText(2).includes('Lunch'));
+  assert.ok(!itemText(2).includes('Time not set'));
+  assert.ok(itemText(3).includes('Time not set'));
+  assert.ok(!flatten(scheduled).some(n => n.textContent === 'Not decided' || n.textContent === 'All day'));
 });
 
 test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot states', () => {

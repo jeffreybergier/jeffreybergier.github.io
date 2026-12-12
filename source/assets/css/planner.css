@@ -19,6 +19,8 @@
 .planner-item-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .5rem; }
 .planner-meta, .planner-notes, .planner-empty { margin: .25rem 0 0; font-size: .9rem; }
 .planner-notes { white-space: pre-wrap; }
+.planner-event-notes { margin-top: .25rem; }
+.planner-event-notes summary { cursor: pointer; }
 .planner-badge { font-size: .75rem; border: 1px solid #777; border-radius: .4rem; padding-inline: .35rem; }
 .planner-positive { border-color: #73a687; }
 .planner-completed { margin-top: .8rem; }

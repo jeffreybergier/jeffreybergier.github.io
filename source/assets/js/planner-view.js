@@ -105,7 +105,7 @@ const PlannerView = (() => {
       if (finalDay.getTime() === midnightUtc(event.date).getTime()) return 'All day';
       return `All day · ${formatDate(event.date)} – ${shortDate.format(finalDay)}`;
     }
-    if (!event.starts_at_utc) return 'Time not set';
+    if (!event.starts_at_utc) return null;
     const start = new Date(event.starts_at_utc);
     if (!event.ends_at_utc) return formatTime.format(start);
     const end = new Date(event.ends_at_utc);
@@ -113,6 +113,26 @@ const PlannerView = (() => {
     const endDay = plannerDay(end);
     if (startDay === endDay) return `${formatTime.format(start)} – ${formatTime.format(end)}`;
     return `${formatDate(startDay)}, ${formatTime.format(start)} – ${formatDate(endDay)}, ${formatTime.format(end)}`;
+  }
+
+  function renderEventNotes(notes, node) {
+    const disclosure = node('details', null, 'planner-event-notes');
+    const content = node('p', null, 'planner-notes');
+    const parts = notes.split(/(https?:\/\/[^\s<>"'、。・]+)/iu);
+    for (const [index, part] of parts.entries()) {
+      if (!part) continue;
+      if (index % 2 && URL.canParse(part)) {
+        const link = node('a', part);
+        link.href = part;
+        link.target = '_blank';
+        link.rel = 'noreferrer noopener';
+        content.append(link);
+      } else {
+        content.append(node('span', part));
+      }
+    }
+    disclosure.append(node('summary', 'Notes'), content);
+    return disclosure;
   }
 
   function renderEventRow(events, node) {
@@ -124,13 +144,14 @@ const PlannerView = (() => {
       const item = node('li', null, 'planner-day-event');
       const heading = node('div', null, 'planner-item-heading');
       const slot = slotLabels.get(event.kind);
-      if (!slot || event.starts_at_utc) heading.append(node('span', eventTime(event), 'planner-event-time'));
+      const time = eventTime(event);
+      if (time) heading.append(node('span', time, 'planner-event-time'));
       if (slot) heading.append(node('span', slot, 'planner-badge'));
       heading.append(node('strong', event.title),
         node('span', event.confirmed ? 'Confirmed' : 'Prospective', event.confirmed ? 'planner-badge planner-positive' : 'planner-badge'));
       item.append(heading);
       if (event.location) item.append(node('p', event.location, 'planner-meta'));
-      if (event.notes) item.append(node('p', event.notes, 'planner-notes'));
+      if (event.notes) item.append(renderEventNotes(event.notes, node));
       list.append(item);
     }
     cell.append(list);
@@ -177,7 +198,7 @@ const PlannerView = (() => {
           else cell.append(node('span', label));
           if (!plan.confirmed) cell.append(node('small', 'Unconfirmed', 'planner-slot-status'));
           if (plan.location) cell.append(node('p', plan.location, 'planner-meta'));
-          if (plan.notes) cell.append(node('p', plan.notes, 'planner-notes'));
+          if (plan.notes) cell.append(renderEventNotes(plan.notes, node));
         }
         row.append(cell);
       }

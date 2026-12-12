@@ -210,8 +210,30 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   for (const value of [time(events[0].starts_at_utc), 'Dinner', 'Station', 'Window seat']) assert.ok(itemText(3).includes(value));
   assert.ok(itemText(0).includes('Lunch'));
   assert.ok(!itemText(0).includes('Time not set'));
-  assert.ok(itemText(1).includes('Time not set'));
-  assert.ok(!flatten(scheduled).some(n => n.textContent === 'Not decided' || n.textContent === 'All day'));
+  assert.equal(flatten(items[1]).some(n => n.className === 'planner-event-time'), false);
+  assert.ok(!flatten(scheduled).some(n => n.textContent === 'Not decided' || n.textContent === 'All day' || n.textContent === 'Time not set'));
+  for (const entry of [slot, items[3]]) {
+    const [disclosure] = flatten(entry).filter(n => n.tag === 'details');
+    assert.equal(Boolean(disclosure?.open), false);
+    assert.equal(disclosure?.children[0].tag, 'summary');
+    assert.equal(disclosure.children[0].textContent, 'Notes');
+    assert.ok(flatten(disclosure).some(n => n.textContent === 'Window seat'));
+  }
+  assert.equal(flatten(items[1]).some(n => n.tag === 'details'), false);
+});
+
+test('calendar notes keep recipe URLs clickable inside the collapsed disclosure', () => {
+  const output = document.createElement('div');
+  const urls = ['https://example.com/daikon', 'https://example.com/onion?size=1&unit=whole'];
+  const events = [{ kind: 'event', date: '2027-01-03', title: 'Make pickles',
+    notes: `大根 ${urls[0]} ・ 玉ねぎ ${urls[1]}\n<script> javascript:alert(1)` }];
+  view().renderPlanner(output, { events, todos: [] }, new Date('2027-01-03T04:00:00Z'), document);
+  const disclosure = flatten(output).find(n => n.tag === 'details');
+  assert.ok(disclosure);
+  assert.equal(Boolean(disclosure.open), false);
+  assert.deepEqual(flatten(disclosure).filter(n => n.tag === 'a').map(n => [n.href, n.textContent]),
+    urls.map(url => [url, url]));
+  assert.equal(flatten(disclosure).some(n => n.tag === 'script'), false);
 });
 
 test('today lunch and the weekend work note appear in both saved-slot views', (t) => {

@@ -1,6 +1,8 @@
 # KumaUsa Planner V2 — Daily plan
 
-After unlock, show a Daily plan above the existing agenda and to-dos. Show the six previous dates, Today, and the next fourteen dates in chronological order, using Japan calendar dates even if the agenda uses a different time zone. Mark Today with a divider and mute the past without hiding its status text.
+After unlock, show one calendar above the to-dos. Show the six previous dates, Today, and the next fourteen dates in chronological order, using Japan calendar dates and times. Mark Today with a divider and mute the past without hiding its status text.
+
+List scheduled events directly below the slots on their date, all-day events first and then timed events by start time. Keep events that already ended today visible on Today. Show a multi-day event once, with its date range, on the first visible date it occupies. Add no event row on a day without events. When there are events starting beyond the default window, **Show later dates** adds those scheduled dates to the same calendar without filling intervening empty dates. Events outside the visible history stay in the database. Do not infer links or deduplicate events by title.
 
 Each date always shows Leave for work, Lunch, and Dinner. A missing slot reads **Not decided**. A saved slot shows its label and, if not confirmed, **Unconfirmed**. Both unresolved states are red for Today and future dates. Confirmed slots use normal text. Examples of confirmed labels include `08:10`, `Day off`, `Provided by work`, a named Coop kit that's been ordered, or a restaurant that's been reserved.
 

@@ -27,39 +27,67 @@ external resource available offline.
 
 ### Update the Encrypted Planner
 
-On refAInery, `~/.local/bin/planner-update` (managed by chezmoi) runs the updater
-as a one-shot user service. It reads the passphrase from 1Password; do not pass
-it on the command line or put it in a file. The planner database is decrypted
-and edited in memory. Only the verified ciphertext replaces the previous file.
+On refAInery, `~/.local/bin/planner-update` (managed by chezmoi) runs the CLI
+through a locked one-shot user service and reads its passphrase from 1Password.
+Never supply credentials on the command line or write a plaintext database.
+Normal operations need **no SQL**. Dates are explicit `YYYY-MM-DD`; all times
+are **24-hour Japan time**. See the [CLI contract](docs/planner-cli-v1.md).
 
 ```sh
-~/.local/bin/planner-update verify
-~/.local/bin/planner-update edit /path/outside/the/repo/edit.sql
-node --test scripts/test_planner*.cjs
+planner-update --help
+planner-update day 2027-01-04
+planner-update slot set 2027-01-04 lunch --title 'そば' --time 14:30 --confirmed
+planner-update slot update 2027-01-04 lunch --time 13:00
+planner-update slot update 2027-01-04 dinner --unconfirmed
+planner-update slot delete 2027-01-04 lunch
+
+planner-update event add 2027-01-04 --title 'Appointment' --time 15:00 --end-time 16:00 --unconfirmed
+planner-update event update 42 --date 2027-01-05 --time 16:00 --end-time 17:00
+planner-update event update 42 --all-day --through 2027-01-07
+planner-update event update 42 --timed --time 10:00 --end-time 11:00
+planner-update event delete 42
+
+planner-update todo list --status open
+planner-update todo add --title 'Buy soba' --due 2027-01-04 --difficulty med
+planner-update todo update 7 --notes 'Shopping list' --clear-due
+planner-update todo complete 7
+planner-update todo reopen 7
+planner-update todo delete 7
 ```
 
-The edit file must contain SQLite statements, not `sqlite3` dot commands or
-transaction controls. Keep it out of the repo and remove it after use if it
-contains private data. After a successful edit, commit only
-`source/assets/data/planner.db.enc` and push to `main` to publish the data. The
-`rotate-demo` command is only for converting the original public fixture; it
-cannot rotate a database that already uses the real passphrase.
+IDs above are fictional: read the day or task list to obtain real IDs. Slot
+kinds are `work_departure`, `lunch`, and `dinner`. `set` creates or updates;
+`update` requires an existing entry. New slots/events require explicit
+`--confirmed` or `--unconfirmed`. Omitted fields remain unchanged, including
+confirmation when only changing a time. Use `--clear-time`, `--clear-end`,
+`--clear-location`, `--clear-notes`, and `--clear-due` to remove optional values.
+If an end exists, removing the start also requires `--clear-end`.
 
-See [V3](docs/planner-v3.md) for unified calendar entries and
-[V1](docs/planner-v1.md) for to-do fields. `scripts/planner_schema.sql` initializes
-V1. Apply `scripts/planner_migrate_v2.sql` then `scripts/planner_migrate_v3.sql`
-once each through `planner-update edit`. `scripts/planner_demo.sql` is a
-fictional V1 seed; run it before migrating a fresh demo database, never on a real planner.
+For overnight events, use `--end-time HH:MM --end-date YYYY-MM-DD`. Moving an
+event's `--date` preserves its local times and duration. All-day `--through` is
+the **inclusive** last date; omit it for a new single-day event. Use explicit
+`--all-day` / `--timed --time HH:MM` to convert types. Tasks default to `med`
+difficulty; allowed values are `low`, `med`, and `hard`. Task lists accept
+`--status all|open|completed` (default `all`).
 
-To add or revise a daily slot, use `planner-update edit` with SQL like this
-(fictional example; use `0` for an unconfirmed plan):
+Commands return JSON. Mutations report `changed` and the verified saved entry;
+errors exit nonzero. Reads, no-ops, and failed changes do not rewrite ciphertext.
+After a successful change, commit only `source/assets/data/planner.db.enc`.
+Pushing `main` publishes the data; a local commit is not a deployment.
 
-```sql
-INSERT INTO events (date, kind, title, confirmed)
-VALUES ('2027-01-04', 'lunch', 'Provided by work', 1)
-ON CONFLICT (date, kind) WHERE kind <> 'event' DO UPDATE SET
-  title = excluded.title, confirmed = excluded.confirmed;
-```
+Advanced maintenance still supports `planner-update verify`,
+`planner-update edit /path/outside/the/repo/edit.sql`, and `rotate-demo`.
+SQL files must contain SQLite statements, not dot commands or transaction
+controls; remove private temporary SQL files after use. `rotate-demo` only
+converts the original public fixture, not an already-private database.
+
+The structured CLI requires schema V3. See [V3](docs/planner-v3.md) and
+[V1](docs/planner-v1.md). For a fresh database, initialize with
+`scripts/planner_schema.sql`, then apply `scripts/planner_migrate_v2.sql` and
+`scripts/planner_migrate_v3.sql` once each via the maintenance updater. The
+fictional `scripts/planner_demo.sql` belongs only in a fresh demo, never a real planner.
+
+Run the regression suite with `node --test scripts/test_planner*.cjs`.
 
 ### Refresh Restaurant Cards
 

@@ -5,25 +5,8 @@ const path = require('node:path');
 const { encryptDatabase, decryptDatabase } = require('./encrypt_planner.js');
 const initSqlJs = require('../source/assets/js/sql-wasm.js');
 
+const { checkDatabase, replaceBlob } = require('./planner_file.js');
 const DEMO = Buffer.from('planner-demo');
-
-function checkDatabase(db) {
-  const rows = db.exec('PRAGMA integrity_check')[0]?.values;
-  if (rows?.length !== 1 || rows[0][0] !== 'ok') {
-    throw new Error('SQLite integrity check failed');
-  }
-}
-
-function replaceBlob(file, blob) {
-  const staging = fs.mkdtempSync(path.join(path.dirname(file), '.planner-'));
-  try {
-    const next = path.join(staging, 'planner.db.enc');
-    fs.writeFileSync(next, blob, { flag: 'wx' });
-    fs.renameSync(next, file);
-  } finally {
-    fs.rmSync(staging, { recursive: true, force: true });
-  }
-}
 
 async function main() {
   const [action, file, sqlFile, ...extra] = process.argv.slice(2);

@@ -19,10 +19,33 @@
 .planner-item-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .5rem; }
 .planner-meta, .planner-notes, .planner-empty { margin: .25rem 0 0; font-size: .9rem; }
 .planner-notes { white-space: pre-wrap; }
-.planner-event-notes { margin-top: .25rem; }
-.planner-event-notes summary { cursor: pointer; }
 .planner-badge { font-size: .75rem; border: 1px solid #777; border-radius: .4rem; padding-inline: .35rem; }
 .planner-positive { border-color: #73a687; }
+button.planner-badge {
+  padding-block: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+button.planner-badge:hover { text-decoration: underline; }
+.planner-days td > .planner-notes-button { display: block; margin-top: .25rem; }
+.planner-notes-dialog {
+  box-sizing: border-box;
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #777;
+  border-radius: .6rem;
+  background: #202020;
+  color: #eee;
+  overflow-wrap: anywhere;
+}
+.planner-notes-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.planner-notes-dialog h3 { margin: 0 0 .5rem; }
+.planner-notes-close { margin-top: .75rem; }
 .planner-completed { margin-top: .8rem; }
 .planner-completed summary { cursor: pointer; margin-bottom: .35rem; }
 

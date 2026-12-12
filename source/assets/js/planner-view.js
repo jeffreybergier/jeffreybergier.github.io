@@ -115,10 +115,15 @@ const PlannerView = (() => {
     return `${formatDate(startDay)}, ${formatTime.format(start)} – ${formatDate(endDay)}, ${formatTime.format(end)}`;
   }
 
-  function renderEventNotes(notes, node) {
-    const disclosure = node('details', null, 'planner-event-notes');
+  function appendEventNotes(event, node, triggerParent, dialogParent = triggerParent) {
+    if (!event.notes) return;
+    const button = node('button', 'Notes', 'planner-badge planner-notes-button');
+    button.type = 'button';
+    button.setAttribute('aria-haspopup', 'dialog');
+    const dialog = node('dialog', null, 'planner-notes-dialog');
+    dialog.setAttribute('aria-label', `Notes for ${event.title}`);
     const content = node('p', null, 'planner-notes');
-    const parts = notes.split(/(https?:\/\/[^\s<>"'、。・]+)/iu);
+    const parts = event.notes.split(/(https?:\/\/[^\s<>"'、。・]+)/iu);
     for (const [index, part] of parts.entries()) {
       if (!part) continue;
       if (index % 2 && URL.canParse(part)) {
@@ -131,8 +136,14 @@ const PlannerView = (() => {
         content.append(node('span', part));
       }
     }
-    disclosure.append(node('summary', 'Notes'), content);
-    return disclosure;
+    const close = node('button', 'Close', 'planner-badge planner-notes-close');
+    close.type = 'button';
+    close.autofocus = true;
+    close.addEventListener('click', () => dialog.close());
+    button.addEventListener('click', () => dialog.showModal());
+    dialog.append(node('h3', event.title), content, close);
+    triggerParent.append(button);
+    dialogParent.append(dialog);
   }
 
   function renderEventRow(events, node) {
@@ -151,7 +162,7 @@ const PlannerView = (() => {
         node('span', event.confirmed ? 'Confirmed' : 'Prospective', event.confirmed ? 'planner-badge planner-positive' : 'planner-badge'));
       item.append(heading);
       if (event.location) item.append(node('p', event.location, 'planner-meta'));
-      if (event.notes) item.append(renderEventNotes(event.notes, node));
+      appendEventNotes(event, node, heading, item);
       list.append(item);
     }
     cell.append(list);
@@ -198,7 +209,7 @@ const PlannerView = (() => {
           else cell.append(node('span', label));
           if (!plan.confirmed) cell.append(node('small', 'Unconfirmed', 'planner-slot-status'));
           if (plan.location) cell.append(node('p', plan.location, 'planner-meta'));
-          if (plan.notes) cell.append(renderEventNotes(plan.notes, node));
+          appendEventNotes(plan, node, cell);
         }
         row.append(cell);
       }

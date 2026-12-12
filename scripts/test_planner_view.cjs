@@ -181,6 +181,9 @@ test('to-dos stay in due-date order regardless of difficulty', () => {
 const document = { createElement(tag) {
   return { tag, textContent: '', className: '', children: [], append(...nodes) { this.children.push(...nodes); },
     addEventListener(type, handler) { this[`on${type}`] = handler; }, focus() { this.focused = true; },
+    setAttribute(name, value) { (this.attributes ??= {})[name] = value; },
+    showModal() { assert.equal(tag, 'dialog'); this.open = true; },
+    close() { assert.equal(tag, 'dialog'); this.open = false; },
     set innerHTML(_) { throw new Error('Do not render database values as markup'); } };
 } };
 const flatten = (node) => [node, ...node.children.flatMap(flatten)];
@@ -213,27 +216,35 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   assert.equal(flatten(items[1]).some(n => n.className === 'planner-event-time'), false);
   assert.ok(!flatten(scheduled).some(n => n.textContent === 'Not decided' || n.textContent === 'All day' || n.textContent === 'Time not set'));
   for (const entry of [slot, items[3]]) {
-    const [disclosure] = flatten(entry).filter(n => n.tag === 'details');
-    assert.equal(Boolean(disclosure?.open), false);
-    assert.equal(disclosure?.children[0].tag, 'summary');
-    assert.equal(disclosure.children[0].textContent, 'Notes');
-    assert.ok(flatten(disclosure).some(n => n.textContent === 'Window seat'));
+    const button = flatten(entry).find(n => n.tag === 'button' && n.textContent === 'Notes');
+    const dialog = flatten(entry).find(n => n.tag === 'dialog');
+    assert.ok(button?.className.split(' ').includes('planner-badge'));
+    assert.equal(button.attributes['aria-haspopup'], 'dialog');
+    assert.equal(dialog.attributes['aria-label'], 'Notes for Bistro');
+    assert.equal(Boolean(dialog.open), false);
+    button.onclick();
+    assert.equal(dialog.open, true);
+    assert.ok(flatten(dialog).some(n => n.textContent === 'Window seat'));
+    const close = flatten(dialog).find(n => n.tag === 'button' && n.textContent === 'Close');
+    close.onclick();
+    assert.equal(dialog.open, false);
   }
-  assert.equal(flatten(items[1]).some(n => n.tag === 'details'), false);
+  assert.ok(items[3].children[0].children.some(n => n.tag === 'button' && n.textContent === 'Notes'));
+  assert.equal(flatten(items[1]).some(n => n.tag === 'button' || n.tag === 'dialog'), false);
 });
 
-test('calendar notes keep recipe URLs clickable inside the collapsed disclosure', () => {
+test('calendar notes keep recipe URLs clickable inside the modal', () => {
   const output = document.createElement('div');
   const urls = ['https://example.com/daikon', 'https://example.com/onion?size=1&unit=whole'];
   const events = [{ kind: 'event', date: '2027-01-03', title: 'Make pickles',
     notes: `大根 ${urls[0]} ・ 玉ねぎ ${urls[1]}\n<script> javascript:alert(1)` }];
   view().renderPlanner(output, { events, todos: [] }, new Date('2027-01-03T04:00:00Z'), document);
-  const disclosure = flatten(output).find(n => n.tag === 'details');
-  assert.ok(disclosure);
-  assert.equal(Boolean(disclosure.open), false);
-  assert.deepEqual(flatten(disclosure).filter(n => n.tag === 'a').map(n => [n.href, n.textContent]),
+  const dialog = flatten(output).find(n => n.tag === 'dialog');
+  assert.ok(dialog);
+  assert.equal(Boolean(dialog.open), false);
+  assert.deepEqual(flatten(dialog).filter(n => n.tag === 'a').map(n => [n.href, n.textContent]),
     urls.map(url => [url, url]));
-  assert.equal(flatten(disclosure).some(n => n.tag === 'script'), false);
+  assert.equal(flatten(dialog).some(n => n.tag === 'script'), false);
 });
 
 test('today lunch and the weekend work note appear in both saved-slot views', (t) => {
@@ -340,7 +351,7 @@ test('calendar inlines events on their dates, preserves task labels, and renders
   const jstTime = date => new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
   assert.ok(eventText.includes(`${jstTime('2027-01-03T00:00:00Z')} – ${jstTime('2027-01-03T01:00:00Z')}`));
   for (const value of ['Prospective', 'Clinic', 'Bring ID']) assert.ok(eventText.includes(value));
-  assert.equal(flatten(calendar).some(n => n.tag === 'img' || n.tag === 'button'), false);
+  assert.equal(flatten(calendar).some(n => n.tag === 'img'), false);
   const taskText = flatten(tasks).map(n => n.textContent);
   for (const value of ['Hard', 'Low', 'Completed (1)']) assert.ok(taskText.includes(value));
   assert.ok(taskText.some(value => value.startsWith('Overdue · ')));

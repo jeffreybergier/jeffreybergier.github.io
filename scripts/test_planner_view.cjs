@@ -1,0 +1,156 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { before, test } = require('node:test');
+const initSqlJs = require('../source/assets/js/sql-wasm.js');
+
+let SQL;
+before(async () => {
+  SQL = await initSqlJs({ wasmBinary: fs.readFileSync(path.join(__dirname, '../source/assets/js/sql-wasm.wasm')) });
+});
+
+function database(t) {
+  const db = new SQL.Database();
+  t.after(() => db.close());
+  db.run(fs.readFileSync(path.join(__dirname, 'planner_schema.sql'), 'utf8'));
+  return db;
+}
+
+function rows(db, query) {
+  return db.exec(query)[0]?.values ?? [];
+}
+
+test('schema accepts exactly one valid event range', (t) => {
+  const db = database(t);
+  db.run("INSERT INTO events(title, start_date, end_date_exclusive) VALUES ('All day', '2027-01-01', '2027-01-02')");
+  db.run("INSERT INTO events(title, starts_at_utc, ends_at_utc) VALUES ('Timed', '2027-01-02T23:00:00Z', '2027-01-03T01:00:00Z')");
+  for (const values of [
+    "'No dates', NULL, NULL, NULL, NULL",
+    "'Half a range', '2027-01-01', NULL, NULL, NULL",
+    "'Mixed', '2027-01-01', '2027-01-02', '2027-01-01T01:00:00Z', '2027-01-01T02:00:00Z'",
+    "'Same-day end', '2027-01-01', '2027-01-01', NULL, NULL",
+    "'Invalid date', '2027-02-29', '2027-03-01', NULL, NULL",
+    "'Invalid timestamp', NULL, NULL, '2027-02-30T01:00:00Z', '2027-03-01T00:00:00Z'",
+    "'Reversed', NULL, NULL, '2027-01-02T02:00:00Z', '2027-01-02T01:00:00Z'",
+    "'   ', '2027-01-01', '2027-01-02', NULL, NULL",
+  ]) assert.throws(() => db.run(`INSERT INTO events(title, start_date, end_date_exclusive, starts_at_utc, ends_at_utc) VALUES (${values})`));
+  assert.deepEqual(rows(db, 'PRAGMA user_version'), [[1]]);
+  assert.deepEqual(rows(db, 'SELECT confirmed FROM events ORDER BY id'), [[0], [0]]);
+  db.run('UPDATE events SET confirmed = 1 WHERE id = 2');
+  assert.throws(() => db.run('UPDATE events SET confirmed = 2'));
+  assert.throws(() => db.run('UPDATE events SET confirmed = NULL'));
+  assert.deepEqual(rows(db, 'SELECT confirmed FROM events ORDER BY id'), [[0], [1]]);
+});
+
+test('to-dos default to med and reject invalid difficulty and dates', (t) => {
+  const db = database(t);
+  db.run("INSERT INTO todos(title) VALUES ('Default'); INSERT INTO todos(title, difficulty) VALUES ('Easy', 'low'), ('Hard', 'hard')");
+  assert.deepEqual(rows(db, 'SELECT difficulty FROM todos ORDER BY id'), [['med'], ['low'], ['hard']]);
+  assert.throws(() => db.run("INSERT INTO todos(title, difficulty) VALUES ('Invalid', 'high')"));
+  assert.throws(() => db.run("INSERT INTO todos(title, due_date) VALUES ('Invalid', '2027-13-01')"));
+  assert.throws(() => db.run("INSERT INTO todos(title) VALUES ('   ')"));
+});
+
+test('both tables stamp creation and refresh only the update time on edits', (t) => {
+  const db = database(t);
+  db.run("INSERT INTO events(title, start_date, end_date_exclusive) VALUES ('Event', '2027-01-01', '2027-01-02'); INSERT INTO todos(title) VALUES ('Task')");
+  for (const table of ['events', 'todos']) {
+    const [[created, updated]] = rows(db, `SELECT created_at_utc, updated_at_utc FROM ${table}`);
+    assert.match(created, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+    assert.equal(created, updated);
+    db.run(`UPDATE ${table} SET updated_at_utc = '2000-01-01T00:00:00Z'`);
+    if (table === 'todos') db.run("UPDATE todos SET completed_at_utc = '2027-01-01T00:00:00Z'");
+    else db.run('UPDATE events SET confirmed = 1');
+    const [[nextCreated, nextUpdated]] = rows(db, `SELECT created_at_utc, updated_at_utc FROM ${table}`);
+    assert.equal(nextCreated, created);
+    assert.ok(nextUpdated >= created);
+  }
+});
+
+test('fictional seed covers both event types and task states', (t) => {
+  const db = database(t);
+  db.run(fs.readFileSync(path.join(__dirname, 'planner_demo.sql'), 'utf8'));
+  assert.deepEqual(rows(db, 'SELECT DISTINCT start_date IS NULL FROM events ORDER BY 1'), [[0], [1]]);
+  assert.deepEqual(rows(db, 'SELECT DISTINCT confirmed FROM events ORDER BY 1'), [[0], [1]]);
+  assert.deepEqual(rows(db, 'SELECT DISTINCT completed_at_utc IS NULL FROM todos ORDER BY 1'), [[0], [1]]);
+  assert.deepEqual(rows(db, 'SELECT DISTINCT difficulty FROM todos ORDER BY 1'), [['hard'], ['low'], ['med']]);
+});
+
+const view = () => require('../source/assets/js/planner-view.js');
+
+test('reader projects only planner fields and distinguishes empty from unsupported', (t) => {
+  const db = database(t);
+  assert.deepEqual(view().readPlanner(db), { events: [], todos: [] });
+  db.run("CREATE TABLE unrelated(secret TEXT); INSERT INTO unrelated VALUES ('not for display'); INSERT INTO todos(title) VALUES ('A task')");
+  const result = view().readPlanner(db);
+  assert.deepEqual(result.todos, [{ id: 1, title: 'A task', notes: null, due_date: null, completed_at_utc: null, difficulty: 'med' }]);
+  db.run('DROP TABLE events');
+  assert.throws(() => view().readPlanner(db), /schema.*updated/i);
+  db.run('PRAGMA user_version = 2');
+  assert.throws(() => view().readPlanner(db), /schema.*updated/i);
+});
+
+test('agenda groups timed events in the viewer zone but does not shift all-day ranges', () => {
+  const { groupEvents } = view();
+  const events = [
+    { id: 1, title: 'Ends today (exclusive)', start_date: '2027-01-01', end_date_exclusive: '2027-01-03' },
+    { id: 2, title: 'Ongoing festival', start_date: '2027-01-02', end_date_exclusive: '2027-01-05' },
+    { id: 3, title: 'UTC crosses local midnight', starts_at_utc: '2027-01-03T15:30:00Z', ends_at_utc: '2027-01-03T16:00:00Z' },
+    { id: 4, title: 'All day tomorrow', start_date: '2027-01-04', end_date_exclusive: '2027-01-05' },
+    { id: 5, title: 'Already ended', starts_at_utc: '2027-01-03T00:00:00Z', ends_at_utc: '2027-01-03T01:00:00Z' },
+    { id: 6, title: 'Next morning', starts_at_utc: '2027-01-03T23:00:00Z', ends_at_utc: '2027-01-04T00:00:00Z' },
+  ];
+  const groups = groupEvents(events, new Date('2027-01-03T10:00:00Z'), 'Asia/Tokyo');
+  assert.deepEqual(groups.map(([date, entries]) => [date, entries.map(e => e.id)]), [
+    ['2027-01-03', [2]], ['2027-01-04', [4, 3, 6]],
+  ]);
+});
+
+test('to-dos stay in due-date order regardless of difficulty', () => {
+  const tasks = [
+    { id: 1, due_date: null, difficulty: 'low' },
+    { id: 2, due_date: '2027-01-04', difficulty: 'low' },
+    { id: 3, due_date: '2027-01-01', difficulty: 'hard' },
+    { id: 4, due_date: '2027-01-01', completed_at_utc: '2027-01-02T00:00:00Z' },
+    { id: 5, due_date: null, completed_at_utc: '2027-01-03T00:00:00Z' },
+  ];
+  const { open, completed } = view().sortTodos(tasks);
+  assert.deepEqual(open.map(t => t.id), [3, 2, 1]);
+  assert.deepEqual(completed.map(t => t.id), [5, 4]);
+});
+
+test('agenda shows confirmation, tasks show difficulty, and database text is not markup', () => {
+  // Minimal DOM double: setting innerHTML is intentionally unsupported.
+  const document = { createElement(tag) {
+    return { tag, textContent: '', className: '', children: [], append(...nodes) { this.children.push(...nodes); },
+      set innerHTML(_) { throw new Error('Do not render database values as markup'); } };
+  } };
+  const output = document.createElement('div');
+  const events = [
+    { id: 1, title: '<img src=x>', confirmed: 0, start_date: '2027-01-03', end_date_exclusive: '2027-01-04' },
+    { id: 2, title: 'Booked', confirmed: 1, start_date: '2027-01-03', end_date_exclusive: '2027-01-05' },
+  ];
+  const todos = [
+    { id: 1, title: 'Overdue', difficulty: 'hard', due_date: '2027-01-02' },
+    { id: 2, title: 'Done', difficulty: 'low', completed_at_utc: '2027-01-02T00:00:00Z' },
+  ];
+  view().renderPlanner(output, { events, todos }, new Date('2027-01-03T04:00:00Z'), 'UTC', document);
+  const flatten = (node) => [node, ...node.children.flatMap(flatten)];
+  const nodes = flatten(output);
+  const text = nodes.map(x => x.textContent);
+  const badges = nodes.filter(x => x.className === 'planner-item-heading')
+    .map(x => x.children.map(label => label.textContent));
+  assert.deepEqual(badges, [['<img src=x>', 'Prospective'], ['Booked', 'Confirmed'], ['Overdue', 'Hard'], ['Done', 'Low']]);
+  assert.ok(text.includes('Completed (1)'));
+  assert.ok(text.some(value => value.startsWith('Overdue · ')));
+  assert.equal(nodes.some(x => x.tag === 'img'), false);
+  assert.equal(nodes.find(x => x.tag === 'details').open, undefined);
+
+  const empty = document.createElement('div');
+  view().renderPlanner(empty, { events: [], todos: [] }, new Date('2027-01-03T04:00:00Z'), 'UTC', document);
+  const emptyText = flatten(empty).map(x => x.textContent);
+  assert.ok(emptyText.includes('No upcoming events.'));
+  assert.ok(emptyText.includes('No open to-dos.'));
+});

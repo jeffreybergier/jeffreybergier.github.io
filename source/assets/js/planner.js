@@ -56,41 +56,6 @@
 
   let sqlModule = null;
 
-  function render(sqliteDb) {
-    output.textContent = '';
-    const tables = sqliteDb.exec(
-      "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
-    );
-    if (!tables.length) {
-      output.textContent = 'Database opened, but it has no tables.';
-      return;
-    }
-    for (const table of tables[0].values) {
-      const name = table[0];
-      const rows = sqliteDb.exec(
-        'SELECT * FROM "' + name.replace(/"/g, '""') + '"'
-      );
-      const section = document.createElement('section');
-      const h2 = document.createElement('h2');
-      h2.textContent = name;
-      section.appendChild(h2);
-      const ul = document.createElement('ul');
-      if (rows.length) {
-        for (const row of rows[0].values) {
-          const li = document.createElement('li');
-          li.textContent = row.map((v) => String(v)).join(' | ');
-          ul.appendChild(li);
-        }
-      } else {
-        const li = document.createElement('li');
-        li.textContent = '(no rows)';
-        ul.appendChild(li);
-      }
-      section.appendChild(ul);
-      output.appendChild(section);
-    }
-  }
-
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const passphrase = input.value;
@@ -114,10 +79,16 @@
         });
       }
       const db = new sqlModule.Database(plain);
+      try {
+        PlannerView.renderPlanner(output, PlannerView.readPlanner(db));
+      } finally {
+        db.close();
+      }
+      input.value = '';
+      form.hidden = true;
       setStatus('Unlocked.');
-      render(db);
-      db.close();
     } catch (err) {
+      output.textContent = '';
       const authFailure = err && err.name === 'OperationError';
       setStatus(authFailure ? 'Incorrect passphrase or damaged file.' : 'Error: ' + err.message);
       input.disabled = false;

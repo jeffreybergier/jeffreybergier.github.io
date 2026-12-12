@@ -35,7 +35,7 @@ and edited in memory. Only the verified ciphertext replaces the previous file.
 ```sh
 ~/.local/bin/planner-update verify
 ~/.local/bin/planner-update edit /path/outside/the/repo/edit.sql
-node --test scripts/test_planner.cjs
+node --test scripts/test_planner*.cjs
 ```
 
 The edit file must contain SQLite statements, not `sqlite3` dot commands or
@@ -44,6 +44,10 @@ contains private data. After a successful edit, commit only
 `source/assets/data/planner.db.enc` and push to `main` to publish the data. The
 `rotate-demo` command is only for converting the original public fixture; it
 cannot rotate a database that already uses the real passphrase.
+
+See [the V1 planner schema](docs/planner-v1.md) for event and to-do fields.
+`scripts/planner_schema.sql` initializes a new schema; `scripts/planner_demo.sql`
+adds fictional data for previews. Do not run the demo seed on a real planner.
 
 ### Refresh Restaurant Cards
 

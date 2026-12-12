@@ -4,6 +4,8 @@ title: Planner
 exclude: true
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/planner.css' | relative_url }}">
+
 <p>Enter your passphrase to unlock the planner. This page downloads the encrypted
 SQLite database and decrypts and reads it in your browser; it does not send the
 passphrase to the server.</p>
@@ -15,7 +17,7 @@ passphrase to the server.</p>
 </form>
 
 <p id="planner-status" role="status">Locked.</p>
-<div id="planner-output"></div>
+<div id="planner-output" class="planner-grid"></div>
 
 <script>
 window.PLANNER_CONFIG = {
@@ -24,4 +26,5 @@ window.PLANNER_CONFIG = {
 };
 </script>
 <script src="{{ '/assets/js/sql-wasm.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/planner-view.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/planner.js' | relative_url }}" defer></script>

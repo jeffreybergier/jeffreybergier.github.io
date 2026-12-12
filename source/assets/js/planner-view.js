@@ -15,12 +15,14 @@ const PlannerView = (() => {
 
   function readPlanner(db) {
     const unsupported = 'Unsupported planner schema. Refresh the page or ask for an updated planner export.';
-    if (select(db, 'PRAGMA user_version')[0]?.user_version !== 1) throw new Error(unsupported);
+    const version = select(db, 'PRAGMA user_version')[0]?.user_version;
+    if (version !== 1 && version !== 2) throw new Error(unsupported);
     try {
       return {
         events: select(db, `SELECT id, title, location, notes, confirmed, starts_at_utc, ends_at_utc,
           start_date, end_date_exclusive FROM events`),
         todos: select(db, 'SELECT id, title, notes, due_date, completed_at_utc, difficulty FROM todos'),
+        dailySlots: version === 2 ? select(db, 'SELECT date, slot, label, confirmed FROM daily_slots') : [],
       };
     } catch {
       throw new Error(unsupported);
@@ -83,6 +85,52 @@ const PlannerView = (() => {
       completed: todos.filter(t => t.completed_at_utc).sort((a, b) =>
         compare(b.completed_at_utc, a.completed_at_utc) || a.id - b.id),
     };
+  }
+
+  const slotColumns = [['work_departure', 'Leave for work'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
+  const plannerDay = localDateKey('Asia/Tokyo');
+  const compactDate = new Intl.DateTimeFormat(undefined, {
+    timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric',
+  });
+
+  function renderDailyPlan(slots, now, node) {
+    const bySlot = new Map(slots.map(entry => [`${entry.date}/${entry.slot}`, entry]));
+    const panel = node('section', null, 'planner-panel planner-daily');
+    panel.append(node('h2', 'Daily plan'), node('p', 'Japan time (JST)', 'planner-meta'));
+    const table = node('table', null, 'planner-days');
+    const header = node('thead');
+    const headings = node('tr');
+    for (const label of ['Date', ...slotColumns.map(([, label]) => label)]) {
+      const cell = node('th', label);
+      cell.scope = 'col';
+      headings.append(cell);
+    }
+    header.append(headings);
+
+    const body = node('tbody');
+    const day = midnightUtc(plannerDay(now));
+    day.setUTCDate(day.getUTCDate() - 6);
+    for (let offset = -6; offset <= 14; offset++, day.setUTCDate(day.getUTCDate() + 1)) {
+      const date = day.toISOString().slice(0, 10);
+      const row = node('tr', null, offset < 0 ? 'planner-day-past' : offset === 0 ? 'planner-day-today' : '');
+      const heading = node('th', `${offset === 0 ? 'Today · ' : ''}${compactDate.format(day)}`);
+      heading.scope = 'row';
+      row.append(heading);
+      for (const [slot] of slotColumns) {
+        const plan = bySlot.get(`${date}/${slot}`);
+        const cell = node('td', null, offset >= 0 && !plan?.confirmed ? 'planner-slot-warning' : '');
+        if (plan && !plan.confirmed) {
+          cell.append(node('span', plan.label), node('small', 'Unconfirmed', 'planner-slot-status'));
+        } else {
+          cell.textContent = plan?.label ?? 'Not decided';
+        }
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    table.append(header, body);
+    panel.append(table);
+    return panel;
   }
 
   function renderPlanner(output, snapshot, now = new Date(),
@@ -165,7 +213,7 @@ const PlannerView = (() => {
       tasks.append(details);
     }
     output.textContent = '';
-    output.append(agenda, tasks);
+    output.append(renderDailyPlan(snapshot.dailySlots, now, node), agenda, tasks);
   }
 
   return { readPlanner, groupEvents, sortTodos, renderPlanner };

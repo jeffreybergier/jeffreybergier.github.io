@@ -83,13 +83,38 @@ const view = () => require('../source/assets/js/planner-view.js');
 
 test('reader projects only planner fields and distinguishes empty from unsupported', (t) => {
   const db = database(t);
-  assert.deepEqual(view().readPlanner(db), { events: [], todos: [] });
+  assert.deepEqual(view().readPlanner(db), { events: [], todos: [], dailySlots: [] });
   db.run("CREATE TABLE unrelated(secret TEXT); INSERT INTO unrelated VALUES ('not for display'); INSERT INTO todos(title) VALUES ('A task')");
   const result = view().readPlanner(db);
   assert.deepEqual(result.todos, [{ id: 1, title: 'A task', notes: null, due_date: null, completed_at_utc: null, difficulty: 'med' }]);
   db.run('DROP TABLE events');
   assert.throws(() => view().readPlanner(db), /schema.*updated/i);
-  db.run('PRAGMA user_version = 2');
+  db.run('PRAGMA user_version = 99');
+  assert.throws(() => view().readPlanner(db), /schema.*updated/i);
+});
+
+test('V2 migration preserves events and tasks and validates daily slots', (t) => {
+  const db = database(t);
+  db.run("INSERT INTO events(title, start_date, end_date_exclusive) VALUES ('Event', '2027-01-01', '2027-01-02'); INSERT INTO todos(title) VALUES ('Task')");
+  const before = view().readPlanner(db);
+  db.run(fs.readFileSync(path.join(__dirname, 'planner_migrate_v2.sql'), 'utf8'));
+  assert.deepEqual(rows(db, 'PRAGMA user_version'), [[2]]);
+  assert.deepEqual(view().readPlanner(db), before);
+  db.run("INSERT INTO daily_slots(date, slot, label) VALUES ('2027-01-01', 'lunch', 'Provided by work')");
+  db.run("INSERT INTO daily_slots VALUES ('2027-01-01', 'dinner', 'Reserved bistro', 1)");
+  for (const values of [
+    "'2027-01-01', 'lunch', 'Duplicate', 0",
+    "'2027-02-29', 'lunch', 'Impossible day', 0",
+    "NULL, 'lunch', 'Missing date', 0",
+    "'2027-01-02', 'breakfast', 'Wrong slot', 0",
+    "'2027-01-02', 'lunch', '  ' || char(9), 0",
+    "'2027-01-02', 'dinner', 'Invalid confirmation', 2",
+  ]) assert.throws(() => db.run(`INSERT INTO daily_slots VALUES (${values})`));
+  assert.deepEqual(view().readPlanner(db).dailySlots.sort((a, b) => a.confirmed - b.confirmed), [
+    { date: '2027-01-01', slot: 'lunch', label: 'Provided by work', confirmed: 0 },
+    { date: '2027-01-01', slot: 'dinner', label: 'Reserved bistro', confirmed: 1 },
+  ]);
+  db.run('DROP TABLE daily_slots');
   assert.throws(() => view().readPlanner(db), /schema.*updated/i);
 });
 
@@ -129,12 +154,50 @@ test('to-dos stay in due-date order regardless of difficulty', () => {
   assert.deepEqual(completed.map(t => t.id), [5, 4]);
 });
 
+// Minimal DOM double: setting innerHTML is intentionally unsupported.
+const document = { createElement(tag) {
+  return { tag, textContent: '', className: '', children: [], append(...nodes) { this.children.push(...nodes); },
+    set innerHTML(_) { throw new Error('Do not render database values as markup'); } };
+} };
+const flatten = (node) => [node, ...node.children.flatMap(flatten)];
+
+test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot states', () => {
+  const output = document.createElement('div');
+  const dailySlots = [
+    { date: '2026-12-26', slot: 'dinner', label: 'First visible dinner', confirmed: 0 },
+    { date: '2027-01-01', slot: 'work_departure', label: '08:10', confirmed: 1 },
+    { date: '2027-01-01', slot: 'dinner', label: '<b>Coop kit</b>', confirmed: 0 },
+    { date: '2027-01-15', slot: 'lunch', label: 'Provided by work', confirmed: 1 },
+    { date: '2027-01-16', slot: 'dinner', label: 'Outside window', confirmed: 1 },
+  ];
+  view().renderPlanner(output, { events: [], todos: [], dailySlots },
+    new Date('2026-12-31T15:00:00Z'), 'America/Los_Angeles', document);
+  const daily = output.children[0];
+  const header = flatten(daily).find(n => n.tag === 'thead').children[0];
+  assert.deepEqual(header.children.map(n => n.textContent), ['Date', 'Leave for work', 'Lunch', 'Dinner']);
+  const days = flatten(daily).find(n => n.tag === 'tbody').children;
+  assert.equal(days.length, 21);
+  assert.equal(days.filter(n => n.className === 'planner-day-past').length, 6);
+  assert.equal(days[5].className, 'planner-day-past');
+  assert.equal(days[6].className, 'planner-day-today');
+  assert.match(days[6].children[0].textContent, /^Today · /);
+  assert.deepEqual(days.map(n => n.children.length), Array(21).fill(4));
+  assert.deepEqual(days[0].children[3].children.map(n => n.textContent), ['First visible dinner', 'Unconfirmed']);
+  assert.equal(days[0].children[3].className, '');
+  assert.ok(flatten(days[5]).some(n => n.textContent === 'Not decided'));
+  assert.equal(flatten(days[5]).some(n => n.className === 'planner-slot-warning'), false);
+  assert.equal(days[20].children[2].textContent, 'Provided by work');
+  const [, work, lunch, dinner] = days[6].children;
+  assert.equal(work.textContent, '08:10');
+  assert.equal(work.className, '');
+  assert.equal(lunch.textContent, 'Not decided');
+  assert.equal(lunch.className, 'planner-slot-warning');
+  assert.equal(dinner.className, 'planner-slot-warning');
+  assert.deepEqual(dinner.children.map(n => n.textContent), ['<b>Coop kit</b>', 'Unconfirmed']);
+  assert.equal(flatten(daily).some(n => n.textContent === 'Outside window'), false);
+});
+
 test('agenda shows confirmation, tasks show difficulty, and database text is not markup', () => {
-  // Minimal DOM double: setting innerHTML is intentionally unsupported.
-  const document = { createElement(tag) {
-    return { tag, textContent: '', className: '', children: [], append(...nodes) { this.children.push(...nodes); },
-      set innerHTML(_) { throw new Error('Do not render database values as markup'); } };
-  } };
   const output = document.createElement('div');
   const events = [
     { id: 1, title: '<img src=x>', confirmed: 0, start_date: '2027-01-03', end_date_exclusive: '2027-01-04' },
@@ -145,8 +208,7 @@ test('agenda shows confirmation, tasks show difficulty, and database text is not
     { id: 1, title: 'Overdue', difficulty: 'hard', due_date: '2027-01-02' },
     { id: 2, title: 'Done', difficulty: 'low', completed_at_utc: '2027-01-02T00:00:00Z' },
   ];
-  view().renderPlanner(output, { events, todos }, new Date('2027-01-03T04:00:00Z'), 'UTC', document);
-  const flatten = (node) => [node, ...node.children.flatMap(flatten)];
+  view().renderPlanner(output, { events, todos, dailySlots: [] }, new Date('2027-01-03T04:00:00Z'), 'UTC', document);
   const nodes = flatten(output);
   const text = nodes.map(x => x.textContent);
   const badges = nodes.filter(x => x.className === 'planner-item-heading')
@@ -155,13 +217,13 @@ test('agenda shows confirmation, tasks show difficulty, and database text is not
   assert.ok(text.includes('Completed (1)'));
   assert.ok(text.some(value => value.startsWith('Overdue · ')));
   assert.equal(nodes.some(x => x.tag === 'img'), false);
-  const eventDetails = flatten(output.children[0]).find(x => x.tag === 'details');
+  const eventDetails = flatten(output.children[1]).find(x => x.tag === 'details');
   assert.equal(eventDetails.children[0].textContent, 'Completed events (1)');
   assert.equal(eventDetails.open, undefined);
   assert.ok(flatten(eventDetails).some(x => x.textContent === 'Past idea'));
 
   const empty = document.createElement('div');
-  view().renderPlanner(empty, { events: [], todos: [] }, new Date('2027-01-03T04:00:00Z'), 'UTC', document);
+  view().renderPlanner(empty, { events: [], todos: [], dailySlots: [] }, new Date('2027-01-03T04:00:00Z'), 'UTC', document);
   const emptyText = flatten(empty).map(x => x.textContent);
   assert.ok(emptyText.includes('No upcoming events.'));
   assert.ok(emptyText.includes('No open to-dos.'));

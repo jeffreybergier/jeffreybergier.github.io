@@ -25,6 +25,26 @@
 .planner-completed { margin-top: .8rem; }
 .planner-completed summary { cursor: pointer; margin-bottom: .35rem; }
 
+.planner-daily { grid-column: 1 / -1; }
+.planner-days {
+  table-layout: fixed;
+  width: 100%;
+  margin: .65rem 0 0;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+.planner-days th, .planner-days td {
+  padding: .4rem .5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.planner-days .planner-day-past { color: #aaa; }
+.planner-days .planner-day-today > * { border-top: 3px solid #aaa; }
+.planner-days .planner-slot-warning { color: #ff9696; }
+.planner-slot-status { display: block; }
+
 @media (max-width: 42rem) {
   .planner-grid:not(:empty) { grid-template-columns: minmax(0, 1fr); }
+  .planner-days { font-size: .8rem; }
+  .planner-days th, .planner-days td { padding-inline: .25rem; }
 }

@@ -213,6 +213,48 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   assert.ok(!flatten(scheduled).some(n => n.textContent === 'Not decided' || n.textContent === 'All day'));
 });
 
+test('today lunch and the weekend work note appear in both saved-slot views', (t) => {
+  const db = database(t);
+  db.run(fs.readFileSync(path.join(__dirname, 'planner_migrate_v2.sql'), 'utf8'));
+  db.run(fs.readFileSync(path.join(__dirname, 'planner_migrate_v3.sql'), 'utf8'));
+  db.run("INSERT INTO events (date, kind, title, starts_at_utc, confirmed) VALUES ('2026-12-12', 'lunch', 'そば', '2026-12-12T13:00:00Z', 1)");
+  db.run("INSERT INTO events (date, kind, title, confirmed) VALUES ('2026-12-12', 'work_departure', 'Weekend — no work today', 1)");
+  const events = view().readPlanner(db).events;
+  const output = document.createElement('div');
+  // 2026-12-12T14:00:00Z is 11:00 p.m. JST on Dec 12; 15:00Z would already be Dec 13 in Japan.
+  view().renderPlanner(output, { events, todos: [] }, new Date('2026-12-12T14:00:00Z'), document);
+  const days = flatten(output).filter(n => n.tag === 'tbody');
+  assert.equal(days.length, 21);
+  const today = days[6];
+  const audit = today.children[0].children;
+  const eventRows = today.children.filter(row => row.className === 'planner-event-row');
+  assert.equal(eventRows.length, 1, 'Saved plans also render in the day timeline');
+  const timeline = eventRows[0].children[0].children[0].children; // tr > td > ul > li
+  const time = new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date('2026-12-12T13:00:00Z'));
+  assert.equal(audit[2].textContent, `${time} · そば`);
+  assert.equal(audit[1].textContent, 'Weekend — no work today');
+  // Only the still-undecided dinner slot warns; decided slots stay quiet.
+  assert.equal(audit[1].className, '');
+  assert.equal(audit[2].className, '');
+  assert.equal(audit[3].className, 'planner-slot-warning');
+  // Timed plans sort before untimed ones in the timeline.
+  assert.deepEqual(timeline.map(n => flatten(n).find(child => child.tag === 'strong').textContent),
+    ['そば', 'Weekend — no work today']);
+  assert.deepEqual(events.map(e => [e.date, e.kind, e.title, e.starts_at_utc, e.confirmed]), [
+    ['2026-12-12', 'lunch', 'そば', '2026-12-12T13:00:00Z', 1],
+    ['2026-12-12', 'work_departure', 'Weekend — no work today', null, 1],
+  ]);
+});
+
+test('daily plan covers today when its date has no saved plans', () => {
+  const output = document.createElement('div');
+  view().renderPlanner(output, { events: [], todos: [] }, new Date('2026-12-12T14:00:00Z'), document);
+  const days = flatten(output).filter(n => n.tag === 'tbody');
+  assert.equal(days.length, 21);
+  assert.match(days[6].children[0].children[0].textContent, /^Today · /);
+  assert.equal(days[6].children[0].children[2].textContent, 'Not decided');
+});
+
 test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot states', () => {
   const output = document.createElement('div');
   const events = [

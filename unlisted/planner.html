@@ -56,18 +56,21 @@
 SQLite database and decrypts and reads it in your browser; it does not send the
 passphrase to the server.</p>
 
-<form id="planner-unlock">
-  <label for="planner-passphrase">Passphrase</label>
-  <input type="password" id="planner-passphrase" autocomplete="off" required>
-  <button type="submit">Unlock</button>
-</form>
+<template id="planner-unlock-template">
+  <form id="planner-unlock">
+    <label for="planner-passphrase">Passphrase</label>
+    <input type="password" id="planner-passphrase" autocomplete="off" required>
+    <button type="submit">Unlock</button>
+  </form>
+</template>
+<noscript><p>JavaScript is required to unlock the planner.</p></noscript>
 
 <p id="planner-status" role="status">Locked.</p>
 <div id="planner-output" class="planner-grid"></div>
 
 <script>
 window.PLANNER_CONFIG = {
-  db: "/assets/data/planner.db.enc?v=1797045720",
+  db: "/assets/data/planner.db.enc?v=1797046281",
   wasmDir: "/assets/js/"
 };
 </script>

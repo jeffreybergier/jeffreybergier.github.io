@@ -4,14 +4,9 @@ title: Planner
 exclude: true
 ---
 
-<p>The planner database is an encrypted SQLite file. Enter the passphrase to
-decrypt it in your browser and read it. Nothing leaves this page: decryption
-happens entirely client-side with WebCrypto, and queries run locally on
-sql.js (SQLite compiled to WebAssembly).</p>
-
-<p class="notice"><em>Hello-world build: the database contains a single test
-value, and the demo passphrase is <code>planner-demo</code>. Real data and a
-real passphrase come later.</em></p>
+<p>Enter your passphrase to unlock the planner. This page downloads the encrypted
+SQLite database and decrypts and reads it in your browser; it does not send the
+passphrase to the server.</p>
 
 <form id="planner-unlock">
   <label for="planner-passphrase">Passphrase</label>

@@ -25,6 +25,26 @@ Remote restaurant images and other externally hosted browser resources still
 require connectivity; this makes the local server start offline, not every
 external resource available offline.
 
+### Update the Encrypted Planner
+
+On refAInery, `~/.local/bin/planner-update` (managed by chezmoi) runs the updater
+as a one-shot user service. It reads the passphrase from 1Password; do not pass
+it on the command line or put it in a file. The planner database is decrypted
+and edited in memory. Only the verified ciphertext replaces the previous file.
+
+```sh
+~/.local/bin/planner-update verify
+~/.local/bin/planner-update edit /path/outside/the/repo/edit.sql
+node --test scripts/test_planner.cjs
+```
+
+The edit file must contain SQLite statements, not `sqlite3` dot commands or
+transaction controls. Keep it out of the repo and remove it after use if it
+contains private data. After a successful edit, commit only
+`source/assets/data/planner.db.enc` and push to `main` to publish the data. The
+`rotate-demo` command is only for converting the original public fixture; it
+cannot rotate a database that already uses the real passphrase.
+
 ### Refresh Restaurant Cards
 
 While online, use the cached toolchain image:

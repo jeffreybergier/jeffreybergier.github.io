@@ -2,9 +2,7 @@
 //
 // File format produced by scripts/encrypt_planner.js:
 //   magic 8 | salt 16 | iv 12 | AES-256-GCM ciphertext | GCM tag 16
-// (the tag trails the ciphertext; WebCrypto decrypt() takes them as one
-// block and does not get a separate `tag` property — that property is
-// not reliably supported across engines)
+// WebCrypto decrypt() takes the ciphertext and tag as one block.
 // Key derivation: PBKDF2-HMAC-SHA256, 310000 iterations, 32-byte key.
 
 (function () {
@@ -120,9 +118,8 @@
       render(db);
       db.close();
     } catch (err) {
-      const wrongPassword =
-        err && err.name === 'OperationError'; // AES-GCM auth failure
-      setStatus(wrongPassword ? 'Wrong passphrase.' : 'Error: ' + err.message);
+      const authFailure = err && err.name === 'OperationError';
+      setStatus(authFailure ? 'Incorrect passphrase or damaged file.' : 'Error: ' + err.message);
       input.disabled = false;
       form.querySelector('button').disabled = false;
     }

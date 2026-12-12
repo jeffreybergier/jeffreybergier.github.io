@@ -8,9 +8,7 @@
 //   salt   16 bytes  random, PBKDF2 salt
 //   iv     12 bytes  random, AES-GCM nonce
 //   ct      n bytes  AES-256-GCM ciphertext of the whole SQLite file
-//   tag    16 bytes  AES-GCM auth tag, LAST — WebCrypto's decrypt() wants
-//                    ciphertext||tag as one trailing block (the `tag`
-//                    algorithm property is not universally supported)
+//   tag    16 bytes  AES-GCM auth tag, LAST — WebCrypto takes ciphertext||tag
 //
 // Key derivation: PBKDF2-HMAC-SHA256(passphrase, salt, 310000 iters, 32 bytes)
 //
@@ -29,25 +27,48 @@ const SALT_LEN = 16;
 const IV_LEN = 12;
 const TAG_LEN = 16;
 const PBKDF2_ITERATIONS = 310000;
+const SQLITE_MAGIC = Buffer.from('SQLite format 3\0');
 
-function encryptFile(inPath, outPath, passphrase) {
-  const plaintext = fs.readFileSync(inPath);
-  if (plaintext.subarray(0, 15).toString() !== 'SQLite format 3') {
-    throw new Error(`${inPath} does not look like a SQLite database`);
+function deriveKey(passphrase, salt) {
+  return crypto.pbkdf2Sync(passphrase, salt, PBKDF2_ITERATIONS, 32, 'sha256');
+}
+
+function encryptDatabase(plaintext, passphrase) {
+  if (!Buffer.from(plaintext.subarray(0, SQLITE_MAGIC.length)).equals(SQLITE_MAGIC)) {
+    throw new Error('Input does not look like a SQLite database');
   }
   const salt = crypto.randomBytes(SALT_LEN);
   const iv = crypto.randomBytes(IV_LEN);
-  const key = crypto.pbkdf2Sync(passphrase, salt, PBKDF2_ITERATIONS, 32, 'sha256');
-  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const cipher = crypto.createCipheriv('aes-256-gcm', deriveKey(passphrase, salt), iv, { authTagLength: TAG_LEN });
   const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
-  const out = Buffer.concat([MAGIC, salt, iv, ciphertext, cipher.getAuthTag()]);
-  fs.writeFileSync(outPath, out);
-  console.log(`encrypted ${plaintext.length} bytes -> ${outPath} (${out.length} bytes)`);
+  return Buffer.concat([MAGIC, salt, iv, ciphertext, cipher.getAuthTag()]);
+}
+
+function decryptDatabase(blob, passphrase) {
+  const saltStart = MAGIC.length;
+  const ivStart = saltStart + SALT_LEN;
+  const ciphertextStart = ivStart + IV_LEN;
+  const tagStart = blob.length - TAG_LEN;
+  if (tagStart <= ciphertextStart || !blob.subarray(0, saltStart).equals(MAGIC)) {
+    throw new Error('Invalid planner blob header or length');
+  }
+  const salt = blob.subarray(saltStart, ivStart);
+  const iv = blob.subarray(ivStart, ciphertextStart);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', deriveKey(passphrase, salt), iv, { authTagLength: TAG_LEN });
+  decipher.setAuthTag(blob.subarray(tagStart));
+  return Buffer.concat([decipher.update(blob.subarray(ciphertextStart, tagStart)), decipher.final()]);
+}
+
+function encryptFile(inPath, outPath, passphrase) {
+  const plaintext = fs.readFileSync(inPath);
+  const blob = encryptDatabase(plaintext, passphrase);
+  fs.writeFileSync(outPath, blob);
+  console.log(`encrypted ${plaintext.length} bytes -> ${outPath} (${blob.length} bytes)`);
 }
 
 function main() {
-  const [inPath, outPath, passphraseArg] = process.argv.slice(2);
-  const passphrase = passphraseArg || process.env.PLANNER_PASSPHRASE;
+  const [inPath, outPath] = process.argv.slice(2);
+  const passphrase = process.env.PLANNER_PASSPHRASE;
   if (!inPath || !outPath || !passphrase) {
     console.error('usage: PLANNER_PASSPHRASE=... node scripts/encrypt_planner.js <in.sqlite> <out.db.enc>');
     process.exit(1);
@@ -56,4 +77,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { encryptFile, MAGIC, SALT_LEN, IV_LEN, TAG_LEN, PBKDF2_ITERATIONS };
+module.exports = { encryptFile, encryptDatabase, decryptDatabase };

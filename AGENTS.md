@@ -19,7 +19,7 @@ This is Jeffrey Bergier's personal website and blog, a [Jekyll](https://jekyllrb
 docker compose up serve
 ```
 
-Then open `http://localhost:8080`.
+Then open `http://localhost:9090`.
 
 For an interactive Altivec shell:
 
@@ -48,7 +48,7 @@ errors such as `ld: unknown option: -plugin`.
 ```bash
 cd source
 bundle install
-bundle exec jekyll serve --host 0.0.0.0 --port 8080
+bundle exec jekyll serve --host 0.0.0.0 --port 9090
 ```
 
 The site auto-regenerates on file changes. The generated output goes to `source/_site/` (git-ignored).

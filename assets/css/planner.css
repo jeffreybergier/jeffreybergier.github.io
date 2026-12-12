@@ -1,0 +1,30 @@
+.planner-grid:not(:empty) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-block: 1rem 2rem;
+}
+
+.planner-panel {
+  border: 1px solid #666;
+  border-radius: .6rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.planner-panel h2 { margin-block: 0 .35rem; }
+.planner-panel h3 { margin-block: 1.25rem .25rem; font-size: 1rem; }
+.planner-list { list-style: none; margin: 0; padding: 0; }
+.planner-item { border-top: 1px solid #666; padding-block: .6rem; }
+.planner-item-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .5rem; }
+.planner-meta, .planner-notes, .planner-empty { margin: .25rem 0 0; font-size: .9rem; }
+.planner-notes { white-space: pre-wrap; }
+.planner-badge { font-size: .75rem; border: 1px solid #777; border-radius: .4rem; padding-inline: .35rem; }
+.planner-positive { border-color: #73a687; }
+.planner-completed { margin-top: .8rem; }
+.planner-completed summary { cursor: pointer; margin-bottom: .35rem; }
+
+@media (max-width: 42rem) {
+  .planner-grid:not(:empty) { grid-template-columns: minmax(0, 1fr); }
+}

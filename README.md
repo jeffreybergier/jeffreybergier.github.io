@@ -10,7 +10,7 @@ Jekyll source lives in `source/`.
 
 `podman compose up serve`
 
-Open `http://localhost:8080`. Docker users can substitute `docker` for `podman`
+Open `http://localhost:9090`. Docker users can substitute `docker` for `podman`
 in these commands.
 
 Preview startup uses the checked-in restaurant snapshot without contacting
@@ -96,7 +96,7 @@ NODE_PATH=/tmp/jeffburg-filter-tests/node_modules \
   node scripts/test_restaurant_filters.cjs http://localhost:8081
 ```
 
-Use the preview server's actual port (normally 8080). To use an installed browser
+Use the preview server's actual port (normally 9090). To use an installed browser
 instead of downloading one, set `CHROMIUM_PATH=/usr/bin/chromium` when running
 the test. Tests block external requests and cover sorting (including same-day
 ties), multi-selection/toggling/reset, filtering, URL/reload/history, keyboard

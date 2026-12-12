@@ -23,9 +23,9 @@ services:
       - ~/.altivec:/root
       - .:/repo/jeffreybergier.github.io
     ports:
-      - "0.0.0.0:8080:8080"
+      - "0.0.0.0:9090:9090"
     entrypoint: /bin/bash
-    command: -lc "(bundle check || bundle install) && ruby ../scripts/cache_restaurant_cards.rb --offline && exec bundle exec jekyll serve --future --host 0.0.0.0 --port 8080"
+    command: -lc "(bundle check || bundle install) && ruby ../scripts/cache_restaurant_cards.rb --offline && exec bundle exec jekyll serve --future --host 0.0.0.0 --port 9090"
 
 volumes:
   cache:

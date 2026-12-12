@@ -45,20 +45,20 @@ contains private data. After a successful edit, commit only
 `rotate-demo` command is only for converting the original public fixture; it
 cannot rotate a database that already uses the real passphrase.
 
-See [V1](docs/planner-v1.md) for event and to-do fields and
-[V2](docs/planner-v2.md) for daily work, lunch, and dinner slots.
-`scripts/planner_schema.sql` initializes V1; apply `scripts/planner_migrate_v2.sql`
-once with `planner-update edit` to add daily slots. `scripts/planner_demo.sql`
-adds fictional events and to-dos for previews. Do not run the demo seed on a real planner.
+See [V3](docs/planner-v3.md) for unified calendar entries and
+[V1](docs/planner-v1.md) for to-do fields. `scripts/planner_schema.sql` initializes
+V1. Apply `scripts/planner_migrate_v2.sql` then `scripts/planner_migrate_v3.sql`
+once each through `planner-update edit`. `scripts/planner_demo.sql` is a
+fictional V1 seed; run it before migrating a fresh demo database, never on a real planner.
 
-To set or revise a daily slot, use `planner-update edit` with SQL like this
+To add or revise a daily slot, use `planner-update edit` with SQL like this
 (fictional example; use `0` for an unconfirmed plan):
 
 ```sql
-INSERT INTO daily_slots (date, slot, label, confirmed)
+INSERT INTO events (date, kind, title, confirmed)
 VALUES ('2027-01-04', 'lunch', 'Provided by work', 1)
-ON CONFLICT (date, slot) DO UPDATE SET
-  label = excluded.label, confirmed = excluded.confirmed;
+ON CONFLICT (date, kind) WHERE kind <> 'event' DO UPDATE SET
+  title = excluded.title, confirmed = excluded.confirmed;
 ```
 
 ### Refresh Restaurant Cards

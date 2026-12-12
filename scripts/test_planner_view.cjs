@@ -83,7 +83,7 @@ const view = () => require('../source/assets/js/planner-view.js');
 
 test('reader projects only planner fields and distinguishes empty from unsupported', (t) => {
   const db = database(t);
-  assert.deepEqual(view().readPlanner(db), { events: [], todos: [], dailySlots: [] });
+  assert.deepEqual(view().readPlanner(db), { events: [], todos: [] });
   db.run("CREATE TABLE unrelated(secret TEXT); INSERT INTO unrelated VALUES ('not for display'); INSERT INTO todos(title) VALUES ('A task')");
   const result = view().readPlanner(db);
   assert.deepEqual(result.todos, [{ id: 1, title: 'A task', notes: null, due_date: null, completed_at_utc: null, difficulty: 'med' }]);
@@ -110,26 +110,52 @@ test('V2 migration preserves events and tasks and validates daily slots', (t) =>
     "'2027-01-02', 'lunch', '  ' || char(9), 0",
     "'2027-01-02', 'dinner', 'Invalid confirmation', 2",
   ]) assert.throws(() => db.run(`INSERT INTO daily_slots VALUES (${values})`));
-  assert.deepEqual(view().readPlanner(db).dailySlots.sort((a, b) => a.confirmed - b.confirmed), [
-    { date: '2027-01-01', slot: 'lunch', label: 'Provided by work', confirmed: 0 },
-    { date: '2027-01-01', slot: 'dinner', label: 'Reserved bistro', confirmed: 1 },
+  const slots = view().readPlanner(db).events.filter(e => e.kind !== 'event');
+  assert.deepEqual(slots.map(({ date, kind, title, confirmed }) => [date, kind, title, confirmed]), [
+    ['2027-01-01', 'lunch', 'Provided by work', 0], ['2027-01-01', 'dinner', 'Reserved bistro', 1],
   ]);
   db.run('DROP TABLE daily_slots');
   assert.throws(() => view().readPlanner(db), /schema.*updated/i);
 });
 
+test('V3 migration merges slots and events, preserves ranges, and permits a start without an end', (t) => {
+  const db = database(t);
+  db.run(fs.readFileSync(path.join(__dirname, 'planner_migrate_v2.sql'), 'utf8'));
+  db.run(`INSERT INTO events (id, title, starts_at_utc, ends_at_utc) VALUES
+    (42, 'Overnight', '2027-01-01T15:05:00Z', '2027-01-01T16:00:00Z');
+    INSERT INTO events (title, start_date, end_date_exclusive) VALUES ('Trip', '2027-01-01', '2027-01-03');
+    INSERT INTO todos (title) VALUES ('Task');
+    INSERT INTO daily_slots VALUES ('2027-01-02', 'dinner', 'Bistro', 1);`);
+  const before = view().readPlanner(db);
+  const metadata = rows(db, 'SELECT id, created_at_utc, updated_at_utc FROM events WHERE id = 42');
+  db.run(fs.readFileSync(path.join(__dirname, 'planner_migrate_v3.sql'), 'utf8'));
+  assert.deepEqual(rows(db, 'PRAGMA user_version'), [[3]]);
+  assert.deepEqual(rows(db, 'SELECT id, created_at_utc, updated_at_utc FROM events WHERE id = 42'), metadata);
+  assert.deepEqual(rows(db, "SELECT name FROM sqlite_schema WHERE name='daily_slots'"), []);
+  const after = view().readPlanner(db);
+  assert.deepEqual(after.todos, before.todos);
+  assert.deepEqual(after.events.filter(e => e.kind === 'event'), before.events.filter(e => e.kind === 'event'));
+  assert.deepEqual(rows(db, "SELECT date, title, confirmed FROM events WHERE kind='dinner'"), [['2027-01-02', 'Bistro', 1]]);
+  db.run("UPDATE events SET starts_at_utc='2027-01-02T10:00:00Z' WHERE kind='dinner'");
+  db.run("INSERT INTO events (date, title) VALUES ('2027-01-02', 'Time not set'), ('2027-01-02', 'Another event')");
+  assert.throws(() => db.run("INSERT INTO events (date, kind, title) VALUES ('2027-01-02', 'dinner', 'Duplicate')"));
+  assert.throws(() => db.run("UPDATE events SET starts_at_utc='2027-01-02T15:00:00Z' WHERE kind='dinner'"));
+  assert.throws(() => db.run("UPDATE events SET ends_at_utc='2027-01-02T09:00:00Z' WHERE kind='dinner'"));
+  assert.throws(() => db.run("UPDATE events SET ends_at_utc='2027-01-02T11:00:00Z' WHERE title='Time not set'"));
+});
+
 test('calendar anchors each event on its first visible Japan date, all-day first', () => {
   const { groupEvents } = view();
   const events = [
-    { id: 1, title: 'Ends today (exclusive)', start_date: '2027-01-01', end_date_exclusive: '2027-01-03' },
-    { id: 2, title: 'Ongoing festival', start_date: '2027-01-02', end_date_exclusive: '2027-01-05' },
-    { id: 3, title: 'UTC crosses local midnight', starts_at_utc: '2027-01-03T15:30:00Z', ends_at_utc: '2027-01-03T16:00:00Z' },
-    { id: 4, title: 'All day tomorrow', start_date: '2027-01-04', end_date_exclusive: '2027-01-05' },
-    { id: 5, title: 'Already ended', starts_at_utc: '2027-01-03T00:00:00Z', ends_at_utc: '2027-01-03T01:00:00Z' },
-    { id: 6, title: 'Next morning', starts_at_utc: '2027-01-03T23:00:00Z', ends_at_utc: '2027-01-04T00:00:00Z' },
-    { id: 7, title: 'Ended at local midnight', starts_at_utc: '2027-01-02T13:00:00Z', ends_at_utc: '2027-01-02T15:00:00Z' },
-    { id: 8, title: 'Pair closes now', starts_at_utc: '2027-01-02T10:00:00Z', ends_at_utc: '2027-01-03T10:00:00Z' },
-    { id: 9, title: 'Cross-day event still going', starts_at_utc: '2027-01-02T11:00:00Z', ends_at_utc: '2027-01-03T11:00:00Z' },
+    { id: 1, date: '2027-01-01', end_date_exclusive: '2027-01-03' },
+    { id: 2, date: '2027-01-02', end_date_exclusive: '2027-01-05' },
+    { id: 3, date: '2027-01-04', starts_at_utc: '2027-01-03T15:30:00Z', ends_at_utc: '2027-01-03T16:00:00Z' },
+    { id: 4, date: '2027-01-04', end_date_exclusive: '2027-01-05' },
+    { id: 5, date: '2027-01-03', starts_at_utc: '2027-01-03T00:00:00Z', ends_at_utc: '2027-01-03T01:00:00Z' },
+    { id: 6, date: '2027-01-04', starts_at_utc: '2027-01-03T23:00:00Z', ends_at_utc: '2027-01-04T00:00:00Z' },
+    { id: 7, date: '2027-01-02', starts_at_utc: '2027-01-02T13:00:00Z', ends_at_utc: '2027-01-02T15:00:00Z' },
+    { id: 8, date: '2027-01-02', starts_at_utc: '2027-01-02T10:00:00Z', ends_at_utc: '2027-01-03T10:00:00Z' },
+    { id: 9, date: '2027-01-02', starts_at_utc: '2027-01-02T11:00:00Z', ends_at_utc: '2027-01-03T11:00:00Z' },
   ];
   const groups = groupEvents(events, '2027-01-03');
   assert.deepEqual([...groups].map(([date, entries]) => [date, entries.map(e => e.id)]), [
@@ -158,16 +184,37 @@ const document = { createElement(tag) {
 } };
 const flatten = (node) => [node, ...node.children.flatMap(flatten)];
 
+test('timed slots stay in their column once, and an ordinary start-only event stays below', () => {
+  const output = document.createElement('div');
+  const events = [
+    { kind: 'dinner', date: '2027-01-03', title: 'Bistro', location: 'Station', notes: 'Window seat', confirmed: 1, starts_at_utc: '2027-01-03T10:00:00Z' },
+    { kind: 'event', date: '2027-01-03', title: 'Hair appointment', starts_at_utc: '2027-01-03T09:00:00Z' },
+    { kind: 'event', date: '2027-01-03', title: 'Pick up parcel' },
+  ];
+  view().renderPlanner(output, { events, todos: [] }, new Date('2027-01-03T04:00:00Z'), document);
+  const today = flatten(output).filter(n => n.tag === 'tbody')[6];
+  const slot = today.children[0].children[3];
+  const scheduled = today.children[1];
+  const time = date => new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
+  assert.ok(flatten(slot).some(n => n.textContent === `${time(events[0].starts_at_utc)} · Bistro`));
+  for (const detail of ['Station', 'Window seat']) assert.ok(flatten(slot).some(n => n.textContent === detail));
+  assert.ok(!flatten(scheduled).some(n => n.textContent.includes('Bistro')));
+  for (const value of [time(events[1].starts_at_utc), 'Hair appointment', 'Time not set']) {
+    assert.ok(flatten(scheduled).some(n => n.textContent === value));
+  }
+  assert.ok(!flatten(scheduled).some(n => n.textContent === 'All day'));
+});
+
 test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot states', () => {
   const output = document.createElement('div');
-  const dailySlots = [
-    { date: '2026-12-26', slot: 'dinner', label: 'First visible dinner', confirmed: 0 },
-    { date: '2027-01-01', slot: 'work_departure', label: '08:10', confirmed: 1 },
-    { date: '2027-01-01', slot: 'dinner', label: '<b>Coop kit</b>', confirmed: 0 },
-    { date: '2027-01-15', slot: 'lunch', label: 'Provided by work', confirmed: 1 },
-    { date: '2027-01-16', slot: 'dinner', label: 'Outside window', confirmed: 1 },
+  const events = [
+    { date: '2026-12-26', kind: 'dinner', title: 'First visible dinner', confirmed: 0 },
+    { date: '2027-01-01', kind: 'work_departure', title: '08:10', confirmed: 1 },
+    { date: '2027-01-01', kind: 'dinner', title: '<b>Coop kit</b>', confirmed: 0 },
+    { date: '2027-01-15', kind: 'lunch', title: 'Provided by work', confirmed: 1 },
+    { date: '2027-01-16', kind: 'dinner', title: 'Outside window', confirmed: 1 },
   ];
-  view().renderPlanner(output, { events: [], todos: [], dailySlots },
+  view().renderPlanner(output, { events, todos: [] },
     new Date('2026-12-31T15:00:00Z'), document);
   const daily = output.children[0];
   const header = flatten(daily).find(n => n.tag === 'thead').children[0];
@@ -197,16 +244,16 @@ test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot 
 test('calendar inlines events on their dates, preserves task labels, and renders database text safely', () => {
   const output = document.createElement('div');
   const events = [
-    { id: 1, title: '<img src=x>', confirmed: 0, start_date: '2027-01-03', end_date_exclusive: '2027-01-04' },
-    { id: 2, title: 'Booked', confirmed: 1, start_date: '2027-01-03', end_date_exclusive: '2027-01-05' },
-    { id: 3, title: 'Past idea', confirmed: 0, start_date: '2027-01-02', end_date_exclusive: '2027-01-03' },
-    { id: 4, title: 'Morning appointment', confirmed: 1, starts_at_utc: '2027-01-03T00:00:00Z', ends_at_utc: '2027-01-03T01:00:00Z', location: 'Clinic', notes: 'Bring ID' },
+    { id: 1, kind: 'event', title: '<img src=x>', confirmed: 0, date: '2027-01-03', end_date_exclusive: '2027-01-04' },
+    { id: 2, kind: 'event', title: 'Booked', confirmed: 1, date: '2027-01-03', end_date_exclusive: '2027-01-05' },
+    { id: 3, kind: 'event', title: 'Past idea', confirmed: 0, date: '2027-01-02', end_date_exclusive: '2027-01-03' },
+    { id: 4, kind: 'event', title: 'Morning appointment', confirmed: 1, date: '2027-01-03', starts_at_utc: '2027-01-03T00:00:00Z', ends_at_utc: '2027-01-03T01:00:00Z', location: 'Clinic', notes: 'Bring ID' },
   ];
   const todos = [
     { id: 1, title: 'Overdue', difficulty: 'hard', due_date: '2027-01-02' },
     { id: 2, title: 'Done', difficulty: 'low', completed_at_utc: '2027-01-02T00:00:00Z' },
   ];
-  view().renderPlanner(output, { events, todos, dailySlots: [] }, new Date('2027-01-03T04:00:00Z'), document);
+  view().renderPlanner(output, { events, todos }, new Date('2027-01-03T04:00:00Z'), document);
   assert.equal(output.children.length, 2);
   const [calendar, tasks] = output.children;
   const days = flatten(calendar).filter(n => n.tag === 'tbody');
@@ -229,22 +276,24 @@ test('calendar inlines events on their dates, preserves task labels, and renders
 test('Show later dates appends scheduled dates within the same calendar', () => {
   const output = document.createElement('div');
   const events = [
-    { id: 1, title: 'Later event', confirmed: 1, start_date: '2027-02-09', end_date_exclusive: '2027-02-10' },
-    { id: 2, title: 'Farther event', confirmed: 0, start_date: '2027-03-02', end_date_exclusive: '2027-03-03' },
+    { id: 1, kind: 'event', title: 'Later event', confirmed: 1, date: '2027-02-09', end_date_exclusive: '2027-02-10' },
+    { id: 2, kind: 'event', title: 'Farther event', confirmed: 0, date: '2027-03-02', end_date_exclusive: '2027-03-03' },
+    { kind: 'lunch', date: '2027-02-09', title: 'Cafeteria', confirmed: 1 },
+    { kind: 'dinner', date: '2027-03-03', title: 'Meal-only date', confirmed: 1 },
   ];
-  const dailySlots = [{ date: '2027-02-09', slot: 'lunch', label: 'Cafeteria', confirmed: 1 }];
-  view().renderPlanner(output, { events, todos: [], dailySlots }, new Date('2027-01-03T04:00:00Z'), document);
+  view().renderPlanner(output, { events, todos: [] }, new Date('2027-01-03T04:00:00Z'), document);
   const [calendar] = output.children;
   const days = () => flatten(calendar).filter(n => n.tag === 'tbody');
   const button = flatten(calendar).find(n => n.tag === 'button');
   assert.equal(button.textContent, 'Show later dates');
   assert.equal(days().length, 21);
   button.onclick();
-  assert.equal(days().length, 23);
-  const [later, farther] = days().slice(-2);
+  assert.equal(days().length, 24);
+  const [later, farther, mealOnly] = days().slice(-3);
   assert.ok(flatten(later).some(n => n.textContent === 'Cafeteria'));
   assert.ok(flatten(later).some(n => n.textContent === 'Later event'));
   assert.ok(flatten(farther).some(n => n.textContent === 'Farther event'));
+  assert.ok(flatten(mealOnly).some(n => n.textContent === 'Meal-only date'));
   assert.equal(button.hidden, true);
   assert.equal(flatten(output).filter(n => n.tag === 'table').length, 1);
 });

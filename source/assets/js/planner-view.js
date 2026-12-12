@@ -16,13 +16,18 @@ const PlannerView = (() => {
   function readPlanner(db) {
     const unsupported = 'Unsupported planner schema. Refresh the page or ask for an updated planner export.';
     const version = select(db, 'PRAGMA user_version')[0]?.user_version;
-    if (version !== 1 && version !== 2) throw new Error(unsupported);
+    if (![1, 2, 3].includes(version)) throw new Error(unsupported);
     try {
+      const fields = 'id, title, location, notes, confirmed, starts_at_utc, ends_at_utc, end_date_exclusive';
+      const events = version === 3 ? select(db, `SELECT ${fields}, date, kind FROM events`) :
+        select(db, `SELECT ${fields}, COALESCE(start_date, date(starts_at_utc, '+9 hours')) AS date,
+          'event' AS kind FROM events`);
+      const slots = version === 2 ? select(db, `SELECT date, slot AS kind, label AS title, confirmed,
+        NULL AS id, NULL AS location, NULL AS notes, NULL AS starts_at_utc, NULL AS ends_at_utc,
+        NULL AS end_date_exclusive FROM daily_slots`) : [];
       return {
-        events: select(db, `SELECT id, title, location, notes, confirmed, starts_at_utc, ends_at_utc,
-          start_date, end_date_exclusive FROM events`),
+        events: events.concat(slots),
         todos: select(db, 'SELECT id, title, notes, due_date, completed_at_utc, difficulty FROM todos'),
-        dailySlots: version === 2 ? select(db, 'SELECT date, slot, label, confirmed FROM daily_slots') : [],
       };
     } catch {
       throw new Error(unsupported);
@@ -56,18 +61,20 @@ const PlannerView = (() => {
   function groupEvents(events, firstDay) {
     const groups = new Map();
     for (const event of events) {
-      const start = event.start_date || plannerDay(new Date(event.starts_at_utc));
+      const start = event.date;
       // An exclusive end at midnight does not occupy the following day.
-      const last = event.start_date ? lastAllDay(event).toISOString().slice(0, 10) :
-        plannerDay(new Date(Date.parse(event.ends_at_utc) - 1));
+      let last = start;
+      if (event.end_date_exclusive) last = lastAllDay(event).toISOString().slice(0, 10);
+      if (event.ends_at_utc) last = plannerDay(new Date(Date.parse(event.ends_at_utc) - 1));
       if (last < firstDay) continue;
       const date = start < firstDay ? firstDay : start;
       if (!groups.has(date)) groups.set(date, []);
       groups.get(date).push(event);
     }
+    const timeOrder = (event) => event.end_date_exclusive ? 0 : event.starts_at_utc ? 1 : 2;
     for (const entries of groups.values()) {
-      entries.sort((a, b) => Number(!a.start_date) - Number(!b.start_date) ||
-        compare(a.start_date || a.starts_at_utc, b.start_date || b.starts_at_utc) || a.id - b.id);
+      entries.sort((a, b) => timeOrder(a) - timeOrder(b) ||
+        compare(a.starts_at_utc || a.date, b.starts_at_utc || b.date) || a.id - b.id);
     }
     return groups;
   }
@@ -93,14 +100,16 @@ const PlannerView = (() => {
   }
 
   function eventTime(event) {
-    if (event.start_date) {
+    if (event.end_date_exclusive) {
       const finalDay = lastAllDay(event);
-      if (finalDay.getTime() === midnightUtc(event.start_date).getTime()) return 'All day';
-      return `All day · ${formatDate(event.start_date)} – ${shortDate.format(finalDay)}`;
+      if (finalDay.getTime() === midnightUtc(event.date).getTime()) return 'All day';
+      return `All day · ${formatDate(event.date)} – ${shortDate.format(finalDay)}`;
     }
+    if (!event.starts_at_utc) return 'Time not set';
     const start = new Date(event.starts_at_utc);
+    if (!event.ends_at_utc) return formatTime.format(start);
     const end = new Date(event.ends_at_utc);
-    const startDay = plannerDay(start);
+    const startDay = event.date;
     const endDay = plannerDay(end);
     if (startDay === endDay) return `${formatTime.format(start)} – ${formatTime.format(end)}`;
     return `${formatDate(startDay)}, ${formatTime.format(start)} – ${formatDate(endDay)}, ${formatTime.format(end)}`;
@@ -127,10 +136,15 @@ const PlannerView = (() => {
   }
 
   function renderDailyPlan(snapshot, today, node) {
-    const bySlot = new Map(snapshot.dailySlots.map(entry => [`${entry.date}/${entry.slot}`, entry]));
+    const bySlot = new Map();
+    const ordinary = [];
+    for (const event of snapshot.events) {
+      if (event.kind === 'event') ordinary.push(event);
+      else bySlot.set(`${event.date}/${event.kind}`, event);
+    }
     const first = shiftDate(today, -6);
     const last = shiftDate(today, 14);
-    const eventsByDate = groupEvents(snapshot.events, first);
+    const eventsByDate = groupEvents(ordinary, first);
     const panel = node('section', null, 'planner-panel');
     panel.append(node('h2', 'Daily plan'), node('p', 'Japan time (JST)', 'planner-meta'));
     const table = node('table', null, 'planner-days');
@@ -154,10 +168,15 @@ const PlannerView = (() => {
       for (const [slot] of slotColumns) {
         const plan = bySlot.get(`${date}/${slot}`);
         const cell = node('td', null, date >= today && !plan?.confirmed ? 'planner-slot-warning' : '');
-        if (plan && !plan.confirmed) {
-          cell.append(node('span', plan.label), node('small', 'Unconfirmed', 'planner-slot-status'));
+        if (!plan) {
+          cell.textContent = 'Not decided';
         } else {
-          cell.textContent = plan?.label ?? 'Not decided';
+          const label = plan.starts_at_utc ? `${eventTime(plan)} · ${plan.title}` : plan.title;
+          if (plan.confirmed && !plan.location && !plan.notes) cell.textContent = label;
+          else cell.append(node('span', label));
+          if (!plan.confirmed) cell.append(node('small', 'Unconfirmed', 'planner-slot-status'));
+          if (plan.location) cell.append(node('p', plan.location, 'planner-meta'));
+          if (plan.notes) cell.append(node('p', plan.notes, 'planner-notes'));
         }
         row.append(cell);
       }
@@ -170,7 +189,7 @@ const PlannerView = (() => {
     for (let date = first; date <= last; date = shiftDate(date, 1)) appendDay(date);
     panel.append(table);
 
-    const later = [...eventsByDate.keys()].filter(date => date > last).sort();
+    const later = [...new Set(snapshot.events.map(event => event.date).filter(date => date > last))].sort();
     if (later.length) {
       const button = node('button', 'Show later dates', 'planner-show-later');
       button.type = 'button';

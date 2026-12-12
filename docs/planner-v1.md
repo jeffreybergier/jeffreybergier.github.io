@@ -19,7 +19,7 @@ An event uses exactly one pair of start/end fields, with end after start. Store 
 
 ## Unlocked UI
 
-- **Agenda:** Group upcoming and in-progress events by date; put all-day events first, then timed events in start order. Display a date range for multi-day events and label each event Confirmed or Prospective. Format timed events in the browser's time zone and show the zone near the heading.
+- **Agenda:** Group upcoming and in-progress events by date; put all-day events first, then timed events in start order. Put past events in a collapsed **Completed events** section, grouped by the last day of each event, newest date first. A past event keeps its Confirmed or Prospective label. Display a date range for multi-day events. Format timed events in the browser's time zone and show the zone near the heading.
 - **To-dos:** Show open items first, with overdue dates labeled and undated items after dated items. Show difficulty as a text badge (Low, Med, or Hard) without changing date sort order. Put completed items in a collapsed, expandable section. Do not display controls that imply the page can edit the database.
 - Stack the two sections on narrow screens. Use semantic lists, headings, and text labels; show useful empty states. Keep the unlock form and its error behavior. Display an actionable message if the database schema is unsupported.
 

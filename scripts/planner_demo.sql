@@ -14,3 +14,9 @@ INSERT INTO todos (title, notes, due_date, difficulty, completed_at_utc) VALUES
   ('Pack a picnic blanket', NULL, date('now', 'localtime', '+1 day'), 'low', NULL),
   ('Pick a book for the swap', NULL, NULL, 'med', NULL),
   ('Choose the lantern colors', NULL, NULL, 'low', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
+
+-- Past events for the Completed section.
+INSERT INTO events (title, start_date, end_date_exclusive, confirmed) VALUES
+  ('Cloudberry open studio', date('now', 'localtime', '-6 days'), date('now', 'localtime', '-4 days'), 0);
+INSERT INTO events (title, starts_at_utc, ends_at_utc, confirmed) VALUES
+  ('Illustration workshop', strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-3 days'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-3 days', '+2 hours'), 1);

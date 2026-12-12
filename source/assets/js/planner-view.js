@@ -29,6 +29,8 @@ const PlannerView = (() => {
 
   const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
   const midnightUtc = (date) => new Date(`${date}T00:00:00Z`);
+  // Date-only ranges use calendar days, independent of the viewer's time zone.
+  const lastAllDay = (event) => new Date(midnightUtc(event.end_date_exclusive).getTime() - 86400000);
   const shortDate = new Intl.DateTimeFormat(undefined, {
     timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
   });
@@ -47,19 +49,31 @@ const PlannerView = (() => {
   function groupEvents(events, now, timeZone) {
     const dayOf = localDateKey(timeZone);
     const today = dayOf(now);
-    const groups = new Map();
+    const upcoming = new Map();
+    const past = new Map();
     for (const event of events) {
-      if (event.start_date ? event.end_date_exclusive <= today : Date.parse(event.ends_at_utc) <= now.getTime()) continue;
-      const start = event.start_date || dayOf(new Date(event.starts_at_utc));
-      const groupDate = start < today ? today : start;
+      const end = event.start_date ? null : Date.parse(event.ends_at_utc);
+      const ended = event.start_date ? event.end_date_exclusive <= today : end <= now.getTime();
+      let groupDate;
+      if (ended) {
+        // An event ending at midnight does not occupy the following day.
+        groupDate = event.start_date ? lastAllDay(event).toISOString().slice(0, 10) : dayOf(new Date(end - 1));
+      } else {
+        const start = event.start_date || dayOf(new Date(event.starts_at_utc));
+        groupDate = start < today ? today : start;
+      }
+      const groups = ended ? past : upcoming;
       if (!groups.has(groupDate)) groups.set(groupDate, []);
       groups.get(groupDate).push(event);
     }
-    for (const entries of groups.values()) {
-      entries.sort((a, b) => Number(!a.start_date) - Number(!b.start_date) ||
-        compare(a.start_date || a.starts_at_utc, b.start_date || b.starts_at_utc) || a.id - b.id);
+    function sortedGroups(groups, dateOrder) {
+      for (const entries of groups.values()) {
+        entries.sort((a, b) => Number(!a.start_date) - Number(!b.start_date) ||
+          compare(a.start_date || a.starts_at_utc, b.start_date || b.starts_at_utc) || a.id - b.id);
+      }
+      return [...groups].sort(([a], [b]) => dateOrder * compare(a, b));
     }
-    return [...groups].sort(([a], [b]) => compare(a, b));
+    return { upcoming: sortedGroups(upcoming, 1), past: sortedGroups(past, -1) };
   }
 
   function sortTodos(todos) {
@@ -91,32 +105,44 @@ const PlannerView = (() => {
       if (notes) item.append(node('p', notes, 'planner-notes'));
       list.append(item);
     }
-    function eventTime(event) {
+    function eventTime(event, groupDay) {
       if (event.start_date) {
-        // Subtract one day in the date-only calendar, not in the viewer's zone.
-        const finalDay = new Date(midnightUtc(event.end_date_exclusive).getTime() - 86400000);
+        const finalDay = lastAllDay(event);
         if (finalDay.getTime() === midnightUtc(event.start_date).getTime()) return 'All day';
         return `All day · ${formatDate(event.start_date)} – ${shortDate.format(finalDay)}`;
       }
       const start = new Date(event.starts_at_utc);
       const end = new Date(event.ends_at_utc);
-      if (dayOf(start) === dayOf(end) && dayOf(start) >= today) {
+      const startDay = dayOf(start);
+      const endDay = dayOf(end);
+      if (startDay === groupDay && endDay === groupDay) {
         return `${formatTime.format(start)} – ${formatTime.format(end)}`;
       }
-      return `${formatDate(dayOf(start))}, ${formatTime.format(start)} – ${formatDate(dayOf(end))}, ${formatTime.format(end)}`;
+      return `${formatDate(startDay)}, ${formatTime.format(start)} – ${formatDate(endDay)}, ${formatTime.format(end)}`;
+    }
+    function appendEventGroups(parent, groups) {
+      for (const [day, events] of groups) {
+        const list = node('ul', null, 'planner-list');
+        for (const event of events) {
+          const time = eventTime(event, day);
+          const meta = event.location ? `${time} · ${event.location}` : time;
+          entry(list, event.title, event.confirmed ? 'Confirmed' : 'Prospective',
+            event.confirmed ? 'planner-positive' : '', meta, event.notes);
+        }
+        parent.append(node('h3', day === today ? `Today · ${formatDate(day)}` : formatDate(day)), list);
+      }
     }
     const agenda = node('section', null, 'planner-panel');
     agenda.append(node('h2', 'Agenda'), node('p', `Times shown in ${timeZone}`, 'planner-meta'));
-    const groups = groupEvents(snapshot.events, now, timeZone);
-    if (!groups.length) agenda.append(node('p', 'No upcoming events.', 'planner-empty'));
-    for (const [day, events] of groups) {
-      const list = node('ul', null, 'planner-list');
-      for (const event of events) {
-        const meta = event.location ? `${eventTime(event)} · ${event.location}` : eventTime(event);
-        entry(list, event.title, event.confirmed ? 'Confirmed' : 'Prospective',
-          event.confirmed ? 'planner-positive' : '', meta, event.notes);
-      }
-      agenda.append(node('h3', day === today ? `Today · ${formatDate(day)}` : formatDate(day)), list);
+    const { upcoming, past } = groupEvents(snapshot.events, now, timeZone);
+    if (!upcoming.length) agenda.append(node('p', 'No upcoming events.', 'planner-empty'));
+    appendEventGroups(agenda, upcoming);
+    if (past.length) {
+      const details = node('details', null, 'planner-completed');
+      const count = past.reduce((total, [, events]) => total + events.length, 0);
+      details.append(node('summary', `Completed events (${count})`));
+      appendEventGroups(details, past);
+      agenda.append(details);
     }
     const tasks = node('section', null, 'planner-panel');
     tasks.append(node('h2', 'To-dos'));

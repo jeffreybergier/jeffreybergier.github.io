@@ -76,6 +76,7 @@ test('fictional seed covers both event types and task states', (t) => {
   assert.deepEqual(rows(db, 'SELECT DISTINCT confirmed FROM events ORDER BY 1'), [[0], [1]]);
   assert.deepEqual(rows(db, 'SELECT DISTINCT completed_at_utc IS NULL FROM todos ORDER BY 1'), [[0], [1]]);
   assert.deepEqual(rows(db, 'SELECT DISTINCT difficulty FROM todos ORDER BY 1'), [['hard'], ['low'], ['med']]);
+  assert.ok(rows(db, "SELECT count(*) FROM events WHERE ends_at_utc <= strftime('%Y-%m-%dT%H:%M:%SZ','now') OR end_date_exclusive <= date('now','localtime')")[0][0] > 0);
 });
 
 const view = () => require('../source/assets/js/planner-view.js');
@@ -92,7 +93,7 @@ test('reader projects only planner fields and distinguishes empty from unsupport
   assert.throws(() => view().readPlanner(db), /schema.*updated/i);
 });
 
-test('agenda groups timed events in the viewer zone but does not shift all-day ranges', () => {
+test('agenda separates past events and groups them by their final occupied date', () => {
   const { groupEvents } = view();
   const events = [
     { id: 1, title: 'Ends today (exclusive)', start_date: '2027-01-01', end_date_exclusive: '2027-01-03' },
@@ -101,10 +102,17 @@ test('agenda groups timed events in the viewer zone but does not shift all-day r
     { id: 4, title: 'All day tomorrow', start_date: '2027-01-04', end_date_exclusive: '2027-01-05' },
     { id: 5, title: 'Already ended', starts_at_utc: '2027-01-03T00:00:00Z', ends_at_utc: '2027-01-03T01:00:00Z' },
     { id: 6, title: 'Next morning', starts_at_utc: '2027-01-03T23:00:00Z', ends_at_utc: '2027-01-04T00:00:00Z' },
+    { id: 7, title: 'Ended at local midnight', starts_at_utc: '2027-01-02T13:00:00Z', ends_at_utc: '2027-01-02T15:00:00Z' },
+    { id: 8, title: 'Pair closes now', starts_at_utc: '2027-01-02T10:00:00Z', ends_at_utc: '2027-01-03T10:00:00Z' },
+    { id: 9, title: 'Cross-day event still going', starts_at_utc: '2027-01-02T11:00:00Z', ends_at_utc: '2027-01-03T11:00:00Z' },
   ];
-  const groups = groupEvents(events, new Date('2027-01-03T10:00:00Z'), 'Asia/Tokyo');
-  assert.deepEqual(groups.map(([date, entries]) => [date, entries.map(e => e.id)]), [
-    ['2027-01-03', [2]], ['2027-01-04', [4, 3, 6]],
+  const { upcoming, past } = groupEvents(events, new Date('2027-01-03T10:00:00Z'), 'Asia/Tokyo');
+  const groupedIds = (groups) => groups.map(([date, entries]) => [date, entries.map(e => e.id)]);
+  assert.deepEqual(groupedIds(upcoming), [
+    ['2027-01-03', [2, 9]], ['2027-01-04', [4, 3, 6]],
+  ]);
+  assert.deepEqual(groupedIds(past), [
+    ['2027-01-03', [8, 5]], ['2027-01-02', [1, 7]],
   ]);
 });
 
@@ -131,6 +139,7 @@ test('agenda shows confirmation, tasks show difficulty, and database text is not
   const events = [
     { id: 1, title: '<img src=x>', confirmed: 0, start_date: '2027-01-03', end_date_exclusive: '2027-01-04' },
     { id: 2, title: 'Booked', confirmed: 1, start_date: '2027-01-03', end_date_exclusive: '2027-01-05' },
+    { id: 3, title: 'Past idea', confirmed: 0, start_date: '2027-01-02', end_date_exclusive: '2027-01-03' },
   ];
   const todos = [
     { id: 1, title: 'Overdue', difficulty: 'hard', due_date: '2027-01-02' },
@@ -142,15 +151,19 @@ test('agenda shows confirmation, tasks show difficulty, and database text is not
   const text = nodes.map(x => x.textContent);
   const badges = nodes.filter(x => x.className === 'planner-item-heading')
     .map(x => x.children.map(label => label.textContent));
-  assert.deepEqual(badges, [['<img src=x>', 'Prospective'], ['Booked', 'Confirmed'], ['Overdue', 'Hard'], ['Done', 'Low']]);
+  assert.deepEqual(badges, [['<img src=x>', 'Prospective'], ['Booked', 'Confirmed'], ['Past idea', 'Prospective'], ['Overdue', 'Hard'], ['Done', 'Low']]);
   assert.ok(text.includes('Completed (1)'));
   assert.ok(text.some(value => value.startsWith('Overdue · ')));
   assert.equal(nodes.some(x => x.tag === 'img'), false);
-  assert.equal(nodes.find(x => x.tag === 'details').open, undefined);
+  const eventDetails = flatten(output.children[0]).find(x => x.tag === 'details');
+  assert.equal(eventDetails.children[0].textContent, 'Completed events (1)');
+  assert.equal(eventDetails.open, undefined);
+  assert.ok(flatten(eventDetails).some(x => x.textContent === 'Past idea'));
 
   const empty = document.createElement('div');
   view().renderPlanner(empty, { events: [], todos: [] }, new Date('2027-01-03T04:00:00Z'), 'UTC', document);
   const emptyText = flatten(empty).map(x => x.textContent);
   assert.ok(emptyText.includes('No upcoming events.'));
   assert.ok(emptyText.includes('No open to-dos.'));
+  assert.ok(!flatten(empty).some(x => x.tag === 'details'));
 });

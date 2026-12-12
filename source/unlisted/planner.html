@@ -10,11 +10,14 @@ exclude: true
 SQLite database and decrypts and reads it in your browser; it does not send the
 passphrase to the server.</p>
 
-<form id="planner-unlock">
-  <label for="planner-passphrase">Passphrase</label>
-  <input type="password" id="planner-passphrase" autocomplete="off" required>
-  <button type="submit">Unlock</button>
-</form>
+<template id="planner-unlock-template">
+  <form id="planner-unlock">
+    <label for="planner-passphrase">Passphrase</label>
+    <input type="password" id="planner-passphrase" autocomplete="off" required>
+    <button type="submit">Unlock</button>
+  </form>
+</template>
+<noscript><p>JavaScript is required to unlock the planner.</p></noscript>
 
 <p id="planner-status" role="status">Locked.</p>
 <div id="planner-output" class="planner-grid"></div>

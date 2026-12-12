@@ -11,10 +11,28 @@
   const MAGIC = 'JEFFPLN1';
   const PBKDF2_ITERATIONS = 310000;
 
+  const status = document.getElementById('planner-status');
+  const { protocol, hostname, href } = window.location;
+  const localPreview = protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(hostname);
+  if (!window.isSecureContext || (protocol !== 'https:' && !localPreview)) {
+    // Refuse to mount the form on HTTP. This is a safety prompt, not a redirect
+    // enforced by the server: a modified HTTP response could bypass it.
+    const secureUrl = new URL(href);
+    secureUrl.protocol = 'https:';
+    const link = document.createElement('a');
+    link.href = secureUrl.href;
+    link.target = '_top';
+    link.textContent = 'Open the HTTPS planner';
+    status.textContent = 'Unlocking requires a secure HTTPS page. ';
+    status.append(link);
+    return;
+  }
+  const template = document.getElementById('planner-unlock-template');
+  template.replaceWith(template.content.cloneNode(true));
   const form = document.getElementById('planner-unlock');
   const input = document.getElementById('planner-passphrase');
-  const status = document.getElementById('planner-status');
   const output = document.getElementById('planner-output');
+  status.textContent = 'Locked.';
 
   function setStatus(text) {
     status.textContent = text;

@@ -156,10 +156,11 @@ test('calendar anchors each event on its first visible Japan date, all-day first
     { id: 7, date: '2027-01-02', starts_at_utc: '2027-01-02T13:00:00Z', ends_at_utc: '2027-01-02T15:00:00Z' },
     { id: 8, date: '2027-01-02', starts_at_utc: '2027-01-02T10:00:00Z', ends_at_utc: '2027-01-03T10:00:00Z' },
     { id: 9, date: '2027-01-02', starts_at_utc: '2027-01-02T11:00:00Z', ends_at_utc: '2027-01-03T11:00:00Z' },
+    { id: 10, date: '2027-01-04', starts_at_utc: null },
   ];
   const groups = groupEvents(events, '2027-01-03');
   assert.deepEqual([...groups].map(([date, entries]) => [date, entries.map(e => e.id)]), [
-    ['2027-01-03', [2, 8, 9, 5]], ['2027-01-04', [4, 3, 6]],
+    ['2027-01-03', [2, 8, 9, 5]], ['2027-01-04', [4, 10, 3, 6]],
   ]);
 });
 
@@ -203,13 +204,13 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   assert.equal(today.children[0].children[1].textContent, 'Not decided');
   const items = flatten(scheduled).filter(n => n.tag === 'li');
   assert.deepEqual(items.map(item => flatten(item).find(n => n.tag === 'strong').textContent),
-    ['Hair appointment', 'Bistro', 'Cafeteria', 'Pick up parcel']);
+    ['Cafeteria', 'Pick up parcel', 'Hair appointment', 'Bistro']);
   const itemText = (index) => flatten(items[index]).map(n => n.textContent);
-  assert.ok(itemText(0).includes(time(events[1].starts_at_utc)));
-  for (const value of [time(events[0].starts_at_utc), 'Dinner', 'Station', 'Window seat']) assert.ok(itemText(1).includes(value));
-  assert.ok(itemText(2).includes('Lunch'));
-  assert.ok(!itemText(2).includes('Time not set'));
-  assert.ok(itemText(3).includes('Time not set'));
+  assert.ok(itemText(2).includes(time(events[1].starts_at_utc)));
+  for (const value of [time(events[0].starts_at_utc), 'Dinner', 'Station', 'Window seat']) assert.ok(itemText(3).includes(value));
+  assert.ok(itemText(0).includes('Lunch'));
+  assert.ok(!itemText(0).includes('Time not set'));
+  assert.ok(itemText(1).includes('Time not set'));
   assert.ok(!flatten(scheduled).some(n => n.textContent === 'Not decided' || n.textContent === 'All day'));
 });
 
@@ -237,9 +238,9 @@ test('today lunch and the weekend work note appear in both saved-slot views', (t
   assert.equal(audit[1].className, '');
   assert.equal(audit[2].className, '');
   assert.equal(audit[3].className, 'planner-slot-warning');
-  // Timed plans sort before untimed ones in the timeline.
+  // Untimed plans sort before timed ones in the timeline.
   assert.deepEqual(timeline.map(n => flatten(n).find(child => child.tag === 'strong').textContent),
-    ['そば', 'Weekend — no work today']);
+    ['Weekend — no work today', 'そば']);
   assert.deepEqual(events.map(e => [e.date, e.kind, e.title, e.starts_at_utc, e.confirmed]), [
     ['2026-12-12', 'lunch', 'そば', '2026-12-12T13:00:00Z', 1],
     ['2026-12-12', 'work_departure', 'Weekend — no work today', null, 1],

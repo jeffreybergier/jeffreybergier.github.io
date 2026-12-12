@@ -71,7 +71,7 @@ const PlannerView = (() => {
       if (!groups.has(date)) groups.set(date, []);
       groups.get(date).push(event);
     }
-    const timeOrder = (event) => event.end_date_exclusive ? 0 : event.starts_at_utc ? 1 : 2;
+    const timeOrder = (event) => event.end_date_exclusive ? 0 : event.starts_at_utc ? 2 : 1;
     for (const entries of groups.values()) {
       entries.sort((a, b) => timeOrder(a) - timeOrder(b) ||
         compare(a.starts_at_utc || a.date, b.starts_at_utc || b.date) || a.id - b.id);

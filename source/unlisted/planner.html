@@ -1,0 +1,32 @@
+---
+layout: page
+title: Planner
+exclude: true
+---
+
+<p>The planner database is an encrypted SQLite file. Enter the passphrase to
+decrypt it in your browser and read it. Nothing leaves this page: decryption
+happens entirely client-side with WebCrypto, and queries run locally on
+sql.js (SQLite compiled to WebAssembly).</p>
+
+<p class="notice"><em>Hello-world build: the database contains a single test
+value, and the demo passphrase is <code>planner-demo</code>. Real data and a
+real passphrase come later.</em></p>
+
+<form id="planner-unlock">
+  <label for="planner-passphrase">Passphrase</label>
+  <input type="password" id="planner-passphrase" autocomplete="off" required>
+  <button type="submit">Unlock</button>
+</form>
+
+<p id="planner-status" role="status">Locked.</p>
+<div id="planner-output"></div>
+
+<script>
+window.PLANNER_CONFIG = {
+  db: "{{ '/assets/data/planner.db.enc' | relative_url }}?v={{ site.time | date: '%s' }}",
+  wasmDir: "{{ '/assets/js/' | relative_url }}"
+};
+</script>
+<script src="{{ '/assets/js/sql-wasm.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/planner.js' | relative_url }}" defer></script>

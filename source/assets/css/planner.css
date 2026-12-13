@@ -66,6 +66,28 @@ button.planner-badge:hover { text-decoration: underline; }
 .planner-days .planner-day-today > * { border-top: 3px solid #aaa; }
 .planner-days .planner-slot-warning { color: #ff9696; }
 .planner-slot-status { display: block; }
+.planner-meal-toggle {
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.planner-meal-toggle::before { content: '▸ '; }
+.planner-meal-toggle[aria-expanded='true']::before { content: '▾ '; }
+.planner-meal-details dl {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: .25rem .6rem;
+  margin: 0;
+}
+.planner-meal-details dt { font-weight: bold; }
+.planner-meal-details dd { margin: 0; white-space: pre-wrap; }
+.planner-meal-reminders ul { margin: 0; padding-inline-start: 1.15rem; }
+.planner-meal-reminders { color: #c6dcae; }
 .planner-day-events { border-inline-start: 2px solid #666; padding-inline-start: .65rem; }
 .planner-day-event + .planner-day-event { margin-top: .35rem; }
 .planner-event-time { font-variant-numeric: tabular-nums; }

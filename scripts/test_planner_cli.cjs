@@ -53,6 +53,28 @@ test('help and preflight work without credentials or a database', () => {
   assert.equal(run('/does/not/exist', ['--check', 'slot', 'update', '2026-02-30', 'lunch', '--time', '14:30'], '').status, 1);
 });
 
+test('secure CLI meal batch previews, applies once, and keeps the last ciphertext on failure', t => {
+  const file = fixture(t);
+  const plan = path.join(path.dirname(file), 'week.json');
+  const date = '2027-01-04';
+  const write = data => fs.writeFileSync(plan, JSON.stringify(data));
+  write({ week: { pickleBatch: 'Cucumber', buy: ['Eggs'] }, dinners: {
+    [date]: { dinner: { title: 'Tasting dinner', confirmed: false }, details: { buy: ['Eggs'], status: 'planned' } },
+  } });
+  const before = fs.readFileSync(file);
+  const args = action => ['meal', action, date, plan];
+  assert.equal(ok(file, args('preview')).wouldChange, true);
+  assert.deepEqual(fs.readFileSync(file), before);
+  assert.equal(ok(file, args('apply')).changed, true);
+  const applied = fs.readFileSync(file);
+  assert.notDeepEqual(applied, before);
+  assert.deepEqual(ok(file, ['meal', 'week', date]).week.shopping, ['Eggs']);
+  assert.equal(ok(file, args('apply')).changed, false);
+  write({ week: { pickleBatch: 'Cabbage' }, dinners: { '2027-01-05': { details: { soup: 'Miso' } } } });
+  unchangedFailure(file, args('apply'));
+  assert.deepEqual(fs.readFileSync(file), applied);
+});
+
 test('slots use Japan time, preserve omitted fields, verify mutations, and avoid no-op rewrites', (t) => {
   const file = fixture(t);
   const title = "そば ' quoted";

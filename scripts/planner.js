@@ -5,9 +5,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { PlannerError, fail, slots, validDate, validTime, operate } = require('./planner_store.js');
 const { withDatabase } = require('./planner_file.js');
+const { monday, loadPlan, operateMeal } = require('./planner_meal_store.js');
 const HELP = `Planner CLI — explicit dates, 24-hour Japan times (Asia/Tokyo)
 
 planner-update day YYYY-MM-DD
+planner-update meal week MONDAY
+planner-update meal preview MONDAY /absolute/path/to/plan.json
+planner-update meal apply MONDAY /absolute/path/to/plan.json
 planner-update slot set YYYY-MM-DD KIND --title TEXT --confirmed|--unconfirmed [OPTIONS]
 planner-update slot update YYYY-MM-DD KIND [OPTIONS]
 planner-update slot delete YYYY-MM-DD KIND
@@ -47,7 +51,15 @@ function parseCommand(args) {
     if (rest.length !== 1) fail('Usage: planner-update day YYYY-MM-DD');
     return { group, date: validDate(rest[0]), options: {} };
   }
-  if (!['slot', 'event', 'todo'].includes(group)) fail('Choose day, slot, event, or todo. Use planner-update --help.');
+  if (group === 'meal') {
+    const [action, day, file] = rest;
+    if (!['week', 'preview', 'apply'].includes(action) || rest.length !== (action === 'week' ? 2 : 3) || (file && !path.isAbsolute(file))) {
+      fail('Use meal week MONDAY or meal preview|apply MONDAY /absolute/plan.json.');
+    }
+    const date = monday(day);
+    return { group, action, date, plan: action === 'week' ? undefined : loadPlan(file, date) };
+  }
+  if (!['slot', 'event', 'todo'].includes(group)) fail('Choose day, slot, event, todo, or meal. Use planner-update --help.');
   const action = rest.shift();
   const actions = group === 'slot' ? ['set', 'update', 'delete'] : group === 'event' ? ['add', 'update', 'delete'] : ['list', 'add', 'update', 'complete', 'reopen', 'delete'];
   if (!actions.includes(action)) fail(`Invalid ${group} action. Use planner-update --help.`);
@@ -109,7 +121,7 @@ async function main(argv) {
   const passphrase = fs.readFileSync(0);
   try {
     if (!passphrase.length || passphrase.includes(10) || passphrase.includes(13) || passphrase.equals(Buffer.from('planner-demo'))) fail('A valid non-demo single-line passphrase is required.');
-    const result = await withDatabase(file, passphrase, db => operate(db, command));
+    const result = await withDatabase(file, passphrase, db => command.group === 'meal' ? operateMeal(db, command) : operate(db, command));
     process.stdout.write(`${JSON.stringify({ ok: true, ...result })}\n`);
   } finally { passphrase.fill(0); }
 }

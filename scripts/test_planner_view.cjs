@@ -233,6 +233,29 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   assert.equal(flatten(items[1]).some(n => n.tag === 'button' || n.tag === 'dialog'), false);
 });
 
+test('meal details expand under the current day and weekly markers use their actual dates', () => {
+  const output = document.createElement('div');
+  const events = [
+    { kind: 'dinner', date: '2027-01-05', title: 'Test meal', confirmed: 0, meal: { soup: 'みそ汁', buy: ['Eggs'], status: 'eaten' } },
+    { kind: 'dinner', date: '2027-01-06', title: 'Dinner out', confirmed: 1 },
+  ];
+  view().renderPlanner(output, { events, todos: [], mealWeeks: [{ monday: '2027-01-04', pickleBatch: 'Cabbage' }] }, new Date('2027-01-05T04:00:00Z'), document);
+  const rows = flatten(output).filter(node => node.tag === 'tbody');
+  const text = node => flatten(node).map(n => n.textContent || '').join('\n');
+  assert.match(text(rows[0]), /Coop order deadline.+for week of/);
+  assert.match(text(rows[5]), /Pickle batch for this week: Cabbage[\s\S]+This week’s shopping: Eggs/);
+  const button = flatten(rows[6]).find(n => n.className === 'planner-meal-toggle');
+  const expanded = rows[6].children.find(n => n.className === 'planner-meal-details');
+  assert.match(button.textContent, /Test meal/);
+  assert.match(text(rows[6]), /Unconfirmed/);
+  assert.equal(expanded.hidden, true);
+  button.onclick();
+  assert.equal(expanded.hidden, false);
+  assert.equal(button.attributes['aria-expanded'], 'true');
+  assert.match(text(expanded), /みそ汁/);
+  assert.equal(flatten(rows[7]).some(n => n.className === 'planner-meal-toggle'), false);
+});
+
 test('calendar notes keep recipe URLs clickable inside the modal', () => {
   const output = document.createElement('div');
   const urls = ['https://example.com/daikon', 'https://example.com/onion?size=1&unit=whole'];

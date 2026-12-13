@@ -27,7 +27,8 @@ function rows(db, sql, params = []) {
 function present(row, table) {
   if (!row) return null;
   if (table === 'todos') return row;
-  return { ...row, confirmed: Boolean(row.confirmed), time: localTime(row.starts_at_utc),
+  const { meal_json, ...entry } = row;
+  return { ...entry, confirmed: Boolean(row.confirmed), time: localTime(row.starts_at_utc),
     end_time: localTime(row.ends_at_utc), end_date: localDate(row.ends_at_utc),
     through: row.end_date_exclusive ? shiftDate(row.end_date_exclusive, -1) : null, timezone: 'Asia/Tokyo' };
 }
@@ -98,7 +99,7 @@ function remove(db, table, row) {
   return { changed: true, entry: present(row, table), deleted: true };
 }
 function operate(db, command) {
-  if (rows(db, 'PRAGMA user_version')[0]?.user_version !== 3) fail('This CLI requires planner schema V3. Use the documented migration first.');
+  if (![3, 4].includes(rows(db, 'PRAGMA user_version')[0]?.user_version)) fail('This CLI requires planner schema V3 or V4. Use the documented migration first.');
   const { group, action, date, kind, id, options } = command;
   if (group === 'day') {
     const records = rows(db, `SELECT * FROM events WHERE date <= ? AND
@@ -141,4 +142,4 @@ function operate(db, command) {
   return persist(db, 'events', previous, next, ['date', 'kind', 'title', 'location', 'notes', 'starts_at_utc', 'ends_at_utc', 'end_date_exclusive', 'confirmed']);
 }
 
-module.exports = { PlannerError, fail, slots, validDate, validTime, operate };
+module.exports = { PlannerError, fail, slots, validDate, validTime, operate, rows, present };

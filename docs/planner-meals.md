@@ -1,6 +1,6 @@
 # Planner meals (V6)
 
-The calendar is read-only in the browser. **Meal planning**, between Lunch and Dinner, shows saved, dated tasks such as pickle prep, extra shopping, and order or delivery reminders. Empty planning cells are neutral, and planning entries do not appear in the audit below the day. All daily columns can show multiple entries, timed first. Any entry with notes has a triangle that expands an indented notes panel directly below the event in the audit, or below the item in its column if it has no audit entry. Both controls open and close the same panel. Notes are plain text with clickable `http://` and `https://` URLs. Entries without notes have no triangle.
+The calendar is read-only in the browser. **Meal planning**, between Lunch and Dinner, shows saved, dated tasks such as pickle prep, extra shopping, and order or delivery reminders. Empty planning cells are neutral. All daily columns can show multiple entries, timed first, and all entries appear in the event list. Any entry with notes has a triangle that expands an indented panel directly below it in that list. A daily-column control opens and closes the same panel. Notes are plain text with clickable `http://` and `https://` URLs. Entries without notes have no triangle.
 
 `events` is the only calendar table. `meal_planning` is an event kind, not a separate table. There is no weekly record and no generated reminder schedule. A week is a Monday–Sunday JST read of the calendar. An agent can use the household rhythm to propose dates, but only saved entries are rendered.
 
@@ -32,7 +32,7 @@ planner-update day 2027-01-03
 planner-update slot add 2027-01-03 meal_planning --title 'Make tsukemono for next week' --unconfirmed
 planner-update slot update ID --time 17:00
 planner-update slot delete ID
-planner-update event update ID --as-meal-planning  # move a known existing reminder out of the audit
+planner-update event update ID --as-meal-planning  # give an existing reminder a place in the Meal planning column
 planner-update meal week 2027-01-04
 planner-update meal preview 2027-01-04 /absolute/private/plan.json
 planner-update meal apply 2027-01-04 /absolute/private/plan.json

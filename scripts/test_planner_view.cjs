@@ -234,7 +234,7 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   assert.equal(flatten(items[1]).some(n => n.tag === 'button' || n.tag === 'dialog'), false);
 });
 
-test('planning is an optional column outside the audit and multiple dinners expand independently', () => {
+test('planning entries share notes with the event list and multiple dinners expand independently', () => {
   const output = document.createElement('div');
   const events = [
     { id: 5, kind: 'dinner', date: '2027-01-05', title: 'Test meal', confirmed: 0, notes: 'みそ汁\nBuy: Eggs'  },
@@ -250,12 +250,21 @@ test('planning is an optional column outside the audit and multiple dinners expa
   const rows = flatten(output).filter(node => node.tag === 'tbody');
   const text = node => flatten(node).map(n => n.textContent || '').join('\n');
   assert.match(text(rows[4].children[0].children[3]), /Make pickles[\s\S]+Buy eggs/);
-  assert.equal(rows[4].children.some(row => row.className === 'planner-event-row'), false);
-  const planningItem = rows[4].children[0].children[3].children[0];
+  const planningCell = rows[4].children[0].children[3];
+  const planningToggle = flatten(planningCell).find(node => node.tag === 'button');
+  const eventList = rows[4].children.find(row => row.className === 'planner-event-row');
+  const planningItem = flatten(eventList).find(node => node.tag === 'li' && /Make pickles/.test(text(node)));
+  const listToggle = flatten(planningItem).find(node => node.tag === 'button');
   const planningPanel = planningItem.children.find(node => node.className === 'planner-entry-notes');
+  assert.equal(planningToggle.attributes['aria-controls'], planningPanel.id);
+  assert.equal(listToggle.attributes['aria-controls'], planningPanel.id);
+  assert.equal(flatten(planningCell).some(node => node.className === 'planner-entry-notes'), false);
   assert.equal(planningPanel.hidden, true);
-  planningItem.children[0].onclick();
+  planningToggle.onclick();
   assert.equal(planningPanel.hidden, false);
+  listToggle.onclick();
+  assert.equal(planningPanel.hidden, true);
+  assert.match(text(eventList), /Buy eggs/);
   assert.match(text(rows[6].children[0].children[1]), /Leave for office[\s\S]+Leave for client/);
   assert.match(text(rows[6].children[0].children[2]), /Lunch at work[\s\S]+Later lunch/);
   assert.equal(rows[6].children[0].children[3].textContent, '—');

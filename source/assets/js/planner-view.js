@@ -138,10 +138,10 @@ const PlannerView = (() => {
     }
   }
 
-  // Both disclosures control one panel, housed under the audit entry if it has one.
+  // Column and event-list disclosures share one panel, always under the listed event.
   function dayNotes(date, node) {
     const entries = new Map();
-    function control(event, label, host, inAudit = false) {
+    function control(event, label, inAudit = false) {
       if (!event.notes?.trim()) return node(inAudit ? 'strong' : 'span', label);
       if (!entries.has(event)) {
         const panel = node('div', null, 'planner-entry-notes');
@@ -150,11 +150,9 @@ const PlannerView = (() => {
         const content = node('p', null, 'planner-notes');
         appendLinkedText(content, event.notes, node);
         panel.append(content);
-        entries.set(event, { panel, host, controls: [] });
+        entries.set(event, { panel, controls: [] });
       }
-      const entry = entries.get(event);
-      if (inAudit) entry.host = host;
-      const { panel, controls } = entry;
+      const { panel, controls } = entries.get(event);
       const button = node('button', label, 'planner-entry-toggle');
       button.type = 'button';
       button.setAttribute('aria-controls', panel.id);
@@ -166,10 +164,7 @@ const PlannerView = (() => {
       });
       return button;
     }
-    function mount() {
-      for (const { panel, host } of entries.values()) host.append(panel);
-    }
-    return { control, mount };
+    return { control, panelFor: event => entries.get(event)?.panel };
   }
 
   function renderEventRow(events, notes, node) {
@@ -184,10 +179,12 @@ const PlannerView = (() => {
       const time = eventTime(event);
       if (time) heading.append(node('span', time, 'planner-event-time'));
       if (slot) heading.append(node('span', slot, 'planner-badge'));
-      heading.append(notes.control(event, event.title, item, true),
+      heading.append(notes.control(event, event.title, true),
         node('span', event.confirmed ? 'Confirmed' : 'Prospective', event.confirmed ? 'planner-badge planner-positive' : 'planner-badge'));
       item.append(heading);
       if (event.location) item.append(node('p', event.location, 'planner-meta'));
+      const panel = notes.panelFor(event);
+      if (panel) item.append(panel);
       list.append(item);
     }
     cell.append(list);
@@ -207,7 +204,7 @@ const PlannerView = (() => {
       compare(a.starts_at_utc ?? '\uffff', b.starts_at_utc ?? '\uffff') || (a.id ?? 0) - (b.id ?? 0));
     const first = shiftDate(today, -6);
     const last = shiftDate(today, 14);
-    const eventsByDate = groupEvents(snapshot.events.filter(event => event.kind !== 'meal_planning'), first);
+    const eventsByDate = groupEvents(snapshot.events, first);
     const panel = node('section', null, 'planner-panel');
     panel.append(node('h2', 'Daily plan'), node('p', 'Japan time (JST)', 'planner-meta'));
     const table = node('table', null, 'planner-days');
@@ -239,7 +236,7 @@ const PlannerView = (() => {
           const item = node('div', null, warn && !plan.confirmed ? 'planner-slot-item planner-slot-warning' : 'planner-slot-item');
           const time = eventTime(plan);
           const label = time ? `${time} · ${plan.title}` : plan.title;
-          item.append(notes.control(plan, label, item));
+          item.append(notes.control(plan, label));
           if (!plan.confirmed) item.append(node('small', 'Unconfirmed', 'planner-slot-status'));
           if (plan.location) item.append(node('p', plan.location, 'planner-meta'));
           cell.append(item);
@@ -248,7 +245,6 @@ const PlannerView = (() => {
       }
       const events = eventsByDate.get(date);
       const audit = events ? renderEventRow(events, notes, node) : null;
-      notes.mount();
       body.append(row);
       if (audit) body.append(audit);
       table.append(body);

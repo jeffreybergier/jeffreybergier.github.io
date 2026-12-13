@@ -25,6 +25,13 @@ Remote restaurant images and other externally hosted browser resources still
 require connectivity; this makes the local server start offline, not every
 external resource available offline.
 
+### Preview the Planner with Fictional Data
+
+Run `node scripts/planner_preview.js`, then open `http://127.0.0.1:9091/`.
+The loopback preview uses an in-memory synthetic database: no production
+passphrase, database copy, or generated fixture in the checkout. See
+[meal planning and publishing checks](docs/planner-meals.md).
+
 ### Update the Encrypted Planner
 
 On refAInery, `~/.local/bin/planner-update` (managed by chezmoi) runs the CLI
@@ -81,7 +88,7 @@ SQL files must contain SQLite statements, not dot commands or transaction
 controls; remove private temporary SQL files after use. `rotate-demo` only
 converts the original public fixture, not an already-private database.
 
-The structured CLI requires schema V3. See [V3](docs/planner-v3.md) and
+The structured CLI supports schemas V3 and V4. See [meal planning (V4)](docs/planner-meals.md), [V3](docs/planner-v3.md), and
 [V1](docs/planner-v1.md). For a fresh database, initialize with
 `scripts/planner_schema.sql`, then apply `scripts/planner_migrate_v2.sql` and
 `scripts/planner_migrate_v3.sql` once each via the maintenance updater. The

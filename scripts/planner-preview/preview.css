@@ -1,0 +1,5 @@
+html { color-scheme: dark; }
+body { margin: 0; background: #181818; color: #e4e4e4; font: 1rem/1.45 system-ui, sans-serif; }
+main { max-width: 58rem; margin: auto; padding: 1rem; }
+.fixture-banner { padding: .6rem 1rem; background: #443300; border: 1px solid #b19143; color: #ffe5a0; }
+.planner-days tbody > tr:first-child { border-top: 1px solid #555; }

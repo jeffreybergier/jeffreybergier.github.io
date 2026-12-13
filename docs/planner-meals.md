@@ -20,7 +20,7 @@ printf '%s\n' "$calendar" | node scripts/planner_preview.js --calendar-stdin
 unset calendar
 ```
 
-Open the private URL printed on port 9092. Keep that URL local; it grants access for the lifetime of the server. Do not bind this mode to the network, share captures, redirect the data into files, or enroll it in CI. The server keeps the test SQLite in memory only and the private route is not a production artifact. This is a calendar snapshot, not a backup: it contains only the supplied events and slots, not the full database or its to-dos. Apply only reviewed changes through the secure updater when promoting them; never replace the live database with the cropped preview.
+Open the private URL printed on port 9092. Add `--meal-week MONDAY /absolute/private/plan.json` to the same command for each reviewed draft week to overlay. The patch uses the same checks as `planner-update meal preview`, but modifies only the in-memory copy. Omit `dinner` when enriching an existing slot so its time, title, and confirmation are preserved. Keep the URL local; it grants access for the lifetime of the server. Do not bind this mode to the network, share captures, redirect the data into files, or enroll it in CI. The server keeps the test SQLite in memory only and the private route is not a production artifact. This is a calendar snapshot, not a backup: it contains only the supplied events and slots, not the full database or its to-dos. Apply only reviewed changes through the secure updater when promoting them; never replace the live database with the cropped preview.
 
 ## Reading and editing (refAInery)
 

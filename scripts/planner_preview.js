@@ -7,7 +7,7 @@ const path = require('node:path');
 const assets = path.join(__dirname, '../source/assets');
 const initSqlJs = require('../source/assets/js/sql-wasm.js');
 const Meals = require('../source/assets/js/planner-meals.js');
-const { parsePlan, operateMeal } = require('./planner_meal_store.js');
+const { parsePlan, operateMeal, monday, loadPlan } = require('./planner_meal_store.js');
 
 function copyCalendar(db, days) {
   const entries = new Map();
@@ -34,7 +34,7 @@ function copyCalendar(db, days) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, values);
 }
 
-async function fixture(wasmBinary, calendar) {
+async function fixture(wasmBinary, calendar, mealPlans) {
   const SQL = await initSqlJs({ wasmBinary });
   const db = new SQL.Database();
   try {
@@ -43,6 +43,7 @@ async function fixture(wasmBinary, calendar) {
     if (calendar) {
       copyCalendar(db, calendar);
       db.run(readFileSync(path.join(__dirname, 'planner_migrate_v4.sql'), 'utf8'));
+      for (const { date, plan } of mealPlans) operateMeal(db, { action: 'apply', date, plan });
       return db.export();
     }
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -65,7 +66,7 @@ async function fixture(wasmBinary, calendar) {
   } finally { db.close(); }
 }
 
-async function createPreviewServer({ calendar } = {}) {
+async function createPreviewServer({ calendar, mealPlans = [] } = {}) {
   const prefix = calendar ? `/private-${randomBytes(24).toString('hex')}` : '';
   const files = new Map();
   function add(route, type, bytes) { files.set(prefix + route, { type, bytes }); }
@@ -73,7 +74,8 @@ async function createPreviewServer({ calendar } = {}) {
   const page = local('index.html');
   add('/', 'text/html; charset=utf-8', calendar ? page.toString('utf8')
     .replace('KumaUsa Planner — Test Data', 'KumaUsa Planner — Private Test Copy')
-    .replace('TEST DATA</strong> · Local synthetic preview · No real planner data', 'PRIVATE TEST COPY</strong> · Local snapshot · Not the live planner') : page);
+    .replace('TEST DATA</strong> · Local synthetic preview · No real planner data',
+      `PRIVATE TEST COPY</strong> · ${mealPlans.length ? 'Calendar and draft meal plans' : 'Local snapshot'} · Not the live planner`) : page);
   add('/preview.js', 'text/javascript; charset=utf-8', local('preview.js'));
   add('/preview.css', 'text/css; charset=utf-8', local('preview.css'));
   for (const name of ['sql-wasm.js', 'planner-meals.js', 'planner-view.js']) {
@@ -82,7 +84,7 @@ async function createPreviewServer({ calendar } = {}) {
   const wasm = readFileSync(path.join(assets, 'js/sql-wasm.wasm'));
   add('/assets/js/sql-wasm.wasm', 'application/wasm', wasm);
   add('/assets/css/planner.css', 'text/css; charset=utf-8', readFileSync(path.join(assets, 'css/planner.css')));
-  add('/fixture.sqlite', 'application/octet-stream', await fixture(wasm, calendar));
+  add('/fixture.sqlite', 'application/octet-stream', await fixture(wasm, calendar, mealPlans));
   const server = createServer((req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
@@ -102,8 +104,17 @@ async function createPreviewServer({ calendar } = {}) {
 
 async function main(args) {
   let calendar;
+  const mealPlans = [];
   if (args.length) {
-    if (args.length !== 1 || args[0] !== '--calendar-stdin' || process.stdin.isTTY) throw new Error('Use --calendar-stdin with private planner-update day JSON lines.');
+    if (args[0] !== '--calendar-stdin' || process.stdin.isTTY || (args.length - 1) % 3 !== 0) {
+      throw new Error('Use --calendar-stdin [--meal-week MONDAY /absolute/plan.json] with private day JSON lines.');
+    }
+    for (let i = 1; i < args.length; i += 3) {
+      if (args[i] !== '--meal-week' || !path.isAbsolute(args[i + 2])) throw new Error('Use --meal-week MONDAY /absolute/plan.json.');
+      const date = monday(args[i + 1]);
+      if (mealPlans.some(week => week.date === date)) throw new Error('Provide at most one meal patch for each week.');
+      mealPlans.push({ date, plan: loadPlan(args[i + 2], date) });
+    }
     let length = 0;
     const chunks = [];
     for await (const chunk of process.stdin) {
@@ -115,7 +126,7 @@ async function main(args) {
     catch { throw new Error('Calendar copy needs successful planner-update day JSON lines.'); }
   }
   // No errors from SQLite or JSON containing calendar data should reach logs.
-  const server = await createPreviewServer({ calendar }).catch(error => {
+  const server = await createPreviewServer({ calendar, mealPlans }).catch(error => {
     if (calendar) throw new Error('Could not build the private calendar copy from the supplied days.');
     throw error;
   });

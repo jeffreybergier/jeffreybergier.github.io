@@ -88,9 +88,9 @@ test('reader projects only planner fields and distinguishes empty from unsupport
   const result = view().readPlanner(db);
   assert.deepEqual(result.todos, [{ id: 1, title: 'A task', notes: null, due_date: null, completed_at_utc: null, difficulty: 'med' }]);
   db.run('DROP TABLE events');
-  assert.throws(() => view().readPlanner(db), /schema.*updated/i);
+  assert.throws(() => view().readPlanner(db), /プランナーの形式/);
   db.run('PRAGMA user_version = 99');
-  assert.throws(() => view().readPlanner(db), /schema.*updated/i);
+  assert.throws(() => view().readPlanner(db), /プランナーの形式/);
 });
 
 test('V2 migration preserves events and tasks and validates daily slots', (t) => {
@@ -115,7 +115,7 @@ test('V2 migration preserves events and tasks and validates daily slots', (t) =>
     ['2027-01-01', 'lunch', 'Provided by work', 0], ['2027-01-01', 'dinner', 'Reserved bistro', 1],
   ]);
   db.run('DROP TABLE daily_slots');
-  assert.throws(() => view().readPlanner(db), /schema.*updated/i);
+  assert.throws(() => view().readPlanner(db), /プランナーの形式/);
 });
 
 test('V3 migration merges slots and events, preserves ranges, and permits a start without an end', (t) => {
@@ -198,21 +198,21 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   const today = flatten(output).filter(n => n.tag === 'tbody')[6];
   const slot = today.children[0].children[4];
   const scheduled = today.children.find(row => row.className === 'planner-event-row');
-  const time = date => new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
+  const time = date => new Intl.DateTimeFormat('ja', { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
   assert.ok(flatten(slot).some(n => n.textContent === `${time(events[0].starts_at_utc)} · Bistro`));
   assert.ok(flatten(slot).some(n => n.textContent === 'Station'));
   assert.ok(flatten(today.children[0].children[2]).some(n => n.textContent === 'Cafeteria'));
-  assert.equal(today.children[0].children[1].textContent, 'Not decided');
+  assert.equal(today.children[0].children[1].textContent, '未定');
   const items = flatten(scheduled).filter(n => n.tag === 'li');
   assert.deepEqual(items.map(item => flatten(item).find(n => ['strong', 'button'].includes(n.tag)).textContent),
     ['Cafeteria', 'Pick up parcel', 'Hair appointment', 'Bistro']);
   const itemText = (index) => flatten(items[index]).map(n => n.textContent);
   assert.ok(itemText(2).includes(time(events[1].starts_at_utc)));
-  for (const value of [time(events[0].starts_at_utc), 'Dinner', 'Station']) assert.ok(itemText(3).includes(value));
-  assert.ok(itemText(0).includes('Lunch'));
+  for (const value of [time(events[0].starts_at_utc), '夕食', 'Station']) assert.ok(itemText(3).includes(value));
+  assert.ok(itemText(0).includes('昼食'));
   assert.ok(!itemText(0).includes('Time not set'));
   assert.equal(flatten(items[1]).some(n => n.className === 'planner-event-time'), false);
-  assert.ok(!flatten(scheduled).some(n => n.textContent === 'Not decided' || n.textContent === 'All day' || n.textContent === 'Time not set'));
+  assert.ok(!flatten(scheduled).some(n => n.textContent === '未定' || n.textContent === '終日' || n.textContent === 'Time not set'));
   const [slotButton, auditButton] = [slot, items[3]].map(entry => flatten(entry).find(n => n.tag === 'button'));
   const panels = flatten(today).filter(node => node.className === 'planner-entry-notes');
   assert.equal(panels.length, 1);
@@ -313,7 +313,7 @@ test('today lunch and the weekend work note appear in both saved-slot views', (t
   const eventRows = today.children.filter(row => row.className === 'planner-event-row');
   assert.equal(eventRows.length, 1, 'Saved plans also render in the day timeline');
   const timeline = eventRows[0].children[0].children[0].children; // tr > td > ul > li
-  const time = new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date('2026-12-12T13:00:00Z'));
+  const time = new Intl.DateTimeFormat('ja', { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date('2026-12-12T13:00:00Z'));
   assert.ok(flatten(audit[2]).some(node => node.textContent === `${time} · そば`));
   assert.ok(flatten(audit[1]).some(node => node.textContent === 'Weekend — no work today'));
   // Only the still-undecided dinner slot warns; decided slots stay quiet.
@@ -335,8 +335,8 @@ test('daily plan covers today when its date has no saved plans', () => {
   view().renderPlanner(output, { events: [], todos: [] }, new Date('2026-12-12T14:00:00Z'), document);
   const days = flatten(output).filter(n => n.tag === 'tbody');
   assert.equal(days.length, 21);
-  assert.match(days[6].children[0].children[0].textContent, /^Today · /);
-  assert.equal(days[6].children[0].children[2].textContent, 'Not decided');
+  assert.match(days[6].children[0].children[0].textContent, /^今日 · /);
+  assert.equal(days[6].children[0].children[2].textContent, '未定');
 });
 
 test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot states', () => {
@@ -352,27 +352,27 @@ test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot 
     new Date('2026-12-31T15:00:00Z'), document);
   const daily = output.children[0];
   const header = flatten(daily).find(n => n.tag === 'thead').children[0];
-  assert.deepEqual(header.children.map(n => n.textContent), ['Date', 'Leave for work', 'Lunch', 'Meal planning', 'Dinner']);
+  assert.deepEqual(header.children.map(n => n.textContent), ['日付', '出勤', '昼食', '献立', '夕食']);
   const days = flatten(daily).filter(n => n.tag === 'tbody').map(n => n.children[0]);
   assert.equal(days.length, 21);
   assert.equal(days.filter(n => n.className === 'planner-day-past').length, 6);
   assert.equal(days[5].className, 'planner-day-past');
   assert.equal(days[6].className, 'planner-day-today');
-  assert.match(days[6].children[0].textContent, /^Today · /);
+  assert.match(days[6].children[0].textContent, /^今日 · /);
   assert.deepEqual(days.map(n => n.children.length), Array(21).fill(5));
-  assert.deepEqual(days[0].children[4].children[0].children.map(n => n.textContent), ['First visible dinner', 'Unconfirmed']);
+  assert.deepEqual(days[0].children[4].children[0].children.map(n => n.textContent), ['First visible dinner', '未確定']);
   assert.equal(days[0].children[4].children[0].className, 'planner-slot-item');
-  assert.ok(flatten(days[5]).some(n => n.textContent === 'Not decided'));
+  assert.ok(flatten(days[5]).some(n => n.textContent === '未定'));
   assert.equal(flatten(days[5]).some(n => n.className === 'planner-slot-warning'), false);
   assert.ok(flatten(days[20].children[2]).some(node => node.textContent === 'Provided by work'));
   const [, work, lunch, planning, dinner] = days[6].children;
   assert.ok(flatten(work).some(node => node.textContent === '08:10'));
   assert.equal(work.className, '');
-  assert.equal(lunch.textContent, 'Not decided');
+  assert.equal(lunch.textContent, '未定');
   assert.equal(lunch.className, 'planner-slot-warning');
   assert.equal(planning.className, '');
   assert.equal(dinner.children[0].className, 'planner-slot-item planner-slot-warning');
-  assert.deepEqual(dinner.children[0].children.map(n => n.textContent), ['<b>Coop kit</b>', 'Unconfirmed']);
+  assert.deepEqual(dinner.children[0].children.map(n => n.textContent), ['<b>Coop kit</b>', '未確定']);
   assert.equal(flatten(daily).some(n => n.textContent === 'Outside window'), false);
 });
 
@@ -399,14 +399,14 @@ test('calendar inlines events on their dates, preserves task labels, and renders
   assert.deepEqual(flatten(todayEvents).filter(n => ['strong', 'button'].includes(n.tag)).map(n => n.textContent),
     ['<img src=x>', 'Booked', 'Morning appointment']);
   const eventText = flatten(todayEvents).map(n => n.textContent);
-  const jstTime = date => new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
+  const jstTime = date => new Intl.DateTimeFormat('ja', { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
   assert.ok(eventText.includes(`${jstTime('2027-01-03T00:00:00Z')} – ${jstTime('2027-01-03T01:00:00Z')}`));
-  for (const value of ['Prospective', 'Clinic']) assert.ok(eventText.includes(value));
+  for (const value of ['予定', 'Clinic']) assert.ok(eventText.includes(value));
   assert.ok(flatten(todayEvents).some(n => n.textContent === 'Bring ID'));
   assert.equal(flatten(calendar).some(n => n.tag === 'img'), false);
   const taskText = flatten(tasks).map(n => n.textContent);
-  for (const value of ['Hard', 'Low', 'Completed (1)']) assert.ok(taskText.includes(value));
-  assert.ok(taskText.some(value => value.startsWith('Overdue · ')));
+  for (const value of ['高', '低', '完了済み (1)']) assert.ok(taskText.includes(value));
+  assert.ok(taskText.some(value => value.startsWith('期限切れ · ')));
 });
 
 test('Show later dates appends scheduled dates within the same calendar', () => {
@@ -421,7 +421,7 @@ test('Show later dates appends scheduled dates within the same calendar', () => 
   const [calendar] = output.children;
   const days = () => flatten(calendar).filter(n => n.tag === 'tbody');
   const button = flatten(calendar).find(n => n.tag === 'button');
-  assert.equal(button.textContent, 'Show later dates');
+  assert.equal(button.textContent, '以降の日付を表示');
   assert.equal(days().length, 21);
   button.onclick();
   assert.equal(days().length, 24);

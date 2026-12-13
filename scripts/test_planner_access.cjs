@@ -50,7 +50,7 @@ test('secure HTTPS and loopback development mount the unlock form', () => {
   for (const url of ['https://jeffburg.com/unlisted/planner.html', 'http://localhost:9090/', 'http://127.0.0.1:9090/', 'http://[::1]:9090/']) {
     const { mounted, canSubmit, status } = boot(url, true);
     assert.ok(mounted && canSubmit, url);
-    assert.equal(status.textContent, 'Locked.');
+    assert.equal(status.textContent, 'ロック中。');
   }
   assert.equal(boot('http://localhost:9090/', false).mounted, false);
   assert.equal(boot('http://jeffburg.com/unlisted/planner.html', true).mounted, false);

@@ -1,25 +1,25 @@
 ---
 layout: page
-title: Planner
+title: プランナー
 exclude: true
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/planner.css' | relative_url }}">
 
-<p>Enter your passphrase to unlock the planner. This page downloads the encrypted
-SQLite database and decrypts and reads it in your browser; it does not send the
-passphrase to the server.</p>
+<p>パスフレーズを入力してプランナーのロックを解除します。このページは暗号化された
+SQLite データベースをダウンロードし、ブラウザ内で復号して表示します。
+パスフレーズをサーバーに送信することはありません。</p>
 
 <template id="planner-unlock-template">
   <form id="planner-unlock">
-    <label for="planner-passphrase">Passphrase</label>
+    <label for="planner-passphrase">パスフレーズ</label>
     <input type="password" id="planner-passphrase" autocomplete="off" required>
-    <button type="submit">Unlock</button>
+    <button type="submit">ロック解除</button>
   </form>
 </template>
-<noscript><p>JavaScript is required to unlock the planner.</p></noscript>
+<noscript><p>プランナーのロック解除には JavaScript が必要です。</p></noscript>
 
-<p id="planner-status" role="status">Locked.</p>
+<p id="planner-status" role="status">ロック中。</p>
 <div id="planner-output" class="planner-grid"></div>
 
 <script>

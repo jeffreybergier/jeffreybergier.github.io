@@ -15,7 +15,7 @@ const PlannerView = (() => {
   }
 
   function readPlanner(db) {
-    const unsupported = 'Unsupported planner schema. Refresh the page or ask for an updated planner export.';
+    const unsupported = 'サポートされていないプランナーの形式です。ページを再読み込みするか、新しいプランナーのエクスポートを入手してください。';
     const version = select(db, 'PRAGMA user_version')[0]?.user_version;
     if (![1, 2, 3, 4, 5, 6].includes(version)) throw new Error(unsupported);
     try {
@@ -40,7 +40,7 @@ const PlannerView = (() => {
   const midnightUtc = (date) => new Date(`${date}T00:00:00Z`);
   // Date-only ranges use calendar days, independent of the viewer's time zone.
   const lastAllDay = (event) => new Date(midnightUtc(event.end_date_exclusive).getTime() - 86400000);
-  const shortDate = new Intl.DateTimeFormat(undefined, {
+  const shortDate = new Intl.DateTimeFormat('ja', {
     timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
   });
 
@@ -58,7 +58,7 @@ const PlannerView = (() => {
   const japanZone = 'Asia/Tokyo';
   const plannerDay = localDateKey(japanZone);
   const formatDate = (date) => shortDate.format(midnightUtc(date));
-  const formatTime = new Intl.DateTimeFormat(undefined, { timeZone: japanZone, hour: 'numeric', minute: '2-digit' });
+  const formatTime = new Intl.DateTimeFormat('ja', { timeZone: japanZone, hour: 'numeric', minute: '2-digit', hour12: false });
 
   function groupEvents(events, firstDay) {
     const groups = new Map();
@@ -90,8 +90,8 @@ const PlannerView = (() => {
     };
   }
 
-  const slotLabels = new Map([['work_departure', 'Leave for work'], ['lunch', 'Lunch'], ['meal_planning', 'Meal planning'], ['dinner', 'Dinner']]);
-  const compactDate = new Intl.DateTimeFormat(undefined, {
+  const slotLabels = new Map([['work_departure', '出勤'], ['lunch', '昼食'], ['meal_planning', '献立'], ['dinner', '夕食']]);
+  const compactDate = new Intl.DateTimeFormat('ja', {
     timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric',
   });
 
@@ -104,8 +104,8 @@ const PlannerView = (() => {
   function eventTime(event) {
     if (event.end_date_exclusive) {
       const finalDay = lastAllDay(event);
-      if (finalDay.getTime() === midnightUtc(event.date).getTime()) return 'All day';
-      return `All day · ${formatDate(event.date)} – ${shortDate.format(finalDay)}`;
+      if (finalDay.getTime() === midnightUtc(event.date).getTime()) return '終日';
+      return `終日 · ${formatDate(event.date)} – ${shortDate.format(finalDay)}`;
     }
     if (!event.starts_at_utc) return null;
     const start = new Date(event.starts_at_utc);
@@ -180,7 +180,7 @@ const PlannerView = (() => {
       if (time) heading.append(node('span', time, 'planner-event-time'));
       if (slot) heading.append(node('span', slot, 'planner-badge'));
       heading.append(notes.control(event, event.title, true),
-        node('span', event.confirmed ? 'Confirmed' : 'Prospective', event.confirmed ? 'planner-badge planner-positive' : 'planner-badge'));
+        node('span', event.confirmed ? '確定' : '予定', event.confirmed ? 'planner-badge planner-positive' : 'planner-badge'));
       item.append(heading);
       if (event.location) item.append(node('p', event.location, 'planner-meta'));
       const panel = notes.panelFor(event);
@@ -206,11 +206,11 @@ const PlannerView = (() => {
     const last = shiftDate(today, 14);
     const eventsByDate = groupEvents(snapshot.events, first);
     const panel = node('section', null, 'planner-panel');
-    panel.append(node('h2', 'Daily plan'), node('p', 'Japan time (JST)', 'planner-meta'));
+    panel.append(node('h2', '一日の予定'), node('p', '日本時間 (JST)', 'planner-meta'));
     const table = node('table', null, 'planner-days');
     const header = node('thead');
     const headings = node('tr');
-    for (const label of ['Date', ...slotLabels.values()]) {
+    for (const label of ['日付', ...slotLabels.values()]) {
       const cell = node('th', label);
       cell.scope = 'col';
       headings.append(cell);
@@ -222,7 +222,7 @@ const PlannerView = (() => {
       const body = node('tbody');
       const row = node('tr', null, date < today ? 'planner-day-past' : date === today ? 'planner-day-today' : '');
       const dateLabel = date.slice(0, 4) === today.slice(0, 4) ? compactDate.format(midnightUtc(date)) : formatDate(date);
-      const heading = node('th', date === today ? `Today · ${dateLabel}` : dateLabel);
+      const heading = node('th', date === today ? `今日 · ${dateLabel}` : dateLabel);
       heading.scope = 'rowgroup';
       row.append(heading);
       const notes = dayNotes(date, node);
@@ -231,13 +231,13 @@ const PlannerView = (() => {
         const optional = slot === 'meal_planning';
         const warn = date >= today && !optional;
         const cell = node('td', null, !entries.length && warn ? 'planner-slot-warning' : '');
-        if (!entries.length) cell.textContent = optional ? '—' : 'Not decided';
+        if (!entries.length) cell.textContent = optional ? '—' : '未定';
         for (const plan of entries) {
           const item = node('div', null, warn && !plan.confirmed ? 'planner-slot-item planner-slot-warning' : 'planner-slot-item');
           const time = eventTime(plan);
           const label = time ? `${time} · ${plan.title}` : plan.title;
           item.append(notes.control(plan, label));
-          if (!plan.confirmed) item.append(node('small', 'Unconfirmed', 'planner-slot-status'));
+          if (!plan.confirmed) item.append(node('small', '未確定', 'planner-slot-status'));
           if (plan.location) item.append(node('p', plan.location, 'planner-meta'));
           cell.append(item);
         }
@@ -255,7 +255,7 @@ const PlannerView = (() => {
 
     const later = [...new Set(snapshot.events.map(event => event.date).filter(date => date > last))].sort();
     if (later.length) {
-      const button = node('button', 'Show later dates', 'planner-show-later');
+      const button = node('button', '以降の日付を表示', 'planner-show-later');
       button.type = 'button';
       button.addEventListener('click', () => {
         const [firstHeading] = later.map(appendDay);
@@ -277,15 +277,15 @@ const PlannerView = (() => {
       return element;
     }
     const tasks = node('section', null, 'planner-panel');
-    tasks.append(node('h2', 'To-dos'));
+    tasks.append(node('h2', 'やること'));
     const { open, completed } = sortTodos(snapshot.todos);
-    const difficulty = { low: 'Low', med: 'Med', hard: 'Hard' };
+    const difficulty = { low: '低', med: '中', hard: '高' };
     function taskList(entries, isComplete) {
       const list = node('ul', null, 'planner-list');
       for (const task of entries) {
-        let meta = 'No due date';
-        if (isComplete) meta = `Completed · ${formatDate(plannerDay(new Date(task.completed_at_utc)))}`;
-        else if (task.due_date) meta = `${task.due_date < today ? 'Overdue' : 'Due'} · ${formatDate(task.due_date)}`;
+        let meta = '期限なし';
+        if (isComplete) meta = `完了 · ${formatDate(plannerDay(new Date(task.completed_at_utc)))}`;
+        else if (task.due_date) meta = `${task.due_date < today ? '期限切れ' : '期限'} · ${formatDate(task.due_date)}`;
         const item = node('li', null, 'planner-item');
         const heading = node('div', null, 'planner-item-heading');
         heading.append(node('strong', task.title), node('span', difficulty[task.difficulty], 'planner-badge'));
@@ -295,10 +295,10 @@ const PlannerView = (() => {
       }
       return list;
     }
-    tasks.append(open.length ? taskList(open, false) : node('p', 'No open to-dos.', 'planner-empty'));
+    tasks.append(open.length ? taskList(open, false) : node('p', '未完了のやることはありません。', 'planner-empty'));
     if (completed.length) {
       const details = node('details', null, 'planner-completed');
-      details.append(node('summary', `Completed (${completed.length})`), taskList(completed, true));
+      details.append(node('summary', `完了済み (${completed.length})`), taskList(completed, true));
       tasks.append(details);
     }
     output.textContent = '';

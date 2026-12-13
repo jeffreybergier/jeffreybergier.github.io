@@ -22,8 +22,8 @@
     const link = document.createElement('a');
     link.href = secureUrl.href;
     link.target = '_top';
-    link.textContent = 'Open the HTTPS planner';
-    status.textContent = 'Unlocking requires a secure HTTPS page. ';
+    link.textContent = 'HTTPSプランナーを開く';
+    status.textContent = 'ロック解除には安全なHTTPSページが必要です。';
     status.append(link);
     return;
   }
@@ -32,7 +32,7 @@
   const form = document.getElementById('planner-unlock');
   const input = document.getElementById('planner-passphrase');
   const output = document.getElementById('planner-output');
-  status.textContent = 'Locked.';
+  status.textContent = 'ロック中。';
 
   function setStatus(text) {
     status.textContent = text;
@@ -41,7 +41,7 @@
   async function decryptBlob(blob, passphrase) {
     const bytes = new Uint8Array(blob);
     if (new TextDecoder().decode(bytes.subarray(0, MAGIC.length)) !== MAGIC) {
-      throw new Error('Not a planner database (bad magic).');
+      throw new Error('プランナーのデータベースではありません。');
     }
     const salt = bytes.slice(8, 24);
     const iv = bytes.slice(24, 36);
@@ -80,18 +80,18 @@
     input.disabled = true;
     form.querySelector('button').disabled = true;
     try {
-      setStatus('Fetching encrypted database…');
+      setStatus('暗号化データベースを取得中…');
       const response = await fetch(window.PLANNER_CONFIG.db, { cache: 'no-cache' });
       if (!response.ok) {
-        throw new Error('Could not fetch the encrypted database (HTTP ' + response.status + ').');
+        throw new Error('暗号化データベースを取得できませんでした（HTTP ' + response.status + '）。');
       }
       const blob = await response.arrayBuffer();
 
-      setStatus('Decrypting…');
+      setStatus('復号中…');
       const plain = await decryptBlob(blob, passphrase);
 
       if (!sqlModule) {
-        setStatus('Starting SQLite…');
+        setStatus('SQLiteを起動中…');
         sqlModule = await initSqlJs({
           locateFile: (file) => window.PLANNER_CONFIG.wasmDir + file,
         });
@@ -104,11 +104,11 @@
       }
       input.value = '';
       form.hidden = true;
-      setStatus('Unlocked.');
+      setStatus('ロック解除済み。');
     } catch (err) {
       output.textContent = '';
       const authFailure = err && err.name === 'OperationError';
-      setStatus(authFailure ? 'Incorrect passphrase or damaged file.' : 'Error: ' + err.message);
+      setStatus(authFailure ? 'パスフレーズが正しくないか、ファイルが破損しています。' : 'エラー: ' + err.message);
       input.disabled = false;
       form.querySelector('button').disabled = false;
     }

@@ -17,10 +17,10 @@ const PlannerView = (() => {
   function readPlanner(db) {
     const unsupported = 'Unsupported planner schema. Refresh the page or ask for an updated planner export.';
     const version = select(db, 'PRAGMA user_version')[0]?.user_version;
-    if (![1, 2, 3, 4].includes(version)) throw new Error(unsupported);
+    if (![1, 2, 3, 4, 5].includes(version)) throw new Error(unsupported);
     try {
       const fields = 'id, title, location, notes, confirmed, starts_at_utc, ends_at_utc, end_date_exclusive';
-      const events = version >= 3 ? select(db, `SELECT ${fields}, date, kind${version === 4 ? ', meal_json' : ''} FROM events`) :
+      const events = version >= 3 ? select(db, `SELECT ${fields}, date, kind${version >= 4 ? ', meal_json' : ''} FROM events`) :
         select(db, `SELECT ${fields}, COALESCE(start_date, date(starts_at_utc, '+9 hours')) AS date,
           'event' AS kind FROM events`);
       const slots = version === 2 ? select(db, `SELECT date, slot AS kind, label AS title, confirmed,
@@ -29,7 +29,6 @@ const PlannerView = (() => {
       return {
         events: events.concat(slots).map(({ meal_json, ...event }) => meal_json ? { ...event, meal: JSON.parse(meal_json) } : event),
         todos: select(db, 'SELECT id, title, notes, due_date, completed_at_utc, difficulty FROM todos'),
-        ...(version === 4 ? { mealWeeks: select(db, 'SELECT monday, plan_json FROM meal_weeks').map(row => ({ ...JSON.parse(row.plan_json), monday: row.monday })) } : {}),
       };
     } catch {
       throw new Error(unsupported);
@@ -90,7 +89,7 @@ const PlannerView = (() => {
     };
   }
 
-  const slotLabels = new Map([['work_departure', 'Leave for work'], ['lunch', 'Lunch'], ['dinner', 'Dinner']]);
+  const slotLabels = new Map([['work_departure', 'Leave for work'], ['lunch', 'Lunch'], ['meal_planning', 'Meal planning'], ['dinner', 'Dinner']]);
   const compactDate = new Intl.DateTimeFormat(undefined, {
     timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric',
   });
@@ -176,42 +175,11 @@ const PlannerView = (() => {
     return row;
   }
 
-  function mealCalendarRows(snapshot) {
-    const annotations = new Map();
-    const weeks = new Map();
-    function add(date, text) {
-      if (!annotations.has(date)) annotations.set(date, []);
-      annotations.get(date).push(text);
-    }
-    for (const event of [...snapshot.events].sort((a, b) => compare(a.date, b.date))) {
-      if (!event.meal) continue;
-      const monday = meals.monday(event.date);
-      if (!weeks.has(monday)) weeks.set(monday, []);
-      weeks.get(monday).push(event.meal);
-    }
-    for (const week of snapshot.mealWeeks || []) {
-      if (week.pickleBatch) add(week.monday, `Pickle batch for this week: ${week.pickleBatch}`);
-      if (week.notes) add(week.monday, `Meal planning notes: ${week.notes}`);
-      if (!weeks.has(week.monday)) weeks.set(week.monday, []);
-      if (week.buy) weeks.get(week.monday).unshift({ buy: week.buy });
-      for (const [key, gate] of Object.entries(meals.gates(week.monday, week.gates))) {
-        if (!gate) continue;
-        const target = meals.monday(gate.date) === week.monday ? '' : ` · for week of ${formatDate(week.monday)}`;
-        add(gate.date, `${meals.labels[key]}${gate.time ? ` · ${gate.time} JST` : ''}${target}`);
-      }
-    }
-    for (const [monday, details] of weeks) {
-      const buys = meals.shopping(details);
-      if (buys.length) add(monday, `This week’s shopping: ${buys.join(' · ')}`);
-    }
-    return annotations;
-  }
-
-  function dinnerDisclosure(plan, label, node) {
+  function dinnerDisclosure(plan, label, index, node) {
     const status = meals.statuses[plan.meal.status];
     const button = node('button', status ? `${label} · ${status}` : label, 'planner-meal-toggle');
     const row = node('tr', null, 'planner-meal-details');
-    row.id = `planner-meal-${plan.date}`;
+    row.id = `planner-meal-${plan.date}-${plan.id ?? index}`;
     row.hidden = true;
     button.type = 'button';
     button.setAttribute('aria-controls', row.id);
@@ -239,12 +207,16 @@ const PlannerView = (() => {
   function renderDailyPlan(snapshot, today, node) {
     const bySlot = new Map();
     for (const event of snapshot.events) {
-      if (slotLabels.has(event.kind)) bySlot.set(`${event.date}/${event.kind}`, event);
+      if (!slotLabels.has(event.kind)) continue;
+      const key = `${event.date}/${event.kind}`;
+      if (!bySlot.has(key)) bySlot.set(key, []);
+      bySlot.get(key).push(event);
     }
+    for (const entries of bySlot.values()) entries.sort((a, b) =>
+      compare(a.starts_at_utc ?? '\uffff', b.starts_at_utc ?? '\uffff') || (a.id ?? 0) - (b.id ?? 0));
     const first = shiftDate(today, -6);
     const last = shiftDate(today, 14);
-    const eventsByDate = groupEvents(snapshot.events, first);
-    const mealRows = mealCalendarRows(snapshot);
+    const eventsByDate = groupEvents(snapshot.events.filter(event => event.kind !== 'meal_planning'), first);
     const panel = node('section', null, 'planner-panel');
     panel.append(node('h2', 'Daily plan'), node('p', 'Japan time (JST)', 'planner-meta'));
     const table = node('table', null, 'planner-days');
@@ -265,41 +237,30 @@ const PlannerView = (() => {
       const heading = node('th', date === today ? `Today · ${dateLabel}` : dateLabel);
       heading.scope = 'rowgroup';
       row.append(heading);
-      let mealDetails;
+      const disclosures = [];
       for (const slot of slotLabels.keys()) {
-        const plan = bySlot.get(`${date}/${slot}`);
-        const cell = node('td', null, date >= today && !plan?.confirmed ? 'planner-slot-warning' : '');
-        if (!plan) {
-          cell.textContent = 'Not decided';
-        } else {
-          const label = plan.starts_at_utc ? `${eventTime(plan)} · ${plan.title}` : plan.title;
+        const entries = bySlot.get(`${date}/${slot}`) || [];
+        const optional = slot === 'meal_planning';
+        const warn = date >= today && !optional;
+        const cell = node('td', null, !entries.length && warn ? 'planner-slot-warning' : '');
+        if (!entries.length) cell.textContent = optional ? '—' : 'Not decided';
+        for (const [index, plan] of entries.entries()) {
+          const item = node('div', null, warn && !plan.confirmed ? 'planner-slot-item planner-slot-warning' : 'planner-slot-item');
+          const time = eventTime(plan);
+          const label = time ? `${time} · ${plan.title}` : plan.title;
           if (plan.meal) {
-            mealDetails = dinnerDisclosure(plan, label, node);
-            cell.append(mealDetails.button);
-          } else if (plan.confirmed && !plan.location && !plan.notes) cell.textContent = label;
-          else cell.append(node('span', label));
-          if (!plan.confirmed) cell.append(node('small', 'Unconfirmed', 'planner-slot-status'));
-          if (plan.location) cell.append(node('p', plan.location, 'planner-meta'));
-          appendEventNotes(plan, node, cell);
+            const disclosure = dinnerDisclosure(plan, label, index, node);
+            item.append(disclosure.button);
+            disclosures.push(disclosure.row);
+          } else item.append(node('span', label));
+          if (!plan.confirmed) item.append(node('small', 'Unconfirmed', 'planner-slot-status'));
+          if (plan.location) item.append(node('p', plan.location, 'planner-meta'));
+          appendEventNotes(plan, node, item);
+          cell.append(item);
         }
         row.append(cell);
       }
-      body.append(row);
-      if (mealDetails) body.append(mealDetails.row);
-      if (mealRows.has(date)) {
-        const mealRow = node('tr', null, 'planner-meal-reminders');
-        const mealCell = node('td');
-        mealCell.colSpan = slotLabels.size + 1;
-        const list = node('ul');
-        for (const text of mealRows.get(date)) {
-          const item = node('li');
-          appendLinkedText(item, text, node);
-          list.append(item);
-        }
-        mealCell.append(list);
-        mealRow.append(mealCell);
-        body.append(mealRow);
-      }
+      body.append(row, ...disclosures);
       const events = eventsByDate.get(date);
       if (events) body.append(renderEventRow(events, node));
       table.append(body);
@@ -308,7 +269,7 @@ const PlannerView = (() => {
     for (let date = first; date <= last; date = shiftDate(date, 1)) appendDay(date);
     panel.append(table);
 
-    const later = [...new Set([...snapshot.events.map(event => event.date), ...mealRows.keys()].filter(date => date > last))].sort();
+    const later = [...new Set(snapshot.events.map(event => event.date).filter(date => date > last))].sort();
     if (later.length) {
       const button = node('button', 'Show later dates', 'planner-show-later');
       button.type = 'button';

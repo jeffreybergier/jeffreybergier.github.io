@@ -58,9 +58,9 @@ test('secure CLI meal batch previews, applies once, and keeps the last ciphertex
   const plan = path.join(path.dirname(file), 'week.json');
   const date = '2027-01-04';
   const write = data => fs.writeFileSync(plan, JSON.stringify(data));
-  write({ week: { pickleBatch: 'Cucumber', buy: ['Eggs'] }, dinners: {
-    [date]: { dinner: { title: 'Tasting dinner', confirmed: false }, details: { buy: ['Eggs'], status: 'planned' } },
-  } });
+  write({ planning: [{ date: '2027-01-03', title: 'Make cucumber pickles', confirmed: false }], dinners: [
+    { date, dinner: { title: 'Tasting dinner', confirmed: false }, details: { buy: ['Eggs'], status: 'planned' } },
+  ] });
   const before = fs.readFileSync(file);
   const args = action => ['meal', action, date, plan];
   assert.equal(ok(file, args('preview')).wouldChange, true);
@@ -70,9 +70,24 @@ test('secure CLI meal batch previews, applies once, and keeps the last ciphertex
   assert.notDeepEqual(applied, before);
   assert.deepEqual(ok(file, ['meal', 'week', date]).week.shopping, ['Eggs']);
   assert.equal(ok(file, args('apply')).changed, false);
-  write({ week: { pickleBatch: 'Cabbage' }, dinners: { '2027-01-05': { details: { soup: 'Miso' } } } });
+  write({ planning: [{ date, title: 'Make cabbage pickles', confirmed: false }], dinners: [{ date: '2027-01-05', details: { soup: 'Miso' } }] });
   unchangedFailure(file, args('apply'));
   assert.deepEqual(fs.readFileSync(file), applied);
+});
+
+test('multiple daily entries use stable IDs and older locators refuse ambiguity', t => {
+  const file = fixture(t);
+  const day = '2027-01-04';
+  const first = ok(file, ['slot', 'add', day, 'dinner', '--title', 'Early dinner', '--time', '18:00', '--confirmed']).entry;
+  const second = ok(file, ['slot', 'add', day, 'dinner', '--title', 'Later dinner', '--time', '20:00', '--unconfirmed']).entry;
+  const marker = ok(file, ['slot', 'add', day, 'meal_planning', '--title', 'Make pickles', '--unconfirmed']).entry;
+  const current = ok(file, ['day', day]);
+  assert.deepEqual(current.slots.dinner.map(entry => entry.id), [first.id, second.id]);
+  assert.equal(current.slots.meal_planning[0].id, marker.id);
+  assert.match(unchangedFailure(file, ['slot', 'delete', day, 'dinner']).stderr, /More than one/);
+  ok(file, ['slot', 'update', String(second.id), '--title', 'Late meal']);
+  ok(file, ['slot', 'delete', String(first.id)]);
+  assert.deepEqual(ok(file, ['day', day]).slots.dinner.map(entry => entry.title), ['Late meal']);
 });
 
 test('slots use Japan time, preserve omitted fields, verify mutations, and avoid no-op rewrites', (t) => {
@@ -91,8 +106,8 @@ test('slots use Japan time, preserve omitted fields, verify mutations, and avoid
   const before = fs.readFileSync(file);
   assert.equal(ok(file, ['slot', 'update', '2026-12-13', 'lunch', '--time', '00:15']).changed, false);
   const day = ok(file, ['day', '2026-12-13']);
-  assert.equal(day.slots.lunch.title, title);
-  assert.equal(day.slots.dinner, null);
+  assert.equal(day.slots.lunch[0].title, title);
+  assert.deepEqual(day.slots.dinner, []);
   assert.deepEqual(day.events, []);
   assert.deepEqual(fs.readFileSync(file), before);
   const cleared = ok(file, ['slot', 'update', '2026-12-13', 'lunch', '--clear-time', '--clear-notes', '--unconfirmed']);

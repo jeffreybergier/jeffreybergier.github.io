@@ -8,6 +8,7 @@ const assets = path.join(__dirname, '../source/assets');
 const initSqlJs = require('../source/assets/js/sql-wasm.js');
 const Meals = require('../source/assets/js/planner-meals.js');
 const { parsePlan, operateMeal, monday, loadPlan } = require('./planner_meal_store.js');
+const { upgradeCalendar } = require('./planner_version.js');
 
 function copyCalendar(db, days) {
   const entries = new Map();
@@ -17,12 +18,13 @@ function copyCalendar(db, days) {
       throw new Error('Use one successful planner-update day JSON response per date.');
     }
     dates.add(day.date);
-    for (const entry of [...day.events, ...Object.values(day.slots).filter(Boolean)]) {
+    for (const entry of [...day.events, ...Object.values(day.slots).flat().filter(Boolean)]) {
       if (!Number.isSafeInteger(entry?.id) || entry.id <= 0 || typeof entry.confirmed !== 'boolean') {
         throw new Error('Calendar copy contains an invalid entry.');
       }
       const values = [entry.id, entry.kind, entry.date, entry.title, entry.location ?? null, entry.notes ?? null,
-        entry.starts_at_utc ?? null, entry.ends_at_utc ?? null, entry.end_date_exclusive ?? null, Number(entry.confirmed)];
+        entry.starts_at_utc ?? null, entry.ends_at_utc ?? null, entry.end_date_exclusive ?? null, Number(entry.confirmed),
+        entry.meal == null ? null : JSON.stringify(entry.meal)];
       const previous = entries.get(entry.id);
       if (previous && JSON.stringify(previous) !== JSON.stringify(values)) throw new Error('Calendar changed during the copy. Try again.');
       entries.set(entry.id, values);
@@ -30,8 +32,8 @@ function copyCalendar(db, days) {
   }
   // Only calendar fields are copied: no todos, source ciphertext, or passphrase.
   for (const values of entries.values()) db.run(`INSERT INTO events
-    (id, kind, date, title, location, notes, starts_at_utc, ends_at_utc, end_date_exclusive, confirmed)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, values);
+    (id, kind, date, title, location, notes, starts_at_utc, ends_at_utc, end_date_exclusive, confirmed, meal_json)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, values);
 }
 
 async function fixture(wasmBinary, calendar, mealPlans) {
@@ -40,26 +42,29 @@ async function fixture(wasmBinary, calendar, mealPlans) {
   try {
     const scripts = ['planner_schema', ...(calendar ? [] : ['planner_demo']), 'planner_migrate_v2', 'planner_migrate_v3'];
     for (const script of scripts) db.run(readFileSync(path.join(__dirname, `${script}.sql`), 'utf8'));
+    upgradeCalendar(db);
     if (calendar) {
       copyCalendar(db, calendar);
-      db.run(readFileSync(path.join(__dirname, 'planner_migrate_v4.sql'), 'utf8'));
       for (const { date, plan } of mealPlans) operateMeal(db, { action: 'apply', date, plan });
       return db.export();
     }
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const first = Meals.monday(today);
     for (const date of [first, Meals.shift(first, 7)]) {
-      const plan = parsePlan({ week: { pickleBatch: date === first ? 'みょうが＆キャベツ' : 'きゅうり', gates: {
-        greenbeans: { date: Meals.shift(date, -3), time: '18:00' },
-      } }, dinners: {
-        [date]: { dinner: { title: 'Dinner out', confirmed: true, time: '19:00' } },
-        [Meals.shift(date, 1)]: { dinner: { title: '八宝菜', confirmed: true, time: '19:30' }, details: {
-          pickles: date === first ? 'みょうが＆キャベツ' : 'きゅうり', soup: '玉ねぎ・ニラ・あさり', side: '冷奴', main: '八宝菜',
-          buy: ['Eggs from the konbini'], status: 'planned',
+      const pickles = date === first ? 'みょうが＆キャベツ' : 'きゅうり';
+      const plan = parsePlan({ planning: [
+        { date: Meals.shift(date, -1), title: `Make tsukemono · ${pickles}`, confirmed: true },
+        { date: Meals.shift(date, -1), title: 'Buy eggs from the konbini', confirmed: false },
+        { date: Meals.shift(date, -3), title: 'Greenbeans order cutoff', time: '18:00', confirmed: true },
+        { date: Meals.shift(date, 1), title: 'Coop delivery', confirmed: true },
+      ], dinners: [
+        { date, dinner: { title: 'Dinner out', confirmed: true, time: '19:00' } },
+        { date: Meals.shift(date, 1), dinner: { title: '八宝菜', confirmed: true, time: '19:30' }, details: {
+          pickles, soup: '玉ねぎ・ニラ・あさり', side: '冷奴', main: '八宝菜', buy: ['Eggs from the konbini'], status: 'planned',
         } },
-        [Meals.shift(date, 2)]: { dinner: { title: 'Leftovers', confirmed: false }, details: { main: '昨日の八宝菜', status: 'planned' } },
-        [Meals.shift(date, 3)]: { dinner: { title: 'Soup night', confirmed: false }, details: { soup: '野菜スープ', buy: ['Tofu'] } },
-      } }, date);
+        { date: Meals.shift(date, 2), dinner: { title: 'Leftovers', confirmed: false }, details: { main: '昨日の八宝菜', status: 'planned' } },
+        { date: Meals.shift(date, 3), dinner: { title: 'Soup night', confirmed: false }, details: { soup: '野菜スープ', buy: ['Tofu'] } },
+      ] }, date);
       operateMeal(db, { action: 'apply', date, plan });
     }
     return db.export();

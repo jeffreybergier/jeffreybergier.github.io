@@ -33,11 +33,11 @@ test('explicit private calendar copy preserves real-shaped entries without expos
   const event = { id: 10, kind: 'event', date: '2027-01-04', title: 'Example appointment', starts_at_utc: '2027-01-04T10:00:00Z', ends_at_utc: '2027-01-05T01:00:00Z', confirmed: true };
   const dinner = { id: 11, kind: 'dinner', date: '2027-01-04', title: 'Dinner out', confirmed: false };
   const date = '2027-01-04';
-  const plan = parsePlan({ week: { pickleBatch: 'Cabbage', buy: ['Eggs'] }, dinners: {
-    [date]: { details: { soup: 'Miso', status: 'planned' } },
-  } }, date);
+  const plan = parsePlan({ planning: [{ date: '2027-01-03', title: 'Make cabbage pickles', confirmed: false }], dinners: [
+    { date, details: { soup: 'Miso', status: 'planned' } },
+  ] }, date);
   const server = await createPreviewServer({ calendar: [
-    { ok: true, date, events: [event], slots: { dinner } },
+    { ok: true, date, events: [event], slots: { dinner: [dinner] } },
     { ok: true, date: '2027-01-05', events: [event], slots: {} },
   ], mealPlans: [{ date, plan }] });
   t.after(() => new Promise(resolve => server.close(resolve)));
@@ -52,10 +52,11 @@ test('explicit private calendar copy preserves real-shaped entries without expos
   const SQL = await init({ wasmBinary: fs.readFileSync(require.resolve('../source/assets/js/sql-wasm.wasm')) });
   const db = new SQL.Database(new Uint8Array(await response.arrayBuffer()));
   t.after(() => db.close());
-  assert.deepEqual(db.exec('SELECT id, title, ends_at_utc, confirmed FROM events ORDER BY id')[0].values, [
+  assert.deepEqual(db.exec("SELECT id, title, ends_at_utc, confirmed FROM events WHERE kind <> 'meal_planning' ORDER BY id")[0].values, [
     [10, 'Example appointment', '2027-01-05T01:00:00Z', 1], [11, 'Dinner out', null, 0],
   ]);
   assert.deepEqual(db.exec('SELECT * FROM todos'), []);
   assert.deepEqual(JSON.parse(db.exec('SELECT meal_json FROM events WHERE id = 11')[0].values[0][0]), { soup: 'Miso', status: 'planned' });
-  assert.deepEqual(JSON.parse(db.exec('SELECT plan_json FROM meal_weeks')[0].values[0][0]), { pickleBatch: 'Cabbage', buy: ['Eggs'] });
+  assert.deepEqual(db.exec("SELECT date, title FROM events WHERE kind = 'meal_planning'")[0].values, [['2027-01-03', 'Make cabbage pickles']]);
+  assert.deepEqual(db.exec("SELECT name FROM sqlite_master WHERE name = 'meal_weeks'"), []);
 });

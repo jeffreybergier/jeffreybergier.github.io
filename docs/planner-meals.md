@@ -1,6 +1,8 @@
-# Planner meals (V4)
+# Planner meals (V5)
 
-The browser is read-only. The existing Dinner column shows one slot per date; a slot with meal details expands in the same day. Weekly reminders appear on their actual Japan dates, even when they refer to the following week. Purchasing and the iCloud calendar are separate systems.
+The calendar is read-only in the browser. **Meal planning**, between Lunch and Dinner, shows saved, dated tasks such as pickle prep, extra shopping, and order or delivery reminders. Empty planning cells are neutral, and planning entries do not appear in the audit below the day. All daily columns can show multiple entries, timed first. Dinners with meal details expand under the day.
+
+`events` is the only calendar table. `meal_planning` is an event kind, not a separate table. There is no weekly record and no generated reminder schedule. A week is a Monday–Sunday JST read of the calendar. An agent can use the household rhythm to propose dates, but only saved entries are rendered.
 
 ## Local test mode
 
@@ -10,69 +12,63 @@ node scripts/planner_preview.js
 node --test scripts/test_planner*.cjs
 ```
 
-This is a separate loopback server sharing the production calendar and WASM. By default it generates fictional SQLite bytes in memory, doesn't read the encrypted file, and never needs credentials. Its loader is outside `source/`; it isn't a production query parameter or a Pages artifact. Restart after editing scripts or CSS. For the full Jekyll site, see `compose.yml` and the repository README.
+The loopback-only server shares the production renderer and generates fictional SQLite bytes in memory by default. It doesn't need credentials. Its loader is outside `source/`; it isn't part of the Pages artifact. Restart after editing scripts or CSS.
 
-For an explicitly authorized preview with a small date range of real events, use the secure updater on refAInery to supply successful `day` JSON responses on stdin, one per line. For example (replace these fictional dates):
+For an explicitly authorized private test copy, pipe a small range of successful `day` responses from refAInery to the preview process, one per line. Add `--meal-week MONDAY /absolute/private/plan.json` for each draft to apply only to the copy:
 
 ```sh
-calendar=$(for day in 2027-01-04 2027-01-05; do planner-update day "$day" || exit; done) || exit
-printf '%s\n' "$calendar" | node scripts/planner_preview.js --calendar-stdin
-unset calendar
+(
+  calendar=$(for day in 2027-01-03 2027-01-04 2027-01-05; do planner-update day "$day" || exit; done) || exit
+  printf '%s\n' "$calendar" | node scripts/planner_preview.js --calendar-stdin --meal-week 2027-01-04 /absolute/private/plan.json
+)
 ```
 
-Open the private URL printed on port 9092. Add `--meal-week MONDAY /absolute/private/plan.json` to the same command for each reviewed draft week to overlay. The patch uses the same checks as `planner-update meal preview`, but modifies only the in-memory copy. Omit `dinner` when enriching an existing slot so its time, title, and confirmation are preserved. Keep the URL local; it grants access for the lifetime of the server. Do not bind this mode to the network, share captures, redirect the data into files, or enroll it in CI. The server keeps the test SQLite in memory only and the private route is not a production artifact. This is a calendar snapshot, not a backup: it contains only the supplied events and slots, not the full database or its to-dos. Apply only reviewed changes through the secure updater when promoting them; never replace the live database with the cropped preview.
+Open the private URL printed on port 9092. It grants access for the server's lifetime; keep it local. Do not bind or forward the server to the network, save the plaintext SQLite, share captures, or send it to CI. It contains only the supplied calendar days, not the full planner or its to-dos. Promote only reviewed changes through the secure updater, never the cropped test copy.
 
-## Reading and editing (refAInery)
+## Reading and editing on refAInery
 
 ```sh
+planner-update day 2027-01-03
+planner-update slot add 2027-01-03 meal_planning --title 'Make tsukemono for next week' --unconfirmed
+planner-update slot update ID --time 17:00
+planner-update slot delete ID
+planner-update event update ID --as-meal-planning  # move a known existing reminder out of the audit
 planner-update meal week 2027-01-04
-planner-update meal preview 2027-01-04 /absolute/private/path/week.json
-planner-update meal apply 2027-01-04 /absolute/private/path/week.json
+planner-update meal preview 2027-01-04 /absolute/private/plan.json
+planner-update meal apply 2027-01-04 /absolute/private/plan.json
 ```
 
-Use a Monday in JST. Keep the JSON in a private directory outside the checkout; never commit it. `preview` reports `wouldChange` and returns the proposed week without changing the encrypted file. `apply` is one transaction. The first changing apply upgrades V3 to V4; reads, previews, and no-ops don't upgrade or rewrite ciphertext. Existing readers in this checkout support both versions. Deploy that compatible reader before distributing a V4 database separately; older V3-only readers can't read V4. Existing events, to-dos, and dinner confirmations are retained.
+`day.slots` has one **array** per kind, possibly empty. `slot add` always creates. Legacy `slot set DATE KIND` can create or update a single match; legacy `slot update/delete DATE KIND` works only when there is exactly one match. Use IDs from a read; never guess. Confirmation means the entry is confirmed, not that a shopping task is complete or that dinner was eaten.
 
-Example patch (fictional):
+### Batch JSON example (fictional)
 
 ```json
 {
-  "week": {
-    "pickleBatch": "みょうが＆キャベツ",
-    "notes": "Check use-by on the package.",
-    "buy": ["Tofu"],
-    "gates": {
-      "coopDeadline": {"date": "2026-12-31", "time": "02:00"},
-      "greenbeans": {"date": "2027-01-01"}
-    }
-  },
-  "dinners": {
-    "2027-01-05": {
+  "planning": [
+    {"date": "2027-01-03", "title": "Make tsukemono · みょうが＆キャベツ", "confirmed": false},
+    {"date": "2027-01-05", "title": "Coop delivery", "confirmed": true}
+  ],
+  "dinners": [
+    {
+      "date": "2027-01-05",
       "dinner": {"title": "八宝菜", "time": "19:30", "confirmed": false},
-      "details": {
-        "pickles": "みょうが＆キャベツ",
-        "soup": "玉ねぎ・ニラ・あさり",
-        "side": "冷奴",
-        "main": "八宝菜",
-        "buy": ["Eggs from the konbini"],
-        "status": "planned"
-      }
+      "details": {"pickles": "みょうが＆キャベツ", "soup": "玉ねぎ・ニラ・あさり", "side": "冷奴", "main": "八宝菜", "buy": ["Eggs from the konbini"], "status": "planned"}
     }
-  }
+  ]
 }
 ```
 
-- Every dinner key must be within the selected week. For an existing slot, omit `dinner` to keep its title, reservations, location, and notes. A new slot requires `dinner.title` and `dinner.confirmed`. To remove a dinner, use `slot delete DATE dinner`; clearing meal details never deletes its slot.
-- Meal fields: `pickles`, `soup`, `side`, `main`, `buy`, `notes`, and `status` (`planned`, `eaten`, or `skipped`). Confirmation and meal status are independent. Nothing automatically marks dinner as eaten. `buy` takes a list; repeated identical entries are displayed once in the weekly shopping rollup. Use the weekly `buy` list for items not attached to a dinner.
-- Omitted fields are preserved. Use `null` to clear an optional field, all `details`, or the `week` settings. `dinner.time: null` clears the slot's start and end. `buy: []` clears a shopping list.
-- Gate keys: `coopDecision`, `coopDeadline`, `greenbeans`, `picklePrep`, `delivery`, `useBy`. Give a JST date and optional `HH:MM`, `null` to hide one, or `"default"` to remove an override. Defaults are Monday, Wednesday, and Saturday of the prior week, and Tuesday delivery plus one day for use-by; Greenbeans has no default. `delivery: null` also suppresses derived use-by. Change the deadline to Thursday `02:00` only when confirmed on the order page; always rely on the printed package date for food safety. The CLI shows defaults for any week; the calendar draws gates only when that week's settings are saved.
+- `planning` entries belong on the actual date (within the target week or the preceding week). Explicit new entries require `date`, `title`, and `confirmed`; `time` and `notes` are optional. A sole existing entry with the same date and title is updated. To reuse or edit an existing entry, give `id` and its date; an ordinary event identified this way is reclassified without duplication. Verify the store's actual order cutoff and package use-by before recording either as confirmed.
+- `dinners` entries must fall within the target week. Use `id` when there are multiple dinners on that date. Omit `dinner` to preserve the slot's title/time/confirmation. For a missing slot supply `dinner.title` and `dinner.confirmed`. To create multiple dinners on one date, use `slot add`, then attach details by ID.
+- Meal details allow `pickles`, `soup`, `side`, `main`, `notes`, `buy`, and `status` (`planned`, `eaten`, or `skipped`). Omitted fields stay unchanged; `null` clears an optional field or the whole `details` object. Removing details never removes the dinner itself. Use `slot delete ID` for that. The CLI's weekly shopping rollup deduplicates identical dinner `buy` strings; a separate shopping errand can be a `meal_planning` entry.
+- Keep plan JSON private and outside the checkout. `preview` returns `wouldChange` and the proposed result without saving. The response includes `planningEntries` so entries in the preceding week can also be reviewed. `apply` is atomic within each patch; reads, previews, and no-ops don't rewrite ciphertext.
 
-## One-time spreadsheet cutover
+### Migrating the database and the spreadsheet
 
-1. Take a fresh private export and keep it outside Git. `Main` contains non-meal scheduling and to-dos; preserve it in the archive, don't bulk import it with meal data. Leave stock and order history in the archive in V1.
-2. For each week to migrate, compare `Calendar` and `Planner` to `planner-update meal week MONDAY`. Keep the live slot when plans disagree; don't attach home-cooked details to a restaurant or party. Import old meal plans as plans, not as evidence they were eaten. Gate-only and pickle-only rows need no fake Dinner entry. Treat unverified seasonal delivery dates as tentative or hide the reminder until confirmed.
-3. Run `meal preview` for each private patch. After review, apply and verify each week. Open the encrypted calendar and compare the weekly shopping, actual gate dates, and existing Dinner entries. Publish only the verified ciphertext with the compatible browser code. Do not push unrelated commits.
-4. Use the encrypted planner for all future meal state. Preserve the sheet as an archive, not a second source of truth; no ongoing sync. Keep recipe candidates and stable grocery workflows in the private PIM references.
+A first changing batch or `slot add` upgrades V3/V4 to V5. V4's explicitly stored reminders are preserved as dated planning entries; saved weekly notes, batch names, and shopping are preserved in a Monday reference entry. V4's generated defaults are not migrated. Existing entry IDs, statuses, and dinner details are retained. The browser can still read V3/V4; use the V5 migration to see V4 weekly metadata as dated entries. Ship a V5-compatible reader with or before a V5 database.
+
+For a one-time spreadsheet cutover, compare a fresh private export to the calendar and stage dated patches. Keep newer entries when the sources disagree; don't add home-cooked details to a restaurant or party. Don't mark a cart ordered or a historical meal eaten without evidence. Verify the patches in the test copy, then apply only approved changes. Leave stock, order history, and non-meal `Main` data in the archive. No ongoing sync.
 
 ## Publish guard
 
-`node scripts/validate_planner_publish.js --source-only` and, after a normal Jekyll build, `node scripts/validate_planner_publish.js --site source/_site`. This checks format and the exact built artifact, not AES-GCM authenticity. Run before pushing; rejecting a deploy cannot retract a Git push. No production key is used or needed in CI.
+Run `node scripts/validate_planner_publish.js --source-only` and, after a normal Jekyll build, `node scripts/validate_planner_publish.js --site source/_site`. This checks format and the exact built artifact, not AES-GCM authenticity. Run before pushing; rejecting a deploy cannot retract a Git push. CI needs no production key.

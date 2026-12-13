@@ -1,8 +1,9 @@
 'use strict';
 
+const { schemaVersion, upgradeCalendar } = require('./planner_version.js');
 class PlannerError extends Error {}
 const fail = (message) => { throw new PlannerError(message); };
-const slots = ['work_departure', 'lunch', 'dinner'];
+const slots = ['work_departure', 'lunch', 'meal_planning', 'dinner'];
 const own = (object, key) => Object.hasOwn(object, key);
 
 function validDate(value) {
@@ -98,8 +99,15 @@ function remove(db, table, row) {
   if (rows(db, `SELECT id FROM ${table} WHERE id = ?`, [row.id]).length) fail('Delete verification failed. Nothing was written.');
   return { changed: true, entry: present(row, table), deleted: true };
 }
+const slotOrder = 'starts_at_utc IS NULL, starts_at_utc, id';
+function findSlot(db, { date, kind, id }) {
+  if (id !== undefined) return rows(db, "SELECT * FROM events WHERE id = ? AND kind <> 'event'", [id])[0];
+  const matches = rows(db, 'SELECT * FROM events WHERE date = ? AND kind = ?', [date, kind]);
+  if (matches.length > 1) fail('More than one entry has that date and kind. Read the day and use an entry ID.');
+  return matches[0];
+}
 function operate(db, command) {
-  if (![3, 4].includes(rows(db, 'PRAGMA user_version')[0]?.user_version)) fail('This CLI requires planner schema V3 or V4. Use the documented migration first.');
+  if (![3, 4, 5].includes(schemaVersion(db))) fail('This CLI requires planner schema V3 or newer. Use the documented migration first.');
   const { group, action, date, kind, id, options } = command;
   if (group === 'day') {
     const records = rows(db, `SELECT * FROM events WHERE date <= ? AND
@@ -107,7 +115,11 @@ function operate(db, command) {
       ORDER BY CASE WHEN end_date_exclusive IS NOT NULL THEN 0 WHEN starts_at_utc IS NULL THEN 1 ELSE 2 END,
       COALESCE(starts_at_utc, date), id`, [date, date, date, instant(date, '00:00')]);
     return { changed: false, date, timezone: 'Asia/Tokyo',
-      slots: Object.fromEntries(slots.map(slot => [slot, present(records.find(row => row.kind === slot && row.date === date), 'events')])),
+      slots: Object.fromEntries(slots.map(slot => [slot, records.filter(row => row.kind === slot && row.date === date)
+        .sort((a, b) => {
+          const startA = a.starts_at_utc ?? '\uffff', startB = b.starts_at_utc ?? '\uffff';
+          return startA < startB ? -1 : startA > startB ? 1 : a.id - b.id;
+        }).map(row => ({ ...present(row, 'events'), ...(row.meal_json ? { meal: JSON.parse(row.meal_json) } : {}) }))])),
       events: records.filter(row => row.kind === 'event').map(row => present(row, 'events')) };
   }
   if (group === 'todo') {
@@ -128,13 +140,17 @@ function operate(db, command) {
     if (action === 'reopen') next.completed_at_utc = null;
     return persist(db, 'todos', previous, next, ['title', 'notes', 'due_date', 'difficulty', 'completed_at_utc']);
   }
-  const previous = group === 'slot' ? rows(db, 'SELECT * FROM events WHERE date = ? AND kind = ?', [date, kind])[0] :
-    action === 'add' ? null : rows(db, "SELECT * FROM events WHERE id = ? AND kind = 'event'", [id])[0];
+  if ((group === 'slot' && (action === 'add' || (action === 'set' && kind === 'meal_planning'))) || options?.['as-meal-planning']) {
+    upgradeCalendar(db);
+  }
+  const previous = action === 'add' ? null : group === 'slot' ? findSlot(db, command) :
+    rows(db, "SELECT * FROM events WHERE id = ? AND kind = 'event'", [id])[0];
   if (action === 'delete') return remove(db, 'events', previous);
   if (action === 'update') required(previous);
   if (!previous && !own(options, 'confirmed') && !own(options, 'unconfirmed')) fail('New entries require --confirmed or --unconfirmed.');
   const next = previous ? { ...previous } : { date, kind: kind || 'event', title: options.title,
     location: null, notes: null, starts_at_utc: null, ends_at_utc: null, end_date_exclusive: null, confirmed: 0 };
+  if (options['as-meal-planning']) next.kind = 'meal_planning';
   textFields(next, options);
   if (options.confirmed) next.confirmed = 1;
   if (options.unconfirmed) next.confirmed = 0;
@@ -142,4 +158,4 @@ function operate(db, command) {
   return persist(db, 'events', previous, next, ['date', 'kind', 'title', 'location', 'notes', 'starts_at_utc', 'ends_at_utc', 'end_date_exclusive', 'confirmed']);
 }
 
-module.exports = { PlannerError, fail, slots, validDate, validTime, operate, rows, present };
+module.exports = { PlannerError, fail, slots, slotOrder, findSlot, validDate, validTime, operate, rows, present };

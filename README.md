@@ -44,9 +44,9 @@ are **24-hour Japan time**. See the [CLI contract](docs/planner-cli-v1.md).
 planner-update --help
 planner-update day 2027-01-04
 planner-update slot set 2027-01-04 lunch --title 'そば' --time 14:30 --confirmed
-planner-update slot update 2027-01-04 lunch --time 13:00
-planner-update slot update 2027-01-04 dinner --unconfirmed
-planner-update slot delete 2027-01-04 lunch
+planner-update slot add 2027-01-03 meal_planning --title 'Make tsukemono for next week' --unconfirmed
+planner-update slot update ID --time 13:00
+planner-update slot delete ID
 
 planner-update event add 2027-01-04 --title 'Appointment' --time 15:00 --end-time 16:00 --unconfirmed
 planner-update event update 42 --date 2027-01-05 --time 16:00 --end-time 17:00
@@ -88,7 +88,7 @@ SQL files must contain SQLite statements, not dot commands or transaction
 controls; remove private temporary SQL files after use. `rotate-demo` only
 converts the original public fixture, not an already-private database.
 
-The structured CLI supports schemas V3 and V4. See [meal planning (V4)](docs/planner-meals.md), [V3](docs/planner-v3.md), and
+The structured CLI supports schemas V3 through V5. See [meal planning (V5)](docs/planner-meals.md), [V3](docs/planner-v3.md), and
 [V1](docs/planner-v1.md). For a fresh database, initialize with
 `scripts/planner_schema.sql`, then apply `scripts/planner_migrate_v2.sql` and
 `scripts/planner_migrate_v3.sql` once each via the maintenance updater. The

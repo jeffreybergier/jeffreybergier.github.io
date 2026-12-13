@@ -20,10 +20,9 @@ Help is plain text and does not access credentials.
 ```sh
 planner-update day 2026-12-13
 planner-update slot set 2026-12-13 lunch --title 'そば' --time 14:30 --confirmed
-planner-update slot update 2026-12-13 dinner --time 19:30
-planner-update slot update 2026-12-13 dinner --unconfirmed
-planner-update slot update 2026-12-13 lunch --clear-time
-planner-update slot delete 2026-12-13 lunch
+planner-update slot add 2026-12-13 meal_planning --title 'Prepare pickles' --unconfirmed
+planner-update slot update 10 --time 19:30
+planner-update slot delete 10
 
 planner-update event add 2026-12-13 --title 'Appointment' --time 15:00 --end-time 16:00 --unconfirmed
 planner-update event update 42 --date 2026-12-14 --time 16:00 --end-time 17:00
@@ -41,9 +40,8 @@ planner-update todo delete 7
 
 ### Daily slots
 
-- Kinds: `work_departure`, `lunch`, `dinner`. Address by date/kind, not row ID.
-- `set` creates or updates; `update` requires an existing entry. Missing updates
-  or deletes fail rather than silently affecting zero rows.
+- Kinds: `work_departure`, `lunch`, `meal_planning`, `dinner`. Several entries can share a date/kind. Add by date/kind; update and delete by ID from a read.
+- `add` creates a fresh entry and upgrades the schema if needed. `set` creates or updates only when unambiguous. Legacy update/delete by date/kind works only for exactly one match. See [meal planning](planner-meals.md) for week patches.
 - `set` requires a title. New entries require `--confirmed` or `--unconfirmed`.
   Existing entries retain confirmation if neither is supplied.
 - Optional editable fields: title, time, end time/date, location, notes,
@@ -52,7 +50,7 @@ planner-update todo delete 7
 ### Events and scheduling
 
 - Ordinary events are addressed by stable numeric IDs; event commands cannot
-  edit or delete daily slots by ID.
+  edit or delete daily slots by ID. `event update ID --as-meal-planning` moves a known ordinary event into the planning column.
 - `event add` requires a date, title, and explicit confirmation state. It accepts
   the same optional fields as slots, plus all-day scheduling.
 - `event update --date` moves an event, retaining its local times and duration
@@ -74,9 +72,9 @@ planner-update todo delete 7
 
 ### Reads and to-dos
 
-- `day` returns the three slots (missing ones are null), plus ordinary events
-  occupying that date, including overlapping timed/all-day ranges. All-day
-  entries precede untimed entries, followed by chronological timed entries.
+- `day` returns an array per daily column (empty when none), plus ordinary events
+  occupying that date, including overlapping timed/all-day ranges. In a column, timed entries
+  precede untimed entries. In the ordinary-event list, all-day and untimed entries come first.
 - Entries include original timestamps and convenient Japan-local time fields.
 - To-dos support title, notes, due date, and difficulty (`low`, `med`, `hard`;
   default `med`). Use `--clear-due` and `--clear-notes` to remove values.
@@ -88,7 +86,7 @@ planner-update todo delete 7
 
 - `scripts/planner.js`: parsing, preflight validation, help, JSON output.
 - `scripts/planner_store.js`: parameterized reads/mutations, date/time conversion,
-  saved-entry verification. Only schema V3 is supported; no schema changes.
+  saved-entry verification. The CLI reads V3 through V5; adding multi-entry slots or applying a changing meal patch can upgrade the schema to V5.
 - `scripts/planner_file.js`: in-memory transactions, shared integrity checks and
   atomic replacement. Uses the existing encryption implementation; no new format.
 - `scripts/update_planner.js`: retains legacy maintenance operations, sharing

@@ -12,9 +12,10 @@ planner-update day YYYY-MM-DD
 planner-update meal week MONDAY
 planner-update meal preview MONDAY /absolute/path/to/plan.json
 planner-update meal apply MONDAY /absolute/path/to/plan.json
-planner-update slot set YYYY-MM-DD KIND --title TEXT --confirmed|--unconfirmed [OPTIONS]
-planner-update slot update YYYY-MM-DD KIND [OPTIONS]
-planner-update slot delete YYYY-MM-DD KIND
+planner-update slot add YYYY-MM-DD KIND --title TEXT --confirmed|--unconfirmed [OPTIONS]
+planner-update slot set YYYY-MM-DD KIND --title TEXT [OPTIONS]  # only if unambiguous
+planner-update slot update ID [OPTIONS]
+planner-update slot delete ID
 planner-update event add YYYY-MM-DD --title TEXT --confirmed|--unconfirmed [OPTIONS]
 planner-update event update ID [OPTIONS]
 planner-update event delete ID
@@ -25,11 +26,12 @@ planner-update todo complete ID
 planner-update todo reopen ID
 planner-update todo delete ID
 
-KIND: work_departure, lunch, dinner
+KIND: work_departure, lunch, meal_planning, dinner
+Legacy slot update/delete DATE KIND works only when exactly one entry matches.
 Entry options: --title TEXT, --location TEXT|--clear-location,
   --notes TEXT|--clear-notes, --confirmed|--unconfirmed,
   --time HH:MM|--clear-time, --end-time HH:MM [--end-date YYYY-MM-DD]|--clear-end
-Event options: --date YYYY-MM-DD (update only),
+Event options: --date YYYY-MM-DD (update only), --as-meal-planning (update only),
   --all-day [--through YYYY-MM-DD], --timed --time HH:MM
 --through is the INCLUSIVE last all-day date (defaults to the start date).
 Changing --date preserves local times and duration; explicitly override end options if needed.
@@ -61,13 +63,14 @@ function parseCommand(args) {
   }
   if (!['slot', 'event', 'todo'].includes(group)) fail('Choose day, slot, event, todo, or meal. Use planner-update --help.');
   const action = rest.shift();
-  const actions = group === 'slot' ? ['set', 'update', 'delete'] : group === 'event' ? ['add', 'update', 'delete'] : ['list', 'add', 'update', 'complete', 'reopen', 'delete'];
+  const actions = group === 'slot' ? ['add', 'set', 'update', 'delete'] : group === 'event' ? ['add', 'update', 'delete'] : ['list', 'add', 'update', 'complete', 'reopen', 'delete'];
   if (!actions.includes(action)) fail(`Invalid ${group} action. Use planner-update --help.`);
   const command = { group, action, options: {} };
-  if (group === 'slot' || (group === 'event' && action === 'add')) command.date = validDate(rest.shift() || '');
-  if (group === 'slot') {
+  const slotByDate = group === 'slot' && (['add', 'set'].includes(action) || rest[0]?.includes('-'));
+  if (slotByDate || (group === 'event' && action === 'add')) command.date = validDate(rest.shift() || '');
+  if (slotByDate) {
     command.kind = rest.shift();
-    if (!slots.includes(command.kind)) fail('Slot kind must be work_departure, lunch, or dinner.');
+    if (!slots.includes(command.kind)) fail('Slot kind must be work_departure, lunch, meal_planning, or dinner.');
   } else if (!['add', 'list'].includes(action)) {
     const raw = rest.shift() || '';
     if (!/^[1-9]\d*$/.test(raw) || !Number.isSafeInteger(Number(raw))) fail('Use a positive integer entry ID.');
@@ -75,8 +78,10 @@ function parseCommand(args) {
   }
   let values = [], flags = [];
   if (['set', 'add', 'update'].includes(action)) {
-    values = group === 'todo' ? todoValues : [...entryValues, ...(group === 'event' ? ['through', ...(action === 'update' ? ['date'] : [])] : [])];
-    flags = group === 'todo' ? todoFlags : [...entryFlags, ...(group === 'event' ? ['all-day', 'timed'] : [])];
+    values = group === 'todo' ? todoValues : [...entryValues, ...(group === 'event' ? ['through'] : []),
+      ...(action === 'update' && (group === 'event' || !slotByDate) ? ['date'] : [])];
+    flags = group === 'todo' ? todoFlags : [...entryFlags, ...(group === 'event' ? ['all-day', 'timed',
+      ...(action === 'update' ? ['as-meal-planning'] : [])] : [])];
   } else if (action === 'list') values = ['status'];
   while (rest.length) {
     const token = rest.shift();
@@ -95,7 +100,7 @@ function parseCommand(args) {
   for (const key of ['date', 'end-date', 'through', 'due']) if (Object.hasOwn(o, key) && !o[key]) fail('Date values cannot be empty; use a clear option.');
   if (Object.hasOwn(o, 'title') && !o.title.trim()) fail('Title must not be empty.');
   if (['add', 'set'].includes(action) && !Object.hasOwn(o, 'title')) fail('Creating or setting an entry requires --title.');
-  if (group === 'event' && action === 'add' && !o.confirmed && !o.unconfirmed) fail('New events require --confirmed or --unconfirmed.');
+  if (action === 'add' && group !== 'todo' && !o.confirmed && !o.unconfirmed) fail('New entries require --confirmed or --unconfirmed.');
   if (action === 'update' && !Object.keys(o).length) fail('Specify at least one field to update.');
   for (const [a, b] of [['confirmed', 'unconfirmed'], ['time', 'clear-time'], ['notes', 'clear-notes'], ['location', 'clear-location'], ['due', 'clear-due'], ['end-time', 'clear-end'], ['end-date', 'clear-end'], ['all-day', 'timed']]) {
     if (Object.hasOwn(o, a) && Object.hasOwn(o, b)) fail(`Do not combine --${a} and --${b}.`);

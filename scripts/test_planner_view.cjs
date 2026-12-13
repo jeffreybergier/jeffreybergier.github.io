@@ -198,7 +198,7 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   ];
   view().renderPlanner(output, { events, todos: [] }, new Date('2027-01-03T04:00:00Z'), document);
   const today = flatten(output).filter(n => n.tag === 'tbody')[6];
-  const slot = today.children[0].children[3];
+  const slot = today.children[0].children[4];
   const scheduled = today.children[1];
   const time = date => new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
   assert.ok(flatten(slot).some(n => n.textContent === `${time(events[0].starts_at_utc)} · Bistro`));
@@ -233,27 +233,36 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   assert.equal(flatten(items[1]).some(n => n.tag === 'button' || n.tag === 'dialog'), false);
 });
 
-test('meal details expand under the current day and weekly markers use their actual dates', () => {
+test('planning is an optional column outside the audit and multiple dinners expand independently', () => {
   const output = document.createElement('div');
   const events = [
-    { kind: 'dinner', date: '2027-01-05', title: 'Test meal', confirmed: 0, meal: { soup: 'みそ汁', buy: ['Eggs'], status: 'eaten' } },
-    { kind: 'dinner', date: '2027-01-06', title: 'Dinner out', confirmed: 1 },
+    { id: 5, kind: 'dinner', date: '2027-01-05', title: 'Test meal', confirmed: 0, meal: { soup: 'みそ汁', buy: ['Eggs'], status: 'eaten' } },
+    { id: 4, kind: 'dinner', date: '2027-01-05', title: 'Earlier dinner', starts_at_utc: '2027-01-05T09:00:00Z', confirmed: 1, meal: { main: 'Tofu' } },
+    { id: 1, kind: 'meal_planning', date: '2027-01-03', title: 'Make pickles for next week', confirmed: 0 },
+    { id: 2, kind: 'meal_planning', date: '2027-01-03', title: 'Buy eggs', confirmed: 1 },
+    { id: 6, kind: 'work_departure', date: '2027-01-05', title: 'Leave for office', confirmed: 1 },
+    { id: 7, kind: 'work_departure', date: '2027-01-05', title: 'Leave for client', confirmed: 1 },
+    { id: 8, kind: 'lunch', date: '2027-01-05', title: 'Lunch at work', confirmed: 1 },
+    { id: 9, kind: 'lunch', date: '2027-01-05', title: 'Later lunch', confirmed: 1 },
   ];
-  view().renderPlanner(output, { events, todos: [], mealWeeks: [{ monday: '2027-01-04', pickleBatch: 'Cabbage' }] }, new Date('2027-01-05T04:00:00Z'), document);
+  view().renderPlanner(output, { events, todos: [] }, new Date('2027-01-05T04:00:00Z'), document);
   const rows = flatten(output).filter(node => node.tag === 'tbody');
   const text = node => flatten(node).map(n => n.textContent || '').join('\n');
-  assert.match(text(rows[0]), /Coop order deadline.+for week of/);
-  assert.match(text(rows[5]), /Pickle batch for this week: Cabbage[\s\S]+This week’s shopping: Eggs/);
-  const button = flatten(rows[6]).find(n => n.className === 'planner-meal-toggle');
-  const expanded = rows[6].children.find(n => n.className === 'planner-meal-details');
-  assert.match(button.textContent, /Test meal/);
-  assert.match(text(rows[6]), /Unconfirmed/);
-  assert.equal(expanded.hidden, true);
-  button.onclick();
-  assert.equal(expanded.hidden, false);
-  assert.equal(button.attributes['aria-expanded'], 'true');
-  assert.match(text(expanded), /みそ汁/);
-  assert.equal(flatten(rows[7]).some(n => n.className === 'planner-meal-toggle'), false);
+  assert.match(text(rows[4].children[0].children[3]), /Make pickles[\s\S]+Buy eggs/);
+  assert.equal(rows[4].children.some(row => row.className === 'planner-event-row'), false);
+  assert.match(text(rows[6].children[0].children[1]), /Leave for office[\s\S]+Leave for client/);
+  assert.match(text(rows[6].children[0].children[2]), /Lunch at work[\s\S]+Later lunch/);
+  assert.equal(rows[6].children[0].children[3].textContent, '—');
+  assert.equal(rows[6].children[0].children[3].className.includes('warning'), false);
+  const buttons = flatten(rows[6].children[0].children[4]).filter(n => n.className === 'planner-meal-toggle');
+  const details = rows[6].children.filter(n => n.className === 'planner-meal-details');
+  assert.match(buttons[0].textContent, /Earlier dinner/);
+  assert.match(buttons[1].textContent, /Test meal/);
+  assert.notEqual(buttons[0].attributes['aria-controls'], buttons[1].attributes['aria-controls']);
+  buttons[1].onclick();
+  assert.equal(details[0].hidden, true);
+  assert.equal(details[1].hidden, false);
+  assert.match(text(details[1]), /みそ汁/);
 });
 
 test('calendar notes keep recipe URLs clickable inside the modal', () => {
@@ -288,12 +297,13 @@ test('today lunch and the weekend work note appear in both saved-slot views', (t
   assert.equal(eventRows.length, 1, 'Saved plans also render in the day timeline');
   const timeline = eventRows[0].children[0].children[0].children; // tr > td > ul > li
   const time = new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date('2026-12-12T13:00:00Z'));
-  assert.equal(audit[2].textContent, `${time} · そば`);
-  assert.equal(audit[1].textContent, 'Weekend — no work today');
+  assert.ok(flatten(audit[2]).some(node => node.textContent === `${time} · そば`));
+  assert.ok(flatten(audit[1]).some(node => node.textContent === 'Weekend — no work today'));
   // Only the still-undecided dinner slot warns; decided slots stay quiet.
   assert.equal(audit[1].className, '');
   assert.equal(audit[2].className, '');
-  assert.equal(audit[3].className, 'planner-slot-warning');
+  assert.equal(audit[3].className, '');
+  assert.equal(audit[4].className, 'planner-slot-warning');
   // Untimed plans sort before timed ones in the timeline.
   assert.deepEqual(timeline.map(n => flatten(n).find(child => child.tag === 'strong').textContent),
     ['Weekend — no work today', 'そば']);
@@ -325,26 +335,27 @@ test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot 
     new Date('2026-12-31T15:00:00Z'), document);
   const daily = output.children[0];
   const header = flatten(daily).find(n => n.tag === 'thead').children[0];
-  assert.deepEqual(header.children.map(n => n.textContent), ['Date', 'Leave for work', 'Lunch', 'Dinner']);
+  assert.deepEqual(header.children.map(n => n.textContent), ['Date', 'Leave for work', 'Lunch', 'Meal planning', 'Dinner']);
   const days = flatten(daily).filter(n => n.tag === 'tbody').map(n => n.children[0]);
   assert.equal(days.length, 21);
   assert.equal(days.filter(n => n.className === 'planner-day-past').length, 6);
   assert.equal(days[5].className, 'planner-day-past');
   assert.equal(days[6].className, 'planner-day-today');
   assert.match(days[6].children[0].textContent, /^Today · /);
-  assert.deepEqual(days.map(n => n.children.length), Array(21).fill(4));
-  assert.deepEqual(days[0].children[3].children.map(n => n.textContent), ['First visible dinner', 'Unconfirmed']);
-  assert.equal(days[0].children[3].className, '');
+  assert.deepEqual(days.map(n => n.children.length), Array(21).fill(5));
+  assert.deepEqual(days[0].children[4].children[0].children.map(n => n.textContent), ['First visible dinner', 'Unconfirmed']);
+  assert.equal(days[0].children[4].children[0].className, 'planner-slot-item');
   assert.ok(flatten(days[5]).some(n => n.textContent === 'Not decided'));
   assert.equal(flatten(days[5]).some(n => n.className === 'planner-slot-warning'), false);
-  assert.equal(days[20].children[2].textContent, 'Provided by work');
-  const [, work, lunch, dinner] = days[6].children;
-  assert.equal(work.textContent, '08:10');
+  assert.ok(flatten(days[20].children[2]).some(node => node.textContent === 'Provided by work'));
+  const [, work, lunch, planning, dinner] = days[6].children;
+  assert.ok(flatten(work).some(node => node.textContent === '08:10'));
   assert.equal(work.className, '');
   assert.equal(lunch.textContent, 'Not decided');
   assert.equal(lunch.className, 'planner-slot-warning');
-  assert.equal(dinner.className, 'planner-slot-warning');
-  assert.deepEqual(dinner.children.map(n => n.textContent), ['<b>Coop kit</b>', 'Unconfirmed']);
+  assert.equal(planning.className, '');
+  assert.equal(dinner.children[0].className, 'planner-slot-item planner-slot-warning');
+  assert.deepEqual(dinner.children[0].children.map(n => n.textContent), ['<b>Coop kit</b>', 'Unconfirmed']);
   assert.equal(flatten(daily).some(n => n.textContent === 'Outside window'), false);
 });
 
@@ -367,7 +378,7 @@ test('calendar inlines events on their dates, preserves task labels, and renders
   assert.equal(days[4].children.length, 1);
   assert.ok(flatten(days[5].children[1]).some(n => n.textContent === 'Past idea'));
   const todayEvents = days[6].children[1];
-  assert.equal(todayEvents.children[0].colSpan, 4);
+  assert.equal(todayEvents.children[0].colSpan, 5);
   assert.deepEqual(flatten(todayEvents).filter(n => n.tag === 'strong').map(n => n.textContent),
     ['<img src=x>', 'Booked', 'Morning appointment']);
   const eventText = flatten(todayEvents).map(n => n.textContent);

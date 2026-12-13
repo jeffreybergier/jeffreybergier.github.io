@@ -30,7 +30,8 @@ button.planner-badge {
   cursor: pointer;
 }
 button.planner-badge:hover { text-decoration: underline; }
-.planner-days td > .planner-notes-button { display: block; margin-top: .25rem; }
+.planner-slot-item > .planner-notes-button { display: block; margin-top: .25rem; }
+.planner-slot-item + .planner-slot-item { margin-top: .45rem; padding-top: .45rem; border-top: 1px solid #666; }
 .planner-notes-dialog {
   box-sizing: border-box;
   width: min(36rem, calc(100% - 2rem));
@@ -86,8 +87,6 @@ button.planner-badge:hover { text-decoration: underline; }
 }
 .planner-meal-details dt { font-weight: bold; }
 .planner-meal-details dd { margin: 0; white-space: pre-wrap; }
-.planner-meal-reminders ul { margin: 0; padding-inline-start: 1.15rem; }
-.planner-meal-reminders { color: #c6dcae; }
 .planner-day-events { border-inline-start: 2px solid #666; padding-inline-start: .65rem; }
 .planner-day-event + .planner-day-event { margin-top: .35rem; }
 .planner-event-time { font-variant-numeric: tabular-nums; }

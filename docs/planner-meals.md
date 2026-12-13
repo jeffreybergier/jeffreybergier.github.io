@@ -1,6 +1,6 @@
 # Planner meals (V6)
 
-The calendar is read-only in the browser. **Meal planning**, between Lunch and Dinner, shows saved, dated tasks such as pickle prep, extra shopping, and order or delivery reminders. Empty planning cells are neutral, and planning entries do not appear in the audit below the day. All daily columns can show multiple entries, timed first. Any entry with notes has a triangle that expands one notes row; the audit opens the same row. Notes are plain text with clickable `http://` and `https://` URLs. Entries without notes have no triangle.
+The calendar is read-only in the browser. **Meal planning**, between Lunch and Dinner, shows saved, dated tasks such as pickle prep, extra shopping, and order or delivery reminders. Empty planning cells are neutral, and planning entries do not appear in the audit below the day. All daily columns can show multiple entries, timed first. Any entry with notes has a triangle that expands an indented notes panel directly below the event in the audit, or below the item in its column if it has no audit entry. Both controls open and close the same panel. Notes are plain text with clickable `http://` and `https://` URLs. Entries without notes have no triangle.
 
 `events` is the only calendar table. `meal_planning` is an event kind, not a separate table. There is no weekly record and no generated reminder schedule. A week is a Monday–Sunday JST read of the calendar. An agent can use the household rhythm to propose dates, but only saved entries are rendered.
 

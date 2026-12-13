@@ -138,36 +138,38 @@ const PlannerView = (() => {
     }
   }
 
-  // Both copies of an entry (its daily column and the audit) control a single notes row.
+  // Both disclosures control one panel, housed under the audit entry if it has one.
   function dayNotes(date, node) {
     const entries = new Map();
-    function control(event, label, plainTag = 'span') {
-      if (!event.notes?.trim()) return node(plainTag, label);
+    function control(event, label, host, inAudit = false) {
+      if (!event.notes?.trim()) return node(inAudit ? 'strong' : 'span', label);
       if (!entries.has(event)) {
-        const row = node('tr', null, 'planner-entry-notes');
-        row.id = `planner-notes-${date}-${entries.size + 1}`;
-        row.hidden = true;
-        const cell = node('td');
-        cell.colSpan = slotLabels.size + 1;
+        const panel = node('div', null, 'planner-entry-notes');
+        panel.id = `planner-notes-${date}-${entries.size + 1}`;
+        panel.hidden = true;
         const content = node('p', null, 'planner-notes');
         appendLinkedText(content, event.notes, node);
-        cell.append(node('strong', event.title), content);
-        row.append(cell);
-        entries.set(event, { row, controls: [] });
+        panel.append(content);
+        entries.set(event, { panel, host, controls: [] });
       }
-      const { row, controls } = entries.get(event);
+      const entry = entries.get(event);
+      if (inAudit) entry.host = host;
+      const { panel, controls } = entry;
       const button = node('button', label, 'planner-entry-toggle');
       button.type = 'button';
-      button.setAttribute('aria-controls', row.id);
+      button.setAttribute('aria-controls', panel.id);
       button.setAttribute('aria-expanded', 'false');
       controls.push(button);
       button.addEventListener('click', () => {
-        row.hidden = !row.hidden;
-        for (const toggle of controls) toggle.setAttribute('aria-expanded', String(!row.hidden));
+        panel.hidden = !panel.hidden;
+        for (const toggle of controls) toggle.setAttribute('aria-expanded', String(!panel.hidden));
       });
       return button;
     }
-    return { control, rows: () => [...entries.values()].map(entry => entry.row) };
+    function mount() {
+      for (const { panel, host } of entries.values()) host.append(panel);
+    }
+    return { control, mount };
   }
 
   function renderEventRow(events, notes, node) {
@@ -182,7 +184,7 @@ const PlannerView = (() => {
       const time = eventTime(event);
       if (time) heading.append(node('span', time, 'planner-event-time'));
       if (slot) heading.append(node('span', slot, 'planner-badge'));
-      heading.append(notes.control(event, event.title, 'strong'),
+      heading.append(notes.control(event, event.title, item, true),
         node('span', event.confirmed ? 'Confirmed' : 'Prospective', event.confirmed ? 'planner-badge planner-positive' : 'planner-badge'));
       item.append(heading);
       if (event.location) item.append(node('p', event.location, 'planner-meta'));
@@ -237,7 +239,7 @@ const PlannerView = (() => {
           const item = node('div', null, warn && !plan.confirmed ? 'planner-slot-item planner-slot-warning' : 'planner-slot-item');
           const time = eventTime(plan);
           const label = time ? `${time} · ${plan.title}` : plan.title;
-          item.append(notes.control(plan, label));
+          item.append(notes.control(plan, label, item));
           if (!plan.confirmed) item.append(node('small', 'Unconfirmed', 'planner-slot-status'));
           if (plan.location) item.append(node('p', plan.location, 'planner-meta'));
           cell.append(item);
@@ -246,7 +248,8 @@ const PlannerView = (() => {
       }
       const events = eventsByDate.get(date);
       const audit = events ? renderEventRow(events, notes, node) : null;
-      body.append(row, ...notes.rows());
+      notes.mount();
+      body.append(row);
       if (audit) body.append(audit);
       table.append(body);
       return heading;

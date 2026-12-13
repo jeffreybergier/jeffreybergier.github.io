@@ -214,14 +214,18 @@ test('saved slots appear in both the audit and the timeline, ordered with ordina
   assert.equal(flatten(items[1]).some(n => n.className === 'planner-event-time'), false);
   assert.ok(!flatten(scheduled).some(n => n.textContent === 'Not decided' || n.textContent === 'All day' || n.textContent === 'Time not set'));
   const [slotButton, auditButton] = [slot, items[3]].map(entry => flatten(entry).find(n => n.tag === 'button'));
-  const panels = today.children.filter(row => row.className === 'planner-entry-notes');
+  const panels = flatten(today).filter(node => node.className === 'planner-entry-notes');
   assert.equal(panels.length, 1);
+  assert.equal(items[3].children.at(-1), panels[0], 'notes belong beneath the audit entry, not in a separate calendar row');
+  const header = items[3].children[0];
   const [panel] = panels;
   assert.equal(slotButton.attributes['aria-controls'], panel.id);
   assert.equal(auditButton.attributes['aria-controls'], panel.id);
   assert.equal(panel.hidden, true);
   slotButton.onclick();
   assert.equal(panel.hidden, false);
+  assert.equal(items[3].children[0], header);
+  assert.ok(flatten(header).includes(auditButton), 'the original disclosure stays in the heading');
   assert.equal(auditButton.attributes['aria-expanded'], 'true');
   assert.ok(flatten(panel).some(n => n.textContent === 'Window seat'));
   auditButton.onclick();
@@ -235,7 +239,7 @@ test('planning is an optional column outside the audit and multiple dinners expa
   const events = [
     { id: 5, kind: 'dinner', date: '2027-01-05', title: 'Test meal', confirmed: 0, notes: 'みそ汁\nBuy: Eggs'  },
     { id: 4, kind: 'dinner', date: '2027-01-05', title: 'Earlier dinner', starts_at_utc: '2027-01-05T09:00:00Z', confirmed: 1, notes: 'Tofu' },
-    { id: 1, kind: 'meal_planning', date: '2027-01-03', title: 'Make pickles for next week', confirmed: 0 },
+    { id: 1, kind: 'meal_planning', date: '2027-01-03', title: 'Make pickles for next week', notes: 'Use cabbage', confirmed: 0 },
     { id: 2, kind: 'meal_planning', date: '2027-01-03', title: 'Buy eggs', confirmed: 1 },
     { id: 6, kind: 'work_departure', date: '2027-01-05', title: 'Leave for office', confirmed: 1 },
     { id: 7, kind: 'work_departure', date: '2027-01-05', title: 'Leave for client', confirmed: 1 },
@@ -247,19 +251,26 @@ test('planning is an optional column outside the audit and multiple dinners expa
   const text = node => flatten(node).map(n => n.textContent || '').join('\n');
   assert.match(text(rows[4].children[0].children[3]), /Make pickles[\s\S]+Buy eggs/);
   assert.equal(rows[4].children.some(row => row.className === 'planner-event-row'), false);
+  const planningItem = rows[4].children[0].children[3].children[0];
+  const planningPanel = planningItem.children.find(node => node.className === 'planner-entry-notes');
+  assert.equal(planningPanel.hidden, true);
+  planningItem.children[0].onclick();
+  assert.equal(planningPanel.hidden, false);
   assert.match(text(rows[6].children[0].children[1]), /Leave for office[\s\S]+Leave for client/);
   assert.match(text(rows[6].children[0].children[2]), /Lunch at work[\s\S]+Later lunch/);
   assert.equal(rows[6].children[0].children[3].textContent, '—');
   assert.equal(rows[6].children[0].children[3].className.includes('warning'), false);
   const buttons = flatten(rows[6].children[0].children[4]).filter(n => n.className === 'planner-entry-toggle');
-  const details = rows[6].children.filter(n => n.className === 'planner-entry-notes');
+  const details = flatten(rows[6]).filter(n => n.className === 'planner-entry-notes');
   assert.match(buttons[0].textContent, /Earlier dinner/);
   assert.match(buttons[1].textContent, /Test meal/);
   assert.notEqual(buttons[0].attributes['aria-controls'], buttons[1].attributes['aria-controls']);
   buttons[1].onclick();
-  assert.equal(details[0].hidden, true);
-  assert.equal(details[1].hidden, false);
-  assert.match(text(details[1]), /みそ汁/);
+  const first = details.find(n => n.id === buttons[0].attributes['aria-controls']);
+  const second = details.find(n => n.id === buttons[1].attributes['aria-controls']);
+  assert.equal(first.hidden, true);
+  assert.equal(second.hidden, false);
+  assert.match(text(second), /みそ汁/);
 });
 
 test('calendar notes keep recipe URLs clickable without swallowing punctuation or interpreting HTML', () => {
@@ -382,7 +393,7 @@ test('calendar inlines events on their dates, preserves task labels, and renders
   const jstTime = date => new Intl.DateTimeFormat(undefined, { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }).format(new Date(date));
   assert.ok(eventText.includes(`${jstTime('2027-01-03T00:00:00Z')} – ${jstTime('2027-01-03T01:00:00Z')}`));
   for (const value of ['Prospective', 'Clinic']) assert.ok(eventText.includes(value));
-  assert.ok(flatten(days[6].children.find(row => row.className === 'planner-entry-notes')).some(n => n.textContent === 'Bring ID'));
+  assert.ok(flatten(todayEvents).some(n => n.textContent === 'Bring ID'));
   assert.equal(flatten(calendar).some(n => n.tag === 'img'), false);
   const taskText = flatten(tasks).map(n => n.textContent);
   for (const value of ['Hard', 'Low', 'Completed (1)']) assert.ok(taskText.includes(value));

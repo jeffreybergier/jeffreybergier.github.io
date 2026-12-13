@@ -43,6 +43,9 @@
 .planner-days .planner-slot-warning { color: #ff9696; }
 .planner-slot-status { display: block; }
 .planner-entry-toggle {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .35em;
   color: inherit;
   font: inherit;
   text-align: start;
@@ -52,10 +55,22 @@
   padding: 0;
   cursor: pointer;
 }
-.planner-entry-toggle::before { content: '▸ '; }
-.planner-entry-toggle[aria-expanded='true']::before { content: '▾ '; }
-.planner-entry-notes > td { border-inline-start: 2px solid #777; }
-.planner-entry-notes .planner-notes { margin-bottom: .35rem; }
+.planner-day-event .planner-entry-toggle { font-weight: bold; }
+.planner-entry-toggle::before {
+  content: '';
+  flex: none;
+  margin-top: .45em;
+  border-block: .3em solid transparent;
+  border-inline-start: .45em solid currentColor;
+}
+.planner-entry-toggle[aria-expanded='true']::before { transform: rotate(90deg); }
+.planner-entry-notes {
+  margin: .4rem 0 .6rem .8rem;
+  padding: .35rem .6rem;
+  border-inline-start: 2px solid #888;
+  background: rgb(128 128 128 / 12%);
+}
+.planner-entry-notes .planner-notes { margin: 0; }
 .planner-day-events { border-inline-start: 2px solid #666; padding-inline-start: .65rem; }
 .planner-day-event + .planner-day-event { margin-top: .35rem; }
 .planner-event-time { font-variant-numeric: tabular-nums; }

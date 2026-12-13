@@ -4,14 +4,28 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-22.04
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v3
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate planner source and run regression tests
+        run: |
+          node scripts/validate_planner_publish.js --source-only
+          node --test scripts/test_planner*.cjs
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -34,6 +48,35 @@ jobs:
           cd ./source
           bundle exec jekyll build
 
+      - name: Validate Pages artifact
+        run: node scripts/validate_planner_publish.js --site ./source/_site
+
+      - name: Save validated site
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-site
+          path: ./source/_site
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-site
+          path: ./source/_site
+      - name: Revalidate the exact deployment artifact
+        run: node scripts/validate_planner_publish.js --site ./source/_site
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:

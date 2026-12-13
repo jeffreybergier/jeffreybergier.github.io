@@ -1,0 +1,32 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { validatePublish } = require('./validate_planner_publish.js');
+const { encryptDatabase } = require('./encrypt_planner.js');
+
+test('publish guard rejects missing, plaintext, truncated, and mismatched artifacts', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'planner-publish-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const plain = Buffer.alloc(4096);
+  plain.write('SQLite format 3\0');
+  const source = path.join(dir, 'source.enc');
+  const site = path.join(dir, 'site');
+  const published = path.join(site, 'assets/data/planner.db.enc');
+  fs.mkdirSync(path.dirname(published), { recursive: true });
+  assert.throws(() => validatePublish(source, site));
+  fs.writeFileSync(source, plain);
+  assert.throws(() => validatePublish(source), /envelope/);
+  const wrapped = encryptDatabase(plain, 'fictional test secret');
+  fs.writeFileSync(source, wrapped.subarray(0, 60));
+  assert.throws(() => validatePublish(source), /envelope/);
+  fs.writeFileSync(source, wrapped);
+  assert.doesNotThrow(() => validatePublish(source));
+  fs.writeFileSync(published, encryptDatabase(plain, 'fictional test secret'));
+  assert.throws(() => validatePublish(source, site), /does not match/);
+  fs.writeFileSync(published, wrapped);
+  assert.doesNotThrow(() => validatePublish(source, site));
+  fs.writeFileSync(path.join(site, 'image.png'), plain);
+  assert.throws(() => validatePublish(source, site), /Plaintext SQLite/);
+});

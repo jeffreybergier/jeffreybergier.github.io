@@ -6,8 +6,10 @@ const path = require('node:path');
 const { PlannerError, fail, slots, validDate, validTime, operate } = require('./planner_store.js');
 const { withDatabase } = require('./planner_file.js');
 const { monday, loadPlan, operateMeal } = require('./planner_meal_store.js');
+const { shift } = require('./planner_days.js');
 const HELP = `Planner CLI — explicit dates, 24-hour Japan times (Asia/Tokyo)
 
+planner-update preview [START THROUGH] [--meal-week MONDAY /absolute/plan.json]
 planner-update day YYYY-MM-DD
 planner-update meal week MONDAY
 planner-update meal preview MONDAY /absolute/path/to/plan.json
@@ -49,6 +51,15 @@ const todoFlags = ['clear-notes', 'clear-due'];
 function parseCommand(args) {
   const rest = [...args];
   const group = rest.shift();
+  // Internal transport for the loopback preview; not a plaintext DB export.
+  if (group === 'preview-calendar') {
+    if (rest.length !== 2) fail('Preview needs a start date and inclusive end date.');
+    const [start, end] = rest.map(validDate);
+    if (end < start || end > shift(start, 30)) fail('Choose a preview range of 1–31 days.');
+    const dates = [];
+    for (let date = start; date <= end; date = shift(date, 1)) dates.push(date);
+    return { group, dates };
+  }
   if (group === 'day') {
     if (rest.length !== 1) fail('Usage: planner-update day YYYY-MM-DD');
     return { group, date: validDate(rest[0]), options: {} };

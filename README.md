@@ -29,10 +29,17 @@ external resource available offline.
 
 Run `node scripts/planner_preview.js`, then open `http://127.0.0.1:9091/`.
 The loopback preview uses an in-memory synthetic database: no production
-passphrase, database copy, or generated fixture in the checkout. See
+passphrase, database copy, or generated fixture in the checkout. For a private
+copy of real calendar entries on refAInery, run `planner-update preview`.
+It reads through systemd and keeps test SQLite in memory. See
 [meal planning and publishing checks](docs/planner-meals.md).
 
 ### Update the Encrypted Planner
+
+Install the checked-in pre-commit guard once per checkout (`git config --local
+core.hooksPath .githooks`); if you already use custom hooks, chain
+`node scripts/validate_planner_commit.js` instead. It checks staged bytes, not the
+working tree. GitHub Actions separately validates the Pages build before deploy.
 
 On refAInery, `~/.local/bin/planner-update` (managed by chezmoi) runs the CLI
 through a locked one-shot user service and reads its passphrase from 1Password.

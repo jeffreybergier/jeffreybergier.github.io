@@ -14,16 +14,15 @@ node --test scripts/test_planner*.cjs
 
 The loopback-only server shares the production renderer and generates fictional SQLite bytes in memory by default. It doesn't need credentials. Its loader is outside `source/`; it isn't part of the Pages artifact. Restart after editing scripts or CSS.
 
-For an explicitly authorized private test copy, pipe a small range of successful `day` responses from refAInery to the preview process, one per line. Add `--meal-week MONDAY /absolute/private/plan.json` for each draft to apply only to the copy:
+For an authorized preview of real calendar entries, run this on refAInery:
 
 ```sh
-(
-  calendar=$(for day in 2027-01-03 2027-01-04 2027-01-05; do planner-update day "$day" || exit; done) || exit
-  printf '%s\n' "$calendar" | node scripts/planner_preview.js --calendar-stdin --meal-week 2027-01-04 /absolute/private/plan.json
-)
+planner-update preview
+# Optional: inclusive date range (1–31 days), plus one or more draft meal patches.
+planner-update preview 2027-01-03 2027-01-17 --meal-week 2027-01-04 /absolute/private/plan.json
 ```
 
-Open the private URL printed on port 9092. It grants access for the server's lifetime; keep it local. Do not bind or forward the server to the network, save the plaintext SQLite, share captures, or send it to CI. It contains only the supplied calendar days, not the full planner or its to-dos. Promote only reviewed changes through the secure updater, never the cropped test copy.
+The wrapper opens the encrypted database in memory in one short-lived systemd service. The browser server receives only the selected calendar snapshot (not credentials, the full database, or to-dos), and creates test SQLite in memory. It prints a private loopback URL on a free port. Open it locally; Ctrl-C stops the preview and its URL expires. Neither command writes plaintext SQLite to disk. Do not forward or publish this URL or its data. Promote only reviewed edits through the secure updater; never promote the cropped test copy.
 
 ## Reading and editing on refAInery
 
@@ -63,7 +62,7 @@ planner-update meal apply 2027-01-04 /absolute/private/plan.json
 - `planning` entries belong on the actual date (within the target week or the preceding week). Explicit new entries require `date`, `title`, and `confirmed`; `time` and `notes` are optional. A sole existing entry with the same date and title is updated. To reuse or edit an existing entry, give `id` and its date; an ordinary event identified this way is reclassified without duplication. Verify the store's actual order cutoff and package use-by before recording either as confirmed.
 - `dinners` entries use the same simple fields and must fall within the target week. Use `id` when there are multiple dinners. Omit `title`, `time`, or `confirmed` to keep an existing value. For a missing slot supply a title and explicit confirmation. Use `slot add` to create additional dinners on the same date.
 - The only notes field is `notes`, a plain string. Omit it to preserve existing text, or use `null` to clear it. If adding to an existing note, read it and include the original text in the replacement. Clearing notes never removes the dinner; use `slot delete ID` for that. Write shopping and meal outcomes as text, or save a separate dated `meal_planning` entry for a shopping errand.
-- Keep plan JSON private and outside the checkout. `preview` returns `wouldChange` and the proposed result without saving. The response includes `planningEntries` so entries in the preceding week can also be reviewed. `apply` is atomic within each patch; reads, previews, and no-ops don't rewrite ciphertext.
+- Keep plan JSON private and outside the checkout. `meal preview` returns `wouldChange` and the proposed result without saving. The response includes `planningEntries` so entries in the preceding week can also be reviewed. `meal apply` is atomic. All changing writes through `planner-update` automatically re-encrypt and verify the database in systemd; reads, previews, and no-ops don't rewrite ciphertext. Run `planner-update verify` before staging a data-only change. There is no manual decrypt/re-encrypt step.
 
 ### Migrating the database and the spreadsheet
 
@@ -73,4 +72,6 @@ For a one-time spreadsheet cutover, compare a fresh private export to the calend
 
 ## Publish guard
 
-Run `node scripts/validate_planner_publish.js --source-only` and, after a normal Jekyll build, `node scripts/validate_planner_publish.js --site source/_site`. This checks format and the exact built artifact, not AES-GCM authenticity. Run before pushing; rejecting a deploy cannot retract a Git push. CI needs no production key.
+Install the tracked hook once per checkout with `git config --local core.hooksPath .githooks`. If the checkout already uses custom hooks, chain `node scripts/validate_planner_commit.js` into the existing pre-commit hook instead. The guard checks the **staged Git index**, requires the encrypted envelope at the canonical path, and rejects staged SQLite databases and sidecars. Don't bypass the hook.
+
+Run `node scripts/validate_planner_publish.js --source-only` and, after a normal Jekyll build, `node scripts/validate_planner_publish.js --site source/_site`. Actions runs both checks and rechecks the downloaded artifact before deployment. These checks reject accidental plaintext disclosure; without a password, they don't authenticate AES-GCM ciphertext. `planner-update verify` does that locally. CI needs no production key, and a deploy failure cannot retract a Git push.

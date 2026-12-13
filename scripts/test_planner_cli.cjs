@@ -75,6 +75,19 @@ test('secure CLI meal batch previews, applies once, and keeps the last ciphertex
   assert.deepEqual(fs.readFileSync(file), applied);
 });
 
+test('preview calendar export reads the two inclusive days without rewriting ciphertext', t => {
+  const file = fixture(t);
+  ok(file, ['event', 'add', '2027-01-04', '--title', 'First day', '--confirmed']);
+  ok(file, ['slot', 'set', '2027-01-05', 'lunch', '--title', 'Second day', '--confirmed']);
+  const before = fs.readFileSync(file);
+  const result = ok(file, ['preview-calendar', '2027-01-04', '2027-01-05']);
+  assert.deepEqual(result.days.map(day => day.date), ['2027-01-04', '2027-01-05']);
+  assert.equal(result.days[0].events[0].title, 'First day');
+  assert.equal(result.days[1].slots.lunch[0].title, 'Second day');
+  assert.deepEqual(fs.readFileSync(file), before);
+  unchangedFailure(file, ['preview-calendar', '2027-01-04', '2027-03-01']);
+});
+
 test('multiple daily entries use stable IDs and older locators refuse ambiguity', t => {
   const file = fixture(t);
   const day = '2027-01-04';

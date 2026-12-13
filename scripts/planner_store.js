@@ -111,6 +111,9 @@ function operate(db, command) {
   const version = schemaVersion(db);
   if (!supported.includes(version)) fail('Unsupported planner schema. Use the documented migration first.');
   const { group, action, date, kind, id, options } = command;
+  if (group === 'preview-calendar') {
+    return { changed: false, days: command.dates.map(day => ({ ok: true, ...operate(db, { group: 'day', date: day }) })) };
+  }
   if (group === 'day') {
     const records = rows(db, `SELECT * FROM events WHERE date <= ? AND
       (date = ? OR end_date_exclusive > ? OR ends_at_utc > ?)

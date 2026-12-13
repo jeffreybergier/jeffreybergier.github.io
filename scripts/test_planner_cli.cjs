@@ -59,7 +59,7 @@ test('secure CLI meal batch previews, applies once, and keeps the last ciphertex
   const date = '2027-01-04';
   const write = data => fs.writeFileSync(plan, JSON.stringify(data));
   write({ planning: [{ date: '2027-01-03', title: 'Make cucumber pickles', confirmed: false }], dinners: [
-    { date, dinner: { title: 'Tasting dinner', confirmed: false }, details: { buy: ['Eggs'], status: 'planned' } },
+    { date, title: 'Tasting dinner', confirmed: false, notes: 'Buy eggs.' },
   ] });
   const before = fs.readFileSync(file);
   const args = action => ['meal', action, date, plan];
@@ -68,9 +68,9 @@ test('secure CLI meal batch previews, applies once, and keeps the last ciphertex
   assert.equal(ok(file, args('apply')).changed, true);
   const applied = fs.readFileSync(file);
   assert.notDeepEqual(applied, before);
-  assert.deepEqual(ok(file, ['meal', 'week', date]).week.shopping, ['Eggs']);
+  assert.equal(ok(file, ['meal', 'week', date]).week.dinners[0].notes, 'Buy eggs.');
   assert.equal(ok(file, args('apply')).changed, false);
-  write({ planning: [{ date, title: 'Make cabbage pickles', confirmed: false }], dinners: [{ date: '2027-01-05', details: { soup: 'Miso' } }] });
+  write({ planning: [{ date, title: 'Make cabbage pickles', confirmed: false }], dinners: [{ date: '2027-01-05', notes: 'Miso' }] });
   unchangedFailure(file, args('apply'));
   assert.deepEqual(fs.readFileSync(file), applied);
 });

@@ -1,6 +1,6 @@
-# Planner meals (V5)
+# Planner meals (V6)
 
-The calendar is read-only in the browser. **Meal planning**, between Lunch and Dinner, shows saved, dated tasks such as pickle prep, extra shopping, and order or delivery reminders. Empty planning cells are neutral, and planning entries do not appear in the audit below the day. All daily columns can show multiple entries, timed first. Dinners with meal details expand under the day.
+The calendar is read-only in the browser. **Meal planning**, between Lunch and Dinner, shows saved, dated tasks such as pickle prep, extra shopping, and order or delivery reminders. Empty planning cells are neutral, and planning entries do not appear in the audit below the day. All daily columns can show multiple entries, timed first. Any entry with notes has a triangle that expands one notes row; the audit opens the same row. Notes are plain text with clickable `http://` and `https://` URLs. Entries without notes have no triangle.
 
 `events` is the only calendar table. `meal_planning` is an event kind, not a separate table. There is no weekly record and no generated reminder schedule. A week is a Monday–Sunday JST read of the calendar. An agent can use the household rhythm to propose dates, but only saved entries are rendered.
 
@@ -51,21 +51,23 @@ planner-update meal apply 2027-01-04 /absolute/private/plan.json
   "dinners": [
     {
       "date": "2027-01-05",
-      "dinner": {"title": "八宝菜", "time": "19:30", "confirmed": false},
-      "details": {"pickles": "みょうが＆キャベツ", "soup": "玉ねぎ・ニラ・あさり", "side": "冷奴", "main": "八宝菜", "buy": ["Eggs from the konbini"], "status": "planned"}
+      "title": "八宝菜",
+      "time": "19:30",
+      "confirmed": false,
+      "notes": "漬物：みょうが＆キャベツ\n味噌汁：玉ねぎ・ニラ・あさり\n冷奴。卵はコンビニで。"
     }
   ]
 }
 ```
 
 - `planning` entries belong on the actual date (within the target week or the preceding week). Explicit new entries require `date`, `title`, and `confirmed`; `time` and `notes` are optional. A sole existing entry with the same date and title is updated. To reuse or edit an existing entry, give `id` and its date; an ordinary event identified this way is reclassified without duplication. Verify the store's actual order cutoff and package use-by before recording either as confirmed.
-- `dinners` entries must fall within the target week. Use `id` when there are multiple dinners on that date. Omit `dinner` to preserve the slot's title/time/confirmation. For a missing slot supply `dinner.title` and `dinner.confirmed`. To create multiple dinners on one date, use `slot add`, then attach details by ID.
-- Meal details allow `pickles`, `soup`, `side`, `main`, `notes`, `buy`, and `status` (`planned`, `eaten`, or `skipped`). Omitted fields stay unchanged; `null` clears an optional field or the whole `details` object. Removing details never removes the dinner itself. Use `slot delete ID` for that. The CLI's weekly shopping rollup deduplicates identical dinner `buy` strings; a separate shopping errand can be a `meal_planning` entry.
+- `dinners` entries use the same simple fields and must fall within the target week. Use `id` when there are multiple dinners. Omit `title`, `time`, or `confirmed` to keep an existing value. For a missing slot supply a title and explicit confirmation. Use `slot add` to create additional dinners on the same date.
+- The only notes field is `notes`, a plain string. Omit it to preserve existing text, or use `null` to clear it. If adding to an existing note, read it and include the original text in the replacement. Clearing notes never removes the dinner; use `slot delete ID` for that. Write shopping and meal outcomes as text, or save a separate dated `meal_planning` entry for a shopping errand.
 - Keep plan JSON private and outside the checkout. `preview` returns `wouldChange` and the proposed result without saving. The response includes `planningEntries` so entries in the preceding week can also be reviewed. `apply` is atomic within each patch; reads, previews, and no-ops don't rewrite ciphertext.
 
 ### Migrating the database and the spreadsheet
 
-A first changing batch or `slot add` upgrades V3/V4 to V5. V4's explicitly stored reminders are preserved as dated planning entries; saved weekly notes, batch names, and shopping are preserved in a Monday reference entry. V4's generated defaults are not migrated. Existing entry IDs, statuses, and dinner details are retained. The browser can still read V3/V4; use the V5 migration to see V4 weekly metadata as dated entries. Ship a V5-compatible reader with or before a V5 database.
+A first changing batch or `slot add` upgrades V3–V5 to V6. V4's explicitly stored reminders are preserved as dated planning entries; saved weekly notes, batch names, and shopping are preserved in a Monday reference entry. Generated defaults are not migrated. V6 appends readable lines from earlier dinner payloads to existing notes (including recipe URLs), then drops `meal_json`. Existing entry IDs and confirmation flags stay intact. The browser can still read the older schema. Ship a V6-compatible reader with or before a V6 database.
 
 For a one-time spreadsheet cutover, compare a fresh private export to the calendar and stage dated patches. Keep newer entries when the sources disagree; don't add home-cooked details to a restaurant or party. Don't mark a cart ordered or a historical meal eaten without evidence. Verify the patches in the test copy, then apply only approved changes. Leave stock, order history, and non-meal `Main` data in the archive. No ongoing sync.
 

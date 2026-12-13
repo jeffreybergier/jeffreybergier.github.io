@@ -34,7 +34,7 @@ test('explicit private calendar copy preserves real-shaped entries without expos
   const dinner = { id: 11, kind: 'dinner', date: '2027-01-04', title: 'Dinner out', confirmed: false };
   const date = '2027-01-04';
   const plan = parsePlan({ planning: [{ date: '2027-01-03', title: 'Make cabbage pickles', confirmed: false }], dinners: [
-    { date, details: { soup: 'Miso', status: 'planned' } },
+    { date, notes: 'Miso\nBuy tofu.' },
   ] }, date);
   const server = await createPreviewServer({ calendar: [
     { ok: true, date, events: [event], slots: { dinner: [dinner] } },
@@ -56,7 +56,8 @@ test('explicit private calendar copy preserves real-shaped entries without expos
     [10, 'Example appointment', '2027-01-05T01:00:00Z', 1], [11, 'Dinner out', null, 0],
   ]);
   assert.deepEqual(db.exec('SELECT * FROM todos'), []);
-  assert.deepEqual(JSON.parse(db.exec('SELECT meal_json FROM events WHERE id = 11')[0].values[0][0]), { soup: 'Miso', status: 'planned' });
+  assert.equal(db.exec('SELECT notes FROM events WHERE id = 11')[0].values[0][0], 'Miso\nBuy tofu.');
+  assert.equal(db.exec('PRAGMA table_info(events)')[0].values.some(column => column[1] === 'meal_json'), false);
   assert.deepEqual(db.exec("SELECT date, title FROM events WHERE kind = 'meal_planning'")[0].values, [['2027-01-03', 'Make cabbage pickles']]);
   assert.deepEqual(db.exec("SELECT name FROM sqlite_master WHERE name = 'meal_weeks'"), []);
 });

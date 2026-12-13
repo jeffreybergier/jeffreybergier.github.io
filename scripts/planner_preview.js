@@ -6,7 +6,8 @@ const { randomBytes } = require('node:crypto');
 const path = require('node:path');
 const assets = path.join(__dirname, '../source/assets');
 const initSqlJs = require('../source/assets/js/sql-wasm.js');
-const Meals = require('../source/assets/js/planner-meals.js');
+const Meals = require('./planner_days.js');
+const { mergeLegacyNotes } = require('../source/assets/js/planner-notes.js');
 const { parsePlan, operateMeal, monday, loadPlan } = require('./planner_meal_store.js');
 const { upgradeCalendar } = require('./planner_version.js');
 
@@ -22,9 +23,8 @@ function copyCalendar(db, days) {
       if (!Number.isSafeInteger(entry?.id) || entry.id <= 0 || typeof entry.confirmed !== 'boolean') {
         throw new Error('Calendar copy contains an invalid entry.');
       }
-      const values = [entry.id, entry.kind, entry.date, entry.title, entry.location ?? null, entry.notes ?? null,
-        entry.starts_at_utc ?? null, entry.ends_at_utc ?? null, entry.end_date_exclusive ?? null, Number(entry.confirmed),
-        entry.meal == null ? null : JSON.stringify(entry.meal)];
+      const values = [entry.id, entry.kind, entry.date, entry.title, entry.location ?? null, mergeLegacyNotes(entry.notes, entry.meal),
+        entry.starts_at_utc ?? null, entry.ends_at_utc ?? null, entry.end_date_exclusive ?? null, Number(entry.confirmed)];
       const previous = entries.get(entry.id);
       if (previous && JSON.stringify(previous) !== JSON.stringify(values)) throw new Error('Calendar changed during the copy. Try again.');
       entries.set(entry.id, values);
@@ -32,8 +32,8 @@ function copyCalendar(db, days) {
   }
   // Only calendar fields are copied: no todos, source ciphertext, or passphrase.
   for (const values of entries.values()) db.run(`INSERT INTO events
-    (id, kind, date, title, location, notes, starts_at_utc, ends_at_utc, end_date_exclusive, confirmed, meal_json)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, values);
+    (id, kind, date, title, location, notes, starts_at_utc, ends_at_utc, end_date_exclusive, confirmed)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, values);
 }
 
 async function fixture(wasmBinary, calendar, mealPlans) {
@@ -58,12 +58,11 @@ async function fixture(wasmBinary, calendar, mealPlans) {
         { date: Meals.shift(date, -3), title: 'Greenbeans order cutoff', time: '18:00', confirmed: true },
         { date: Meals.shift(date, 1), title: 'Coop delivery', confirmed: true },
       ], dinners: [
-        { date, dinner: { title: 'Dinner out', confirmed: true, time: '19:00' } },
-        { date: Meals.shift(date, 1), dinner: { title: '八宝菜', confirmed: true, time: '19:30' }, details: {
-          pickles, soup: '玉ねぎ・ニラ・あさり', side: '冷奴', main: '八宝菜', buy: ['Eggs from the konbini'], status: 'planned',
-        } },
-        { date: Meals.shift(date, 2), dinner: { title: 'Leftovers', confirmed: false }, details: { main: '昨日の八宝菜', status: 'planned' } },
-        { date: Meals.shift(date, 3), dinner: { title: 'Soup night', confirmed: false }, details: { soup: '野菜スープ', buy: ['Tofu'] } },
+        { date, title: 'Dinner out', confirmed: true, time: '19:00' },
+        { date: Meals.shift(date, 1), title: '八宝菜', confirmed: true, time: '19:30',
+          notes: `漬物: ${pickles}\n味噌汁: 玉ねぎ・ニラ・あさり\nサイド: 冷奴\nBuy eggs from the konbini.` },
+        { date: Meals.shift(date, 2), title: 'Leftovers', confirmed: false, notes: '昨日の八宝菜' },
+        { date: Meals.shift(date, 3), title: 'Soup night', confirmed: false, notes: '野菜スープ\nBuy tofu.' },
       ] }, date);
       operateMeal(db, { action: 'apply', date, plan });
     }
@@ -83,7 +82,7 @@ async function createPreviewServer({ calendar, mealPlans = [] } = {}) {
       `PRIVATE TEST COPY</strong> · ${mealPlans.length ? 'Calendar and draft meal plans' : 'Local snapshot'} · Not the live planner`) : page);
   add('/preview.js', 'text/javascript; charset=utf-8', local('preview.js'));
   add('/preview.css', 'text/css; charset=utf-8', local('preview.css'));
-  for (const name of ['sql-wasm.js', 'planner-meals.js', 'planner-view.js']) {
+  for (const name of ['sql-wasm.js', 'planner-notes.js', 'planner-view.js']) {
     add(`/assets/js/${name}`, 'text/javascript; charset=utf-8', readFileSync(path.join(assets, 'js', name)));
   }
   const wasm = readFileSync(path.join(assets, 'js/sql-wasm.wasm'));

@@ -1,7 +1,7 @@
 /* global module */
 const PlannerView = (() => {
-  const meals = typeof module === 'undefined' ? PlannerMeals : require('./planner-meals.js');
   'use strict';
+  const { mergeLegacyNotes } = typeof module === 'undefined' ? PlannerNotes : require('./planner-notes.js');
 
   function select(db, sql) {
     const statement = db.prepare(sql);
@@ -17,17 +17,18 @@ const PlannerView = (() => {
   function readPlanner(db) {
     const unsupported = 'Unsupported planner schema. Refresh the page or ask for an updated planner export.';
     const version = select(db, 'PRAGMA user_version')[0]?.user_version;
-    if (![1, 2, 3, 4, 5].includes(version)) throw new Error(unsupported);
+    if (![1, 2, 3, 4, 5, 6].includes(version)) throw new Error(unsupported);
     try {
       const fields = 'id, title, location, notes, confirmed, starts_at_utc, ends_at_utc, end_date_exclusive';
-      const events = version >= 3 ? select(db, `SELECT ${fields}, date, kind${version >= 4 ? ', meal_json' : ''} FROM events`) :
+      const events = version >= 3 ? select(db, `SELECT ${fields}, date, kind${version === 4 || version === 5 ? ', meal_json' : ''} FROM events`) :
         select(db, `SELECT ${fields}, COALESCE(start_date, date(starts_at_utc, '+9 hours')) AS date,
           'event' AS kind FROM events`);
       const slots = version === 2 ? select(db, `SELECT date, slot AS kind, label AS title, confirmed,
         NULL AS id, NULL AS location, NULL AS notes, NULL AS starts_at_utc, NULL AS ends_at_utc,
         NULL AS end_date_exclusive FROM daily_slots`) : [];
       return {
-        events: events.concat(slots).map(({ meal_json, ...event }) => meal_json ? { ...event, meal: JSON.parse(meal_json) } : event),
+        events: events.concat(slots).map(({ meal_json, ...event }) => meal_json
+          ? { ...event, notes: mergeLegacyNotes(event.notes, JSON.parse(meal_json)) } : event),
         todos: select(db, 'SELECT id, title, notes, due_date, completed_at_utc, difficulty FROM todos'),
       };
     } catch {
@@ -117,41 +118,59 @@ const PlannerView = (() => {
   }
 
   function appendLinkedText(content, text, node) {
-    const parts = text.split(/(https?:\/\/[^\s<>"'、。・]+)/iu);
+    const parts = text.split(/(https?:\/\/[^\s<>"'、。・「」]+)/iu);
     for (const [index, part] of parts.entries()) {
       if (!part) continue;
-      if (index % 2 && URL.canParse(part)) {
-        const link = node('a', part);
-        link.href = part;
-        link.target = '_blank';
-        link.rel = 'noreferrer noopener';
-        content.append(link);
-      } else {
-        content.append(node('span', part));
+      if (!(index % 2)) { content.append(node('span', part)); continue; }
+      let url = part.replace(/[.,;!?]+$/u, '');
+      // A recipe may be written as '(https://...)'; keep balanced parentheses
+      // inside the URL itself, but don't add the prose delimiters to the href.
+      while (url.endsWith(')') && url.split(')').length > url.split('(').length) {
+        url = url.slice(0, -1).replace(/[.,;!?]+$/u, '');
       }
+      if (!URL.canParse(url)) { content.append(node('span', part)); continue; }
+      const link = node('a', url);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noreferrer noopener';
+      content.append(link);
+      if (url !== part) content.append(node('span', part.slice(url.length)));
     }
   }
 
-  function appendEventNotes(event, node, triggerParent, dialogParent = triggerParent) {
-    if (!event.notes) return;
-    const button = node('button', 'Notes', 'planner-badge planner-notes-button');
-    button.type = 'button';
-    button.setAttribute('aria-haspopup', 'dialog');
-    const dialog = node('dialog', null, 'planner-notes-dialog');
-    dialog.setAttribute('aria-label', `Notes for ${event.title}`);
-    const content = node('p', null, 'planner-notes');
-    appendLinkedText(content, event.notes, node);
-    const close = node('button', 'Close', 'planner-badge planner-notes-close');
-    close.type = 'button';
-    close.autofocus = true;
-    close.addEventListener('click', () => dialog.close());
-    button.addEventListener('click', () => dialog.showModal());
-    dialog.append(node('h3', event.title), content, close);
-    triggerParent.append(button);
-    dialogParent.append(dialog);
+  // Both copies of an entry (its daily column and the audit) control a single notes row.
+  function dayNotes(date, node) {
+    const entries = new Map();
+    function control(event, label, plainTag = 'span') {
+      if (!event.notes?.trim()) return node(plainTag, label);
+      if (!entries.has(event)) {
+        const row = node('tr', null, 'planner-entry-notes');
+        row.id = `planner-notes-${date}-${entries.size + 1}`;
+        row.hidden = true;
+        const cell = node('td');
+        cell.colSpan = slotLabels.size + 1;
+        const content = node('p', null, 'planner-notes');
+        appendLinkedText(content, event.notes, node);
+        cell.append(node('strong', event.title), content);
+        row.append(cell);
+        entries.set(event, { row, controls: [] });
+      }
+      const { row, controls } = entries.get(event);
+      const button = node('button', label, 'planner-entry-toggle');
+      button.type = 'button';
+      button.setAttribute('aria-controls', row.id);
+      button.setAttribute('aria-expanded', 'false');
+      controls.push(button);
+      button.addEventListener('click', () => {
+        row.hidden = !row.hidden;
+        for (const toggle of controls) toggle.setAttribute('aria-expanded', String(!row.hidden));
+      });
+      return button;
+    }
+    return { control, rows: () => [...entries.values()].map(entry => entry.row) };
   }
 
-  function renderEventRow(events, node) {
+  function renderEventRow(events, notes, node) {
     const row = node('tr', null, 'planner-event-row');
     const cell = node('td');
     cell.colSpan = slotLabels.size + 1;
@@ -163,45 +182,15 @@ const PlannerView = (() => {
       const time = eventTime(event);
       if (time) heading.append(node('span', time, 'planner-event-time'));
       if (slot) heading.append(node('span', slot, 'planner-badge'));
-      heading.append(node('strong', event.title),
+      heading.append(notes.control(event, event.title, 'strong'),
         node('span', event.confirmed ? 'Confirmed' : 'Prospective', event.confirmed ? 'planner-badge planner-positive' : 'planner-badge'));
       item.append(heading);
       if (event.location) item.append(node('p', event.location, 'planner-meta'));
-      appendEventNotes(event, node, heading, item);
       list.append(item);
     }
     cell.append(list);
     row.append(cell);
     return row;
-  }
-
-  function dinnerDisclosure(plan, label, index, node) {
-    const status = meals.statuses[plan.meal.status];
-    const button = node('button', status ? `${label} · ${status}` : label, 'planner-meal-toggle');
-    const row = node('tr', null, 'planner-meal-details');
-    row.id = `planner-meal-${plan.date}-${plan.id ?? index}`;
-    row.hidden = true;
-    button.type = 'button';
-    button.setAttribute('aria-controls', row.id);
-    button.setAttribute('aria-expanded', 'false');
-    button.addEventListener('click', () => {
-      row.hidden = !row.hidden;
-      button.setAttribute('aria-expanded', String(!row.hidden));
-    });
-    const cell = node('td');
-    cell.colSpan = slotLabels.size + 1;
-    const list = node('dl');
-    for (const [key, heading] of Object.entries(meals.fields)) {
-      if (!plan.meal[key]) continue;
-      const value = key === 'status' ? status : key === 'buy' ? plan.meal.buy.join(' · ') : plan.meal[key];
-      if (!value) continue;
-      const item = node('dd');
-      appendLinkedText(item, value, node);
-      list.append(node('dt', heading), item);
-    }
-    cell.append(list);
-    row.append(cell);
-    return { button, row };
   }
 
   function renderDailyPlan(snapshot, today, node) {
@@ -237,32 +226,28 @@ const PlannerView = (() => {
       const heading = node('th', date === today ? `Today · ${dateLabel}` : dateLabel);
       heading.scope = 'rowgroup';
       row.append(heading);
-      const disclosures = [];
+      const notes = dayNotes(date, node);
       for (const slot of slotLabels.keys()) {
         const entries = bySlot.get(`${date}/${slot}`) || [];
         const optional = slot === 'meal_planning';
         const warn = date >= today && !optional;
         const cell = node('td', null, !entries.length && warn ? 'planner-slot-warning' : '');
         if (!entries.length) cell.textContent = optional ? '—' : 'Not decided';
-        for (const [index, plan] of entries.entries()) {
+        for (const plan of entries) {
           const item = node('div', null, warn && !plan.confirmed ? 'planner-slot-item planner-slot-warning' : 'planner-slot-item');
           const time = eventTime(plan);
           const label = time ? `${time} · ${plan.title}` : plan.title;
-          if (plan.meal) {
-            const disclosure = dinnerDisclosure(plan, label, index, node);
-            item.append(disclosure.button);
-            disclosures.push(disclosure.row);
-          } else item.append(node('span', label));
+          item.append(notes.control(plan, label));
           if (!plan.confirmed) item.append(node('small', 'Unconfirmed', 'planner-slot-status'));
           if (plan.location) item.append(node('p', plan.location, 'planner-meta'));
-          appendEventNotes(plan, node, item);
           cell.append(item);
         }
         row.append(cell);
       }
-      body.append(row, ...disclosures);
       const events = eventsByDate.get(date);
-      if (events) body.append(renderEventRow(events, node));
+      const audit = events ? renderEventRow(events, notes, node) : null;
+      body.append(row, ...notes.rows());
+      if (audit) body.append(audit);
       table.append(body);
       return heading;
     }

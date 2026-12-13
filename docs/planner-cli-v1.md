@@ -86,7 +86,7 @@ planner-update todo delete 7
 
 - `scripts/planner.js`: parsing, preflight validation, help, JSON output.
 - `scripts/planner_store.js`: parameterized reads/mutations, date/time conversion,
-  saved-entry verification. The CLI reads V3 through V5; adding multi-entry slots or applying a changing meal patch can upgrade the schema to V5.
+  saved-entry verification. The CLI reads V3 through V6; adding multi-entry slots or applying a changing meal patch can upgrade the schema to V6.
 - `scripts/planner_file.js`: in-memory transactions, shared integrity checks and
   atomic replacement. Uses the existing encryption implementation; no new format.
 - `scripts/update_planner.js`: retains legacy maintenance operations, sharing

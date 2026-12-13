@@ -24,8 +24,8 @@ const patch = () => parsePlan({ planning: [
   { id: 11, date: '2027-01-03' },
   { date: '2026-12-30', title: 'Coop order deadline', time: '22:00', confirmed: true },
 ], dinners: [
-  { id: 10, date: '2027-01-05', details: { soup: '味噌汁', buy: ['Eggs'], status: 'eaten' } },
-  { date: '2027-01-06', dinner: { title: 'Leftovers', confirmed: false }, details: { main: '八宝菜', buy: ['Eggs', 'Tofu'] } },
+  { id: 10, date: '2027-01-05', notes: '味噌汁\nBuy eggs.' },
+  { date: '2027-01-06', title: 'Leftovers', confirmed: false, notes: '八宝菜\nBuy tofu.' },
 ] }, date);
 
 test('preview rolls back V5 and apply promotes an existing reminder without duplicating it', async t => {
@@ -40,28 +40,32 @@ test('preview rolls back V5 and apply promotes an existing reminder without dupl
   assert.equal(rows(db, 'SELECT kind FROM events WHERE id = 11')[0].kind, 'event');
   assert.equal(operateMeal(db, { action: 'apply', date, plan }).changed, true);
   const week = operateMeal(db, { action: 'week', date }).week;
-  assert.equal(week.dinners[0].dinner.title, 'Christmas party');
-  assert.equal(week.dinners[0].details.status, 'eaten');
-  assert.deepEqual(week.shopping, ['Eggs', 'Tofu']);
+  assert.equal(week.dinners[0].title, 'Christmas party');
+  assert.equal(week.dinners[0].notes, '味噌汁\nBuy eggs.');
   const events = view.readPlanner(db).events;
-  assert.equal(events.find(e => e.title === 'Christmas party').meal.soup, '味噌汁');
+  assert.equal(events.find(e => e.title === 'Christmas party').notes, '味噌汁\nBuy eggs.');
   assert.deepEqual(events.filter(e => e.kind === 'meal_planning').map(e => e.notes), ['Existing note', null]);
   assert.equal(operateMeal(db, { action: 'apply', date, plan }).changed, false);
   operate(db, { group: 'slot', action: 'delete', id: 10 });
   assert.equal(operateMeal(db, { action: 'week', date }).week.dinners.length, 1);
 });
 
-test('V4 migration preserves saved details and explicit gates, omits generated defaults, drops the old table', async t => {
+test('migration preserves old notes, recipe links and gates, then drops both legacy meal stores', async t => {
   const db = await v3(t);
   db.run(sql('planner_migrate_v4'));
-  db.run('UPDATE events SET meal_json = ? WHERE id = 10', [JSON.stringify({ main: 'Soup' })]);
+  const url = 'https://example.org/soup?a=b';
+  db.run('UPDATE events SET notes = ?, meal_json = ? WHERE id = 10', ['Reservation note', JSON.stringify({ main: `Soup ${url}`, notes: 'Reservation note', buy: ['Eggs', 'Tofu'], status: 'planned' })]);
+  const expected = `Reservation note\n\nメイン: Soup ${url}\nBuy: Eggs · Tofu\nMeal status: planned`;
+  assert.equal(view.readPlanner(db).events.find(e => e.id === 10).notes, expected);
   db.run('INSERT INTO meal_weeks VALUES (?, ?)', [date, JSON.stringify({ pickleBatch: 'Carrot', buy: ['Eggs'], gates: {
     coopDeadline: { date: '2026-12-31', time: '02:00' }, delivery: null,
   } })]);
   upgradeCalendar(db);
   assert.deepEqual(rows(db, "SELECT name FROM sqlite_master WHERE name = 'meal_weeks'"), []);
   const events = view.readPlanner(db).events;
-  assert.deepEqual(events.find(e => e.id === 10).meal, { main: 'Soup' });
+  assert.equal(events.find(e => e.id === 10).notes, expected);
+  assert.equal(rows(db, 'PRAGMA table_info(events)').some(column => column.name === 'meal_json'), false);
+  assert.equal(rows(db, 'PRAGMA user_version')[0].user_version, 6);
   const markers = events.filter(e => e.kind === 'meal_planning');
   assert.equal(markers.length, 2);
   assert.match(markers[0].notes, /Pickle batch: Carrot\nShopping: Eggs/);
@@ -72,9 +76,9 @@ test('rejects invalid patches and rolls back earlier changes when a dinner is mi
   const db = await v3(t);
   assert.throws(() => parsePlan({ dinners: [{ date: '2027-01-11' }] }, date), /week/);
   assert.throws(() => parsePlan({ planning: [{ date, wrong: true }] }, date), /Unknown/);
-  assert.throws(() => parsePlan({ dinners: [{ date, details: { status: 'confirmed' } }] }, date), /status/);
+  assert.throws(() => parsePlan({ dinners: [{ date, notes: { status: 'confirmed' } }] }, date), /Meal text/);
   const plan = parsePlan({ planning: [{ date, title: 'First change', confirmed: false }],
-    dinners: [{ date: '2027-01-06', details: { soup: 'Soup' } }] }, date);
+    dinners: [{ date: '2027-01-06', notes: 'Soup' }] }, date);
   assert.throws(() => operateMeal(db, { action: 'apply', date, plan }), /existing dinner/);
   assert.equal(db.exec('PRAGMA user_version')[0].values[0][0], 3);
 });

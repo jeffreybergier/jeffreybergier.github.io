@@ -88,7 +88,7 @@ SQL files must contain SQLite statements, not dot commands or transaction
 controls; remove private temporary SQL files after use. `rotate-demo` only
 converts the original public fixture, not an already-private database.
 
-The structured CLI supports schemas V3 through V5. See [meal planning (V5)](docs/planner-meals.md), [V3](docs/planner-v3.md), and
+The structured CLI supports schemas V3 through V6. See [meal planning (V6)](docs/planner-meals.md), [V3](docs/planner-v3.md), and
 [V1](docs/planner-v1.md). For a fresh database, initialize with
 `scripts/planner_schema.sql`, then apply `scripts/planner_migrate_v2.sql` and
 `scripts/planner_migrate_v3.sql` once each via the maintenance updater. The

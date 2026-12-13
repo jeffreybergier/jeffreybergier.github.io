@@ -2,8 +2,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { fail, validDate, validTime, operate, rows, present, slotOrder, findSlot } = require('./planner_store.js');
-const { schemaVersion, upgradeCalendar } = require('./planner_version.js');
-const Meals = require('../source/assets/js/planner-meals.js');
+const { schemaVersion, upgradeCalendar, supported } = require('./planner_version.js');
+const Meals = require('./planner_days.js');
 const own = Object.hasOwn;
 
 function monday(value) {
@@ -49,34 +49,21 @@ function slotOptions(entry) {
 function parsePlan(raw, monday) {
   object(raw, ['planning', 'dinners'], 'meal plan');
   const last = Meals.shift(monday, 6);
-  const planning = own(raw, 'planning') ? list(raw.planning, 'Planning').map(item => {
-    object(item, ['id', 'date', 'title', 'time', 'confirmed', 'notes'], 'planning entry');
-    const date = dateValue(item.date);
-    if (date < Meals.shift(monday, -7) || date > last) fail('Planning entries must be in the selected week or the week before.');
-    const id = own(item, 'id') ? entryId(item.id) : undefined;
-    const options = slotOptions(item);
-    if (!id && (!options.title || !own(item, 'confirmed'))) fail('New planning entries need a title and explicit confirmation.');
-    return { date, id, options };
-  }) : [];
-  const dinners = own(raw, 'dinners') ? list(raw.dinners, 'Dinners').map(item => {
-    object(item, ['id', 'date', 'dinner', 'details'], 'dinner update');
-    const date = dateValue(item.date);
-    if (date < monday || date > last) fail('Dinner date must be in the selected week.');
-    const entry = { date, id: own(item, 'id') ? entryId(item.id) : undefined };
-    if (own(item, 'dinner')) entry.dinner = slotOptions(object(item.dinner, ['title', 'time', 'confirmed'], 'dinner'));
-    if (own(item, 'details')) entry.details = item.details === null ? null : Object.fromEntries(
-      Object.entries(object(item.details, Object.keys(Meals.fields), 'meal details')).map(([key, value]) => {
-        if (value === null) return [key, null];
-        if (key === 'status' && (typeof value !== 'string' || !own(Meals.statuses, value))) fail('Meal status must be planned, eaten, or skipped.');
-        if (key === 'buy') {
-          if (!Array.isArray(value) || value.length > 50) fail('Buy must be a list of up to 50 shopping items.');
-          return [key, value.length ? [...new Set(value.map(text))] : null];
-        }
-        return [key, text(value)];
-      }));
-    return entry;
-  }) : [];
-  return { planning, dinners };
+  function parseEntries(key, first) {
+    if (!own(raw, key)) return [];
+    return list(raw[key], key).map(item => {
+      object(item, ['id', 'date', 'title', 'time', 'confirmed', 'notes'], `${key} entry`);
+      const date = dateValue(item.date);
+      if (date < first || date > last) fail(`${key} dates must be within the allowed week range.`);
+      const id = own(item, 'id') ? entryId(item.id) : undefined;
+      const options = slotOptions(item);
+      if (key === 'planning' && !id && (!options.title || !own(item, 'confirmed'))) {
+        fail('New planning entries need a title and explicit confirmation.');
+      }
+      return { date, id, options };
+    });
+  }
+  return { planning: parseEntries('planning', Meals.shift(monday, -7)), dinners: parseEntries('dinners', monday) };
 }
 
 function loadPlan(file, date) {
@@ -93,10 +80,9 @@ function loadPlan(file, date) {
 function readWeek(db, date) {
   const entries = rows(db, `SELECT * FROM events WHERE kind IN ('dinner', 'meal_planning') AND date BETWEEN ? AND ?
     ORDER BY date, ${slotOrder}`, [date, Meals.shift(date, 6)]);
-  const dinners = entries.filter(row => row.kind === 'dinner').map(row => ({ dinner: present(row, 'events'), details: JSON.parse(row.meal_json ?? 'null') }));
-  return { monday: date, timezone: 'Asia/Tokyo', dinners,
-    planning: entries.filter(row => row.kind === 'meal_planning').map(row => present(row, 'events')),
-    shopping: Meals.shopping(dinners.map(entry => entry.details)) };
+  return { monday: date, timezone: 'Asia/Tokyo',
+    dinners: entries.filter(row => row.kind === 'dinner').map(row => present(row, 'events')),
+    planning: entries.filter(row => row.kind === 'meal_planning').map(row => present(row, 'events')) };
 }
 function writePlanning(db, { date, id, options }) {
   if (id !== undefined) {
@@ -112,32 +98,14 @@ function writePlanning(db, { date, id, options }) {
     ? operate(db, { group: 'slot', action: 'update', id: matches[0].id, options })
     : operate(db, { group: 'slot', action: 'add', date, kind: 'meal_planning', options });
 }
-function writeDinner(db, { date, id, dinner, details }) {
-  let row = findSlot(db, { date, kind: 'dinner', id });
+function writeDinner(db, { date, id, options }) {
+  const row = findSlot(db, { date, kind: 'dinner', id });
   if (id !== undefined && (!row || row.kind !== 'dinner' || row.date !== date)) fail('Dinner ID must refer to a dinner on that date.');
-  let changed = false;
-  if (dinner && Object.keys(dinner).length) {
-    if (!row && !dinner.title) fail('A new dinner needs a title and explicit confirmation.');
-    const result = operate(db, { group: 'slot', action: row ? 'update' : 'add', id: row?.id, kind: 'dinner', date, options: dinner });
-    changed = result.changed;
-    row = findSlot(db, { id: result.entry.id });
-  }
-  if (details === undefined) return changed;
-  if (!row) fail('Meal details require an existing dinner or a new dinner in the same patch.');
-  const before = row.meal_json;
-  const next = details === null ? {} : JSON.parse(before ?? '{}');
-  for (const [key, value] of Object.entries(details ?? {})) {
-    if (value === null) delete next[key];
-    else next[key] = value;
-  }
-  const after = Object.keys(next).length ? JSON.stringify(next) : null;
-  if (before === after) return changed;
-  db.run('UPDATE events SET meal_json = ? WHERE id = ?', [after, row.id]);
-  if (findSlot(db, { id: row.id })?.meal_json !== after) fail('Saved meal did not match the requested change.');
-  return true;
+  if (!row && !options.title) fail('Dinner notes need an existing dinner or a new title and explicit confirmation.');
+  return operate(db, { group: 'slot', action: row ? 'update' : 'add', id: row?.id, kind: 'dinner', date, options }).changed;
 }
 function operateMeal(db, { action, date, plan }) {
-  if (![3, 4, 5].includes(schemaVersion(db))) fail('Meals require planner schema V3 or newer.');
+  if (!supported.includes(schemaVersion(db))) fail('Unsupported planner schema.');
   if (action === 'week') return { changed: false, week: readWeek(db, date) };
   db.run('SAVEPOINT meal_batch');
   try {

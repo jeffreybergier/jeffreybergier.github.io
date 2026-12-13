@@ -1,6 +1,7 @@
 'use strict';
 
-const { schemaVersion, upgradeCalendar } = require('./planner_version.js');
+const { schemaVersion, upgradeCalendar, supported } = require('./planner_version.js');
+const { mergeLegacyNotes } = require('../source/assets/js/planner-notes.js');
 class PlannerError extends Error {}
 const fail = (message) => { throw new PlannerError(message); };
 const slots = ['work_departure', 'lunch', 'meal_planning', 'dinner'];
@@ -29,7 +30,7 @@ function present(row, table) {
   if (!row) return null;
   if (table === 'todos') return row;
   const { meal_json, ...entry } = row;
-  return { ...entry, confirmed: Boolean(row.confirmed), time: localTime(row.starts_at_utc),
+  return { ...entry, notes: mergeLegacyNotes(row.notes, meal_json ? JSON.parse(meal_json) : null), confirmed: Boolean(row.confirmed), time: localTime(row.starts_at_utc),
     end_time: localTime(row.ends_at_utc), end_date: localDate(row.ends_at_utc),
     through: row.end_date_exclusive ? shiftDate(row.end_date_exclusive, -1) : null, timezone: 'Asia/Tokyo' };
 }
@@ -107,7 +108,8 @@ function findSlot(db, { date, kind, id }) {
   return matches[0];
 }
 function operate(db, command) {
-  if (![3, 4, 5].includes(schemaVersion(db))) fail('This CLI requires planner schema V3 or newer. Use the documented migration first.');
+  const version = schemaVersion(db);
+  if (!supported.includes(version)) fail('Unsupported planner schema. Use the documented migration first.');
   const { group, action, date, kind, id, options } = command;
   if (group === 'day') {
     const records = rows(db, `SELECT * FROM events WHERE date <= ? AND
@@ -119,7 +121,7 @@ function operate(db, command) {
         .sort((a, b) => {
           const startA = a.starts_at_utc ?? '\uffff', startB = b.starts_at_utc ?? '\uffff';
           return startA < startB ? -1 : startA > startB ? 1 : a.id - b.id;
-        }).map(row => ({ ...present(row, 'events'), ...(row.meal_json ? { meal: JSON.parse(row.meal_json) } : {}) }))])),
+        }).map(row => present(row, 'events'))])),
       events: records.filter(row => row.kind === 'event').map(row => present(row, 'events')) };
   }
   if (group === 'todo') {
@@ -140,7 +142,8 @@ function operate(db, command) {
     if (action === 'reopen') next.completed_at_utc = null;
     return persist(db, 'todos', previous, next, ['title', 'notes', 'due_date', 'difficulty', 'completed_at_utc']);
   }
-  if ((group === 'slot' && (action === 'add' || (action === 'set' && kind === 'meal_planning'))) || options?.['as-meal-planning']) {
+  const editingLegacyNotes = (version === 4 || version === 5) && options && (own(options, 'notes') || options['clear-notes']);
+  if (editingLegacyNotes || (group === 'slot' && (action === 'add' || (action === 'set' && kind === 'meal_planning'))) || options?.['as-meal-planning']) {
     upgradeCalendar(db);
   }
   const previous = action === 'add' ? null : group === 'slot' ? findSlot(db, command) :

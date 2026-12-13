@@ -2,18 +2,48 @@
 'use strict';
 const { readFileSync } = require('node:fs');
 const { createServer } = require('node:http');
+const { randomBytes } = require('node:crypto');
 const path = require('node:path');
 const assets = path.join(__dirname, '../source/assets');
 const initSqlJs = require('../source/assets/js/sql-wasm.js');
 const Meals = require('../source/assets/js/planner-meals.js');
 const { parsePlan, operateMeal } = require('./planner_meal_store.js');
 
-async function fixture(wasmBinary) {
+function copyCalendar(db, days) {
+  const entries = new Map();
+  const dates = new Set();
+  for (const day of days) {
+    if (!day?.ok || !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || dates.has(day.date) || !Array.isArray(day.events) || !day.slots) {
+      throw new Error('Use one successful planner-update day JSON response per date.');
+    }
+    dates.add(day.date);
+    for (const entry of [...day.events, ...Object.values(day.slots).filter(Boolean)]) {
+      if (!Number.isSafeInteger(entry?.id) || entry.id <= 0 || typeof entry.confirmed !== 'boolean') {
+        throw new Error('Calendar copy contains an invalid entry.');
+      }
+      const values = [entry.id, entry.kind, entry.date, entry.title, entry.location ?? null, entry.notes ?? null,
+        entry.starts_at_utc ?? null, entry.ends_at_utc ?? null, entry.end_date_exclusive ?? null, Number(entry.confirmed)];
+      const previous = entries.get(entry.id);
+      if (previous && JSON.stringify(previous) !== JSON.stringify(values)) throw new Error('Calendar changed during the copy. Try again.');
+      entries.set(entry.id, values);
+    }
+  }
+  // Only calendar fields are copied: no todos, source ciphertext, or passphrase.
+  for (const values of entries.values()) db.run(`INSERT INTO events
+    (id, kind, date, title, location, notes, starts_at_utc, ends_at_utc, end_date_exclusive, confirmed)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, values);
+}
+
+async function fixture(wasmBinary, calendar) {
   const SQL = await initSqlJs({ wasmBinary });
   const db = new SQL.Database();
   try {
-    for (const script of ['planner_schema', 'planner_demo', 'planner_migrate_v2', 'planner_migrate_v3']) {
-      db.run(readFileSync(path.join(__dirname, `${script}.sql`), 'utf8'));
+    const scripts = ['planner_schema', ...(calendar ? [] : ['planner_demo']), 'planner_migrate_v2', 'planner_migrate_v3'];
+    for (const script of scripts) db.run(readFileSync(path.join(__dirname, `${script}.sql`), 'utf8'));
+    if (calendar) {
+      copyCalendar(db, calendar);
+      db.run(readFileSync(path.join(__dirname, 'planner_migrate_v4.sql'), 'utf8'));
+      return db.export();
     }
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const first = Meals.monday(today);
@@ -35,11 +65,15 @@ async function fixture(wasmBinary) {
   } finally { db.close(); }
 }
 
-async function createPreviewServer() {
+async function createPreviewServer({ calendar } = {}) {
+  const prefix = calendar ? `/private-${randomBytes(24).toString('hex')}` : '';
   const files = new Map();
-  function add(route, type, bytes) { files.set(route, { type, bytes }); }
+  function add(route, type, bytes) { files.set(prefix + route, { type, bytes }); }
   function local(name) { return readFileSync(path.join(__dirname, 'planner-preview', name)); }
-  add('/', 'text/html; charset=utf-8', local('index.html'));
+  const page = local('index.html');
+  add('/', 'text/html; charset=utf-8', calendar ? page.toString('utf8')
+    .replace('KumaUsa Planner — Test Data', 'KumaUsa Planner — Private Test Copy')
+    .replace('TEST DATA</strong> · Local synthetic preview · No real planner data', 'PRIVATE TEST COPY</strong> · Local snapshot · Not the live planner') : page);
   add('/preview.js', 'text/javascript; charset=utf-8', local('preview.js'));
   add('/preview.css', 'text/css; charset=utf-8', local('preview.css'));
   for (const name of ['sql-wasm.js', 'planner-meals.js', 'planner-view.js']) {
@@ -48,9 +82,11 @@ async function createPreviewServer() {
   const wasm = readFileSync(path.join(assets, 'js/sql-wasm.wasm'));
   add('/assets/js/sql-wasm.wasm', 'application/wasm', wasm);
   add('/assets/css/planner.css', 'text/css; charset=utf-8', readFileSync(path.join(assets, 'css/planner.css')));
-  add('/fixture.sqlite', 'application/octet-stream', await fixture(wasm));
-  return createServer((req, res) => {
+  add('/fixture.sqlite', 'application/octet-stream', await fixture(wasm, calendar));
+  const server = createServer((req, res) => {
     res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'none'; object-src 'none'");
     if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) { res.writeHead(421).end(); return; }
@@ -60,9 +96,32 @@ async function createPreviewServer() {
     res.writeHead(200, { 'Content-Type': response.type });
     res.end(req.method === 'GET' ? response.bytes : undefined);
   });
+  server.previewPath = `${prefix}/`;
+  return server;
 }
-if (require.main === module) createPreviewServer().then(server => {
+
+async function main(args) {
+  let calendar;
+  if (args.length) {
+    if (args.length !== 1 || args[0] !== '--calendar-stdin' || process.stdin.isTTY) throw new Error('Use --calendar-stdin with private planner-update day JSON lines.');
+    let length = 0;
+    const chunks = [];
+    for await (const chunk of process.stdin) {
+      length += chunk.length;
+      if (length > 1024 * 1024) throw new Error('Calendar copy exceeds 1 MiB. Choose a smaller date range.');
+      chunks.push(chunk);
+    }
+    try { calendar = Buffer.concat(chunks).toString('utf8').trim().split('\n').map(line => JSON.parse(line)); }
+    catch { throw new Error('Calendar copy needs successful planner-update day JSON lines.'); }
+  }
+  // No errors from SQLite or JSON containing calendar data should reach logs.
+  const server = await createPreviewServer({ calendar }).catch(error => {
+    if (calendar) throw new Error('Could not build the private calendar copy from the supplied days.');
+    throw error;
+  });
+  const port = calendar ? 9092 : 9091;
   server.on('error', error => { console.error(error.message); process.exitCode = 1; });
-  server.listen(9091, '127.0.0.1', () => console.log('Planner preview (fictional data): http://127.0.0.1:9091/'));
-}).catch(error => { console.error(error.message); process.exitCode = 1; });
+  server.listen(port, '127.0.0.1', () => console.log(`Planner preview (${calendar ? 'private test copy' : 'fictional data'}): http://127.0.0.1:${port}${server.previewPath}`));
+}
+if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
 module.exports = { createPreviewServer };

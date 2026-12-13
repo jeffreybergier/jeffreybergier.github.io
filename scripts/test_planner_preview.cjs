@@ -2,6 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const { createPreviewServer } = require('./planner_preview.js');
+const fs = require('node:fs');
+const init = require('../source/assets/js/sql-wasm.js');
 
 test('localhost preview serves only public renderer assets and its in-memory fictional database', async t => {
   const server = await createPreviewServer();
@@ -24,4 +26,29 @@ test('localhost preview serves only public renderer assets and its in-memory fic
     }).on('error', reject);
   });
   assert.equal(rejection, 421);
+});
+
+test('explicit private calendar copy preserves real-shaped entries without exposing them at public preview paths', async t => {
+  const event = { id: 10, kind: 'event', date: '2027-01-04', title: 'Example appointment', starts_at_utc: '2027-01-04T10:00:00Z', ends_at_utc: '2027-01-05T01:00:00Z', confirmed: true };
+  const dinner = { id: 11, kind: 'dinner', date: '2027-01-04', title: 'Dinner out', confirmed: false };
+  const server = await createPreviewServer({ calendar: [
+    { ok: true, date: '2027-01-04', events: [event], slots: { dinner } },
+    { ok: true, date: '2027-01-05', events: [event], slots: {} },
+  ] });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  assert.equal((await fetch(origin)).status, 404);
+  assert.equal((await fetch(origin + '/fixture.sqlite')).status, 404);
+  assert.match(await (await fetch(origin + server.previewPath)).text(), /PRIVATE TEST COPY/);
+  const response = await fetch(origin + server.previewPath + 'fixture.sqlite');
+  assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin');
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  const SQL = await init({ wasmBinary: fs.readFileSync(require.resolve('../source/assets/js/sql-wasm.wasm')) });
+  const db = new SQL.Database(new Uint8Array(await response.arrayBuffer()));
+  t.after(() => db.close());
+  assert.deepEqual(db.exec('SELECT id, title, ends_at_utc, confirmed FROM events ORDER BY id')[0].values, [
+    [10, 'Example appointment', '2027-01-05T01:00:00Z', 1], [11, 'Dinner out', null, 0],
+  ]);
+  assert.deepEqual(db.exec('SELECT * FROM todos'), []);
 });

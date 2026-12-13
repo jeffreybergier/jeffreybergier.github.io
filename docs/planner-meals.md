@@ -10,7 +10,17 @@ node scripts/planner_preview.js
 node --test scripts/test_planner*.cjs
 ```
 
-This is a separate loopback server sharing the production calendar and WASM. It generates fictional SQLite bytes in memory, doesn't read the encrypted file, and never needs credentials. Its loader is outside `source/`; it isn't a production query parameter or a Pages artifact. Restart after editing scripts or CSS. For the full Jekyll site, see `compose.yml` and the repository README.
+This is a separate loopback server sharing the production calendar and WASM. By default it generates fictional SQLite bytes in memory, doesn't read the encrypted file, and never needs credentials. Its loader is outside `source/`; it isn't a production query parameter or a Pages artifact. Restart after editing scripts or CSS. For the full Jekyll site, see `compose.yml` and the repository README.
+
+For an explicitly authorized preview with a small date range of real events, use the secure updater on refAInery to supply successful `day` JSON responses on stdin, one per line. For example (replace these fictional dates):
+
+```sh
+calendar=$(for day in 2027-01-04 2027-01-05; do planner-update day "$day" || exit; done) || exit
+printf '%s\n' "$calendar" | node scripts/planner_preview.js --calendar-stdin
+unset calendar
+```
+
+Open the private URL printed on port 9092. Keep that URL local; it grants access for the lifetime of the server. Do not bind this mode to the network, share captures, redirect the data into files, or enroll it in CI. The server keeps the test SQLite in memory only and the private route is not a production artifact. This is a calendar snapshot, not a backup: it contains only the supplied events and slots, not the full database or its to-dos. Apply only reviewed changes through the secure updater when promoting them; never replace the live database with the cropped preview.
 
 ## Reading and editing (refAInery)
 

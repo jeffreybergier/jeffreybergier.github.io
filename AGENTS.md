@@ -63,9 +63,9 @@ bundle exec jekyll build
 
 ## How to Test
 
-There are no automated tests. To verify changes:
+Run `node --test scripts/test_planner*.cjs` from the repository root for planner changes. Use `node scripts/planner_preview.js` for the localhost fictional planner. For site changes:
 
-1. Run `bundle exec jekyll build` — ensure no build errors. Inside Altivec/Codex,
+1. Run `bundle exec jekyll build` — ensure no build errors. Then run `node scripts/validate_planner_publish.js --site source/_site` from the repository root before publishing. Inside Altivec/Codex,
    set the required Bundler environment above first.
 2. Run `bundle exec jekyll serve` and manually inspect pages in a browser.
 3. Check that all layout variants render correctly: home page, category pages (`/apps/`, `/design/`, `/retro-tech/`, `/unenshittification/`), individual posts (standard, accessory, and with title accessories), and the 404 page.
@@ -118,7 +118,10 @@ Configured in `_config.yml` under `minima.social_links`: GitHub, Mastodon, and L
 
 - **`source/_data/constants.yml`**: Defines the content categories with Font Awesome icon markup, titles, and URLs.
 
-## Blog Post Structure
+## Blog Posts and Restaurant List
+
+- Blog: copy the front matter from a similar post and edit `_posts/YYYY-MM-DD-slug.md`.
+- Restaurants: edit `_data/restaurants.yml`. Give new entries a quoted ISO `dateAdded`; preserve existing dates. For new or renamed entries or changed locations, refresh and commit `_data/restaurant_cards.yml` using the repository README's refresh command.
 
 ### File Naming
 

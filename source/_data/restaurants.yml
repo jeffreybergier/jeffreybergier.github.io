@@ -1277,6 +1277,9 @@
 - url: https://tabelog.com/tokyo/A1302/A130201/13275247/
   dateAdded: "2026-11-28"
   status: have_been
+- url: https://tabelog.com/tokyo/A1310/A131002/13237203/
+  dateAdded: "2026-12-16"
+  status: love
 
 # Not found / needs a manually chosen Tabelog restaurant URL.
 #

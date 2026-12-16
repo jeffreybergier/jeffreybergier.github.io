@@ -25,6 +25,9 @@
 .planner-completed { margin-top: .8rem; }
 .planner-completed summary { cursor: pointer; margin-bottom: .35rem; }
 
+.planner-days tbody:nth-of-type(odd) { background: #262626; }
+.planner-days tbody:nth-of-type(even) { background: #000; }
+
 .planner-days {
   table-layout: fixed;
   width: 100%;

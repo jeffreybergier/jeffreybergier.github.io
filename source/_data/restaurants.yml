@@ -1301,6 +1301,76 @@
   tags:
   - 行きたい
   - 美味しそう
+- url: https://tabelog.com/hokkaido/A0101/A010101/1055235/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1304/A130401/13212516/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1304/A130401/13305714/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1304/A130401/13122366/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1303/A130301/13009706/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1302/A130202/13117739/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1310/A131002/13315793/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1310/A131002/13179696/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1302/A130203/13314657/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1307/A130702/13309313/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/fukuoka/A4001/A400103/40064233/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1308/A130802/13002181/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1304/A130403/13193560/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1307/A130701/13043229/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
 
 # Not found / needs a manually chosen Tabelog restaurant URL.
 #

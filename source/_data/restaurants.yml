@@ -1280,6 +1280,27 @@
 - url: https://tabelog.com/tokyo/A1310/A131002/13237203/
   dateAdded: "2026-12-16"
   status: love
+- url: https://tabelog.com/tokyo/A1310/A131002/13144418/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1310/A131002/13195301/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1310/A131002/13309723/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1301/A130101/13225313/
+  dateAdded: "2026-12-16"
+  status: not_been
+  tags:
+  - 行きたい
+  - 美味しそう
 
 # Not found / needs a manually chosen Tabelog restaurant URL.
 #

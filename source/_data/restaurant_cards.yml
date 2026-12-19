@@ -1,5 +1,7 @@
 ---
 - url: https://tabelog.com/tokyo/A1301/A130101/13048942/
+  dateAdded: '2026-06-21'
+  status: love
   source_url: https://tabelog.com/tokyo/A1301/A130101/13048942/
   name: ぴょんぴょん舎  GINZA UNA
   title: ぴょんぴょん舎  GINZA UNA
@@ -14,10 +16,12 @@
   streetAddress: 銀座3-2-15 ギンザ・グラッセ　11F
   address: 東京都中央区銀座3-2-15 ギンザ・グラッセ　11F
   telephone: 03-3535-3020
-  cached_at: '2026-12-16T13:19:41Z'
-  dateAdded: '2026-06-21'
-  status: love
+  cached_at: '2026-12-19T14:59:01Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13260081/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1302/A130201/13260081/
   name: TATA
   title: TATA
@@ -32,12 +36,12 @@
   streetAddress: 大手町2-6-4 TOKYO TORCH 常磐橋タワー 1F
   address: 東京都千代田区大手町2-6-4 TOKYO TORCH 常磐橋タワー 1F
   telephone: 03-6281-9974
-  cached_at: '2026-12-16T13:19:41Z'
+  cached_at: '2026-12-19T14:59:01Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13148124/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1301/A130101/13148124/
   source_url: https://tabelog.com/tokyo/A1301/A130101/13148124/
   name: Cafe＆Dining ballo ballo 銀座店
   title: Cafe＆Dining ballo ballo 銀座店
@@ -45,18 +49,14 @@
   tabelog_score: 3.38
   area: 有楽町
   cuisine: ダイニングバー、チーズ料理、イタリアン
-  description: 有楽町駅2分◆女子会やデートに最適なお洒落隠れ家で忘年会◎Xmas限定プランのご予約受付中 【禁煙 / クーポンあり / ネット予約可】
+  description: 有楽町駅2分◆乾杯シャンパン付、牛フィレと真鯛ポワレの本格クリスマスコースを直前割実施中！ 【禁煙 / クーポンあり / ネット予約可】
   price_range: "￥3,000～￥3,999"
   addressRegion: 東京都
   addressLocality: 中央区
   streetAddress: 銀座西3-1 銀座インズ1 2F
   address: 東京都中央区銀座西3-1 銀座インズ1 2F
   telephone: 03-3561-7260
-  cached_at: '2026-12-16T13:19:42Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T14:59:02Z'
 - url: https://tabelog.com/hokkaido/A0105/A010501/1002369/
   dateAdded: '2026-06-21'
   status: love
@@ -73,7 +73,7 @@
   streetAddress: 豊川町12-10 函館ベイ美食倶楽部
   address: 北海道函館市豊川町12-10 函館ベイ美食倶楽部
   telephone: '0138-22-9696'
-  cached_at: '2026-12-19T08:15:43Z'
+  cached_at: '2026-12-19T14:59:02Z'
 - url: https://tabelog.com/tokyo/A1303/A130301/13298044/
   dateAdded: '2026-06-21'
   status: love
@@ -90,8 +90,12 @@
   streetAddress: 道玄坂1-13-6 斉藤ビル B1F
   address: 東京都渋谷区道玄坂1-13-6 斉藤ビル B1F
   telephone: 03-6712-7558
-  cached_at: '2026-12-19T08:15:43Z'
+  cached_at: '2026-12-19T14:59:03Z'
 - url: https://tabelog.com/tokyo/A1306/A130602/13264343/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1306/A130602/13264343/
   name: O'denbar うまみ 表参道
   title: O'denbar うまみ 表参道
@@ -106,11 +110,7 @@
   streetAddress: 北青山3-6-26 第5SIビル B1F
   address: 東京都港区北青山3-6-26 第5SIビル B1F
   telephone: 03-6427-1941
-  cached_at: '2026-12-16T13:19:43Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T14:59:03Z'
 - url: https://tabelog.com/tokyo/A1309/A130905/13194968/
   dateAdded: '2026-06-21'
   status: not_been
@@ -131,8 +131,14 @@
   streetAddress: 富士見2-2-9 OSビル 1F
   address: 東京都千代田区富士見2-2-9 OSビル 1F
   telephone: 03-6261-0123
-  cached_at: '2026-12-19T08:15:44Z'
+  cached_at: '2026-12-19T14:59:04Z'
 - url: https://tabelog.com/tokyo/A1319/A131902/13177744/
+  dateAdded: '2026-06-21'
+  status: not_been
+  urls:
+  - https://maps.app.goo.gl/HUB5XfqcR2YF2hDH9?g_st=ic
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1319/A131902/13177744/
   name: サルサカバナ 中野店
   title: サルサカバナ 中野店
@@ -148,14 +154,10 @@
   streetAddress: 中野5-47-3 おかだビル １Ｆ
   address: 東京都中野区中野5-47-3 おかだビル １Ｆ
   telephone: 03-5942-7997
-  cached_at: '2026-12-16T13:19:44Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  urls:
-  - https://maps.app.goo.gl/HUB5XfqcR2YF2hDH9?g_st=ic
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T14:59:04Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13002548/
+  dateAdded: '2026-06-21'
+  status: love
   source_url: https://tabelog.com/tokyo/A1301/A130101/13002548/
   name: レストランあづま
   title: レストランあづま
@@ -170,10 +172,11 @@
   streetAddress: 銀座6-7-6 西六ビル　１Ｆ
   address: 東京都中央区銀座6-7-6 西六ビル　１Ｆ
   telephone: 03-3571-0392
-  cached_at: '2026-12-16T13:19:45Z'
-  dateAdded: '2026-06-21'
-  status: love
+  cached_at: '2026-12-19T14:59:04Z'
 - url: https://tabelog.com/tokyo/A1310/A131001/13260426/
+  dateAdded: '2026-06-21'
+  status: have_been
+  chain: true
   source_url: https://tabelog.com/tokyo/A1310/A131001/13260426/
   name: 海底撈火鍋 秋葉原店
   title: 海底撈火鍋 秋葉原店
@@ -188,11 +191,14 @@
   streetAddress: 神田佐久間町1-13 チョムチョム秋葉原 5F
   address: 東京都千代田区神田佐久間町1-13 チョムチョム秋葉原 5F
   telephone: 03-5577-5285
-  cached_at: '2026-12-16T13:19:45Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  chain: true
+  cached_at: '2026-12-19T14:59:05Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13282420/
+  dateAdded: '2026-06-21'
+  status: love
+  chain: true
+  tags:
+  - 東京ミッドタウン八重洲
+  - いつも行く店舗
   source_url: https://tabelog.com/tokyo/A1302/A130201/13282420/
   name: 目利きの銀次 東京ミッドタウン八重洲店
   title: 目利きの銀次 東京ミッドタウン八重洲店
@@ -207,14 +213,12 @@
   streetAddress: 八重洲2-2-1 東京ミッドタウン八重洲 3F
   address: 東京都中央区八重洲2-2-1 東京ミッドタウン八重洲 3F
   telephone: 03-5299-5188
-  cached_at: '2026-12-16T13:19:46Z'
-  dateAdded: '2026-06-21'
-  status: love
-  chain: true
-  tags:
-  - 東京ミッドタウン八重洲
-  - いつも行く店舗
+  cached_at: '2026-12-19T14:59:05Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13276893/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1301/A130103/13276893/
   name: izakaya東京 Ginza
   title: izakaya東京 Ginza
@@ -229,11 +233,7 @@
   streetAddress: 銀座8-6-11 新和ビル B1F B
   address: 東京都中央区銀座8-6-11 新和ビル B1F B
   telephone: 03-6280-6117
-  cached_at: '2026-12-16T13:19:47Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T14:59:06Z'
 - url: https://tabelog.com/kyoto/A2601/A260201/26003180/
   dateAdded: '2026-06-21'
   status: have_been
@@ -250,8 +250,13 @@
   streetAddress: 四条烏丸西入る北側
   address: 京都府京都市下京区四条烏丸西入る北側
   telephone: 075-212-3999
-  cached_at: '2026-12-19T08:15:44Z'
+  cached_at: '2026-12-19T14:59:06Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13004881/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 高級そう
   source_url: https://tabelog.com/tokyo/A1301/A130101/13004881/
   name: 銀座 鰤門
   title: 銀座 鰤門
@@ -266,12 +271,7 @@
   streetAddress: 銀座5-5-13 坂口ビル　６Ｆ
   address: 東京都中央区銀座5-5-13 坂口ビル　６Ｆ
   telephone: 03-5537-0010
-  cached_at: '2026-12-16T13:19:48Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 高級そう
+  cached_at: '2026-12-19T14:59:07Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13127871/
   dateAdded: '2026-06-21'
   status: not_been
@@ -290,7 +290,7 @@
   streetAddress: 銀座8-6-19 銀座渡辺ビル 5F
   address: 東京都中央区銀座8-6-19 銀座渡辺ビル 5F
   telephone: 03-6255-6388
-  cached_at: '2026-12-19T08:15:44Z'
+  cached_at: '2026-12-19T14:59:07Z'
 - url: https://tabelog.com/tokyo/A1314/A131401/13019665/
   dateAdded: '2026-06-21'
   status: not_been
@@ -308,8 +308,12 @@
   addressLocality: 港区
   streetAddress: 芝公園4-4-13
   address: 東京都港区芝公園4-4-13
-  cached_at: '2026-12-19T08:15:45Z'
+  cached_at: '2026-12-19T14:59:08Z'
 - url: https://tabelog.com/tokyo/A1301/A130102/13219599/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1301/A130102/13219599/
   name: 新宿立吉 日比谷店
   title: 新宿立吉 日比谷店
@@ -324,12 +328,14 @@
   streetAddress: 有楽町1-1-2 東京ミッドタウン日比谷 2F
   address: 東京都千代田区有楽町1-1-2 東京ミッドタウン日比谷 2F
   telephone: 03-6811-2363
-  cached_at: '2026-12-16T13:19:49Z'
+  cached_at: '2026-12-19T14:59:08Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13006083/
   dateAdded: '2026-06-21'
   status: not_been
+  urls:
+  - https://moritaya-kyoto.co.jp/restaurant/marunouchi/menu/
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1302/A130201/13006083/
   source_url: https://tabelog.com/tokyo/A1302/A130201/13006083/
   name: モリタ屋 東京丸の内店
   title: モリタ屋 東京丸の内店
@@ -344,14 +350,13 @@
   streetAddress: 丸の内2-4-1 丸の内ビルディング 35F
   address: 東京都千代田区丸の内2-4-1 丸の内ビルディング 35F
   telephone: 03-5220-0029
-  cached_at: '2026-12-16T13:19:49Z'
+  cached_at: '2026-12-19T14:59:09Z'
+- url: https://tabelog.com/tokyo/A1302/A130202/13266849/
   dateAdded: '2026-06-21'
   status: not_been
-  urls:
-  - https://moritaya-kyoto.co.jp/restaurant/marunouchi/menu/
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1302/A130202/13266849/
+  - 美味しそう
   source_url: https://tabelog.com/tokyo/A1302/A130202/13266849/
   name: 五代目 花山うどん 日本橋店
   title: 五代目 花山うどん 日本橋店
@@ -366,13 +371,12 @@
   streetAddress: 日本橋2-10-12 プレリー日本橋ビル 1F
   address: 東京都中央区日本橋2-10-12 プレリー日本橋ビル 1F
   telephone: 03-6910-3808
-  cached_at: '2026-12-16T13:19:50Z'
+  cached_at: '2026-12-19T14:59:09Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13126132/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
-  - 美味しそう
-- url: https://tabelog.com/tokyo/A1302/A130201/13126132/
   source_url: https://tabelog.com/tokyo/A1302/A130201/13126132/
   name: YAMAGATA おさけとおりょうり DAEDOKO
   title: YAMAGATA おさけとおりょうり DAEDOKO
@@ -387,12 +391,15 @@
   streetAddress: 丸の内2-4-1 丸の内ビルディング 6F
   address: 東京都千代田区丸の内2-4-1 丸の内ビルディング 6F
   telephone: 03-3212-3313
-  cached_at: '2026-12-16T13:19:50Z'
+  cached_at: '2026-12-19T14:59:10Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13046225/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1302/A130201/13046225/
+  - 大丸東京店
+  - いまいち
+  - 別名：リコロ 大丸東京店
   source_url: https://tabelog.com/tokyo/A1302/A130201/13046225/
   name: 熟成和牛と旬菜 RICOLO
   title: 熟成和牛と旬菜 RICOLO
@@ -407,15 +414,15 @@
   streetAddress: 丸の内1-9-1 大丸東京店 12F
   address: 東京都千代田区丸の内1-9-1 大丸東京店 12F
   telephone: 03-3287-2230
-  cached_at: '2026-12-16T13:19:51Z'
+  cached_at: '2026-12-19T14:59:10Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13223252/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
-  - 大丸東京店
-  - いまいち
-  - 別名：リコロ 大丸東京店
-- url: https://tabelog.com/tokyo/A1302/A130201/13223252/
+  - 東京駅一番街
+  - 良さそう
+  - 別名：カジュアル 鉄板 伊達
   source_url: https://tabelog.com/tokyo/A1302/A130201/13223252/
   name: 和食･焼きとり一鶏
   title: 和食･焼きとり一鶏
@@ -430,14 +437,7 @@
   streetAddress: 丸の内1-9-1 東京駅一番街 M2F
   address: 東京都千代田区丸の内1-9-1 東京駅一番街 M2F
   telephone: 03-5293-4141
-  cached_at: '2026-12-16T13:19:51Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 東京駅一番街
-  - 良さそう
-  - 別名：カジュアル 鉄板 伊達
+  cached_at: '2026-12-19T14:59:10Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13250328/
   dateAdded: '2026-06-21'
   status: love
@@ -459,8 +459,15 @@
   streetAddress: 神田駿河台4-3 お茶の水サンクレール 2F
   address: 東京都千代田区神田駿河台4-3 お茶の水サンクレール 2F
   telephone: 03-5577-2941
-  cached_at: '2026-12-19T08:15:46Z'
+  cached_at: '2026-12-19T14:59:11Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13035658/
+  dateAdded: '2026-06-21'
+  status: have_been
+  chain: true
+  urls:
+  - https://www.ootoya.com/store/
+  tags:
+  - 定食
   source_url: https://tabelog.com/tokyo/A1310/A131003/13035658/
   name: 大戸屋 神田神保町店
   title: 大戸屋 神田神保町店
@@ -475,14 +482,7 @@
   streetAddress: 神田神保町2-2-34 千代田三信ビル ２Ｆ
   address: 東京都千代田区神田神保町2-2-34 千代田三信ビル ２Ｆ
   telephone: 03-5212-7222
-  cached_at: '2026-12-16T13:19:52Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  chain: true
-  urls:
-  - https://www.ootoya.com/store/
-  tags:
-  - 定食
+  cached_at: '2026-12-19T14:59:11Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13050384/
   dateAdded: '2026-06-21'
   status: have_been
@@ -504,7 +504,7 @@
   streetAddress: 西神田2-1-12 景雲ビル 1F
   address: 東京都千代田区西神田2-1-12 景雲ビル 1F
   telephone: 03-5215-2031
-  cached_at: '2026-12-19T08:15:46Z'
+  cached_at: '2026-12-19T14:59:12Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13050320/
   dateAdded: '2026-06-21'
   status: have_been
@@ -526,7 +526,7 @@
   streetAddress: 神田神保町1-5 光風館ビル 1F
   address: 東京都千代田区神田神保町1-5 光風館ビル 1F
   telephone: 03-5217-3075
-  cached_at: '2026-12-19T08:15:47Z'
+  cached_at: '2026-12-19T14:59:12Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13254839/
   dateAdded: '2026-06-21'
   status: love
@@ -549,8 +549,13 @@
   streetAddress: 神田三崎町3-7-12 清話會ビル 1F
   address: 東京都千代田区神田三崎町3-7-12 清話會ビル 1F
   telephone: 03-5357-1068
-  cached_at: '2026-12-19T08:15:47Z'
+  cached_at: '2026-12-19T14:59:13Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13031392/
+  dateAdded: '2026-06-21'
+  status: have_been
+  chain: true
+  tags:
+  - 定食
   source_url: https://tabelog.com/tokyo/A1302/A130201/13031392/
   name: 天ぷら新宿つな八 大丸東京店
   title: 天ぷら新宿つな八 大丸東京店
@@ -565,13 +570,15 @@
   streetAddress: 丸の内1-9-1 大丸東京店 12F
   address: 東京都千代田区丸の内1-9-1 大丸東京店 12F
   telephone: 03-3211-2783
-  cached_at: '2026-12-16T13:19:54Z'
+  cached_at: '2026-12-19T14:59:13Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13152354/
   dateAdded: '2026-06-21'
   status: have_been
   chain: true
+  urls:
+  - https://www.tsubame-grill.co.jp/
   tags:
-  - 定食
-- url: https://tabelog.com/tokyo/A1302/A130201/13152354/
+  - ファミレス
   source_url: https://tabelog.com/tokyo/A1302/A130201/13152354/
   name: つばめグリル 大丸東京店
   title: つばめグリル 大丸東京店
@@ -586,14 +593,7 @@
   streetAddress: 丸の内1-9-1 大丸東京 12F
   address: 東京都千代田区丸の内1-9-1 大丸東京 12F
   telephone: 03-5221-7421
-  cached_at: '2026-12-16T13:19:54Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  chain: true
-  urls:
-  - https://www.tsubame-grill.co.jp/
-  tags:
-  - ファミレス
+  cached_at: '2026-12-19T14:59:14Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13129798/
   dateAdded: '2026-06-21'
   status: have_been
@@ -614,8 +614,15 @@
   addressLocality: 千代田区
   streetAddress: 神田小川町2-1-2 シンコー・ミュージック・プラザ　Ｂ１Ｆ
   address: 東京都千代田区神田小川町2-1-2 シンコー・ミュージック・プラザ　Ｂ１Ｆ
-  cached_at: '2026-12-19T08:15:48Z'
+  cached_at: '2026-12-19T14:59:14Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13202526/
+  dateAdded: '2026-06-21'
+  status: have_been
+  chain: true
+  urls:
+  - https://map.torikizoku.co.jp/store
+  tags:
+  - 居酒屋
   source_url: https://tabelog.com/tokyo/A1310/A131003/13202526/
   name: 鳥貴族 神保町店
   title: 鳥貴族 神保町店
@@ -630,19 +637,19 @@
   streetAddress: 神田神保町1-8 FUNDES神保町 5F
   address: 東京都千代田区神田神保町1-8 FUNDES神保町 5F
   telephone: 03-5577-2989
-  cached_at: '2026-12-16T13:19:55Z'
+  cached_at: '2026-12-19T14:59:15Z'
+- url: https://tabelog.com/tokyo/A1310/A131003/13196538/
   dateAdded: '2026-06-21'
   status: have_been
   chain: true
   urls:
-  - https://map.torikizoku.co.jp/store
+  - https://www.teke-teke.com/shoplist
   tags:
   - 居酒屋
-- url: https://tabelog.com/tokyo/A1310/A131003/13196538/
   source_url: https://tabelog.com/tokyo/A1310/A131003/13196538/
   name: てけてけ 神保町店
   title: てけてけ 神保町店
-  image: https://tblg.k-img.com/restaurant/images/Rvw/385603/640x640_rect_544d71a369945021e719e7333b025cd7.jpg
+  image: https://tblg.k-img.com/restaurant/images/Rvw/399076/640x640_rect_ac828278ccd1028ec7579d23aaea458b.jpg
   tabelog_score: 3.03
   area: 神保町
   cuisine: 居酒屋、焼き鳥、食堂
@@ -653,14 +660,7 @@
   streetAddress: 神田神保町2-24 神田K・Nビル 2F
   address: 東京都千代田区神田神保町2-24 神田K・Nビル 2F
   telephone: 03-6261-3719
-  cached_at: '2026-12-16T13:19:56Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  chain: true
-  urls:
-  - https://www.teke-teke.com/shoplist
-  tags:
-  - 居酒屋
+  cached_at: '2026-12-19T14:59:15Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13159384/
   dateAdded: '2026-06-21'
   status: love
@@ -681,7 +681,7 @@
   addressLocality: 千代田区
   streetAddress: 神田駿河台2-2-4 御茶ノ水駅前ビル 7F
   address: 東京都千代田区神田駿河台2-2-4 御茶ノ水駅前ビル 7F
-  cached_at: '2026-12-19T08:15:48Z'
+  cached_at: '2026-12-19T14:59:15Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13087126/
   dateAdded: '2026-06-21'
   status: love
@@ -703,7 +703,7 @@
   streetAddress: 神田神保町3-1 日建ビル 1F
   address: 東京都千代田区神田神保町3-1 日建ビル 1F
   telephone: 03-3238-1292
-  cached_at: '2026-12-19T08:15:49Z'
+  cached_at: '2026-12-19T14:59:16Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13060188/
   dateAdded: '2026-06-21'
   status: love
@@ -723,7 +723,7 @@
   streetAddress: 神田神保町1-10-1 1F・2F
   address: 東京都千代田区神田神保町1-10-1 1F・2F
   telephone: 03-3233-8491
-  cached_at: '2026-12-19T08:15:49Z'
+  cached_at: '2026-12-19T14:59:16Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13154441/
   dateAdded: '2026-06-21'
   status: have_been
@@ -743,7 +743,7 @@
   streetAddress: 神田淡路町2-105 ワテラスアネックス 1F
   address: 東京都千代田区神田淡路町2-105 ワテラスアネックス 1F
   telephone: 03-5298-5951
-  cached_at: '2026-12-19T08:15:50Z'
+  cached_at: '2026-12-19T14:59:17Z'
 - url: https://tabelog.com/hokkaido/A0105/A010501/1063921/
   dateAdded: '2026-07-05'
   status: love
@@ -764,7 +764,7 @@
   streetAddress: 豊川町27-8
   address: 北海道函館市豊川町27-8
   telephone: '0138-86-7112'
-  cached_at: '2026-12-19T08:15:50Z'
+  cached_at: '2026-12-19T14:59:17Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13136579/
   dateAdded: '2026-06-21'
   status: love
@@ -786,7 +786,7 @@
   streetAddress: 神田神保町1-5-1 神保町須賀ビル 1F
   address: 東京都千代田区神田神保町1-5-1 神保町須賀ビル 1F
   telephone: 03-5282-5309
-  cached_at: '2026-12-19T08:15:51Z'
+  cached_at: '2026-12-19T14:59:18Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13226133/
   dateAdded: '2026-06-21'
   status: have_been
@@ -808,8 +808,15 @@
   streetAddress: 神田駿河台2-4 ウィーンビル 2F
   address: 東京都千代田区神田駿河台2-4 ウィーンビル 2F
   telephone: 03-5577-6077
-  cached_at: '2026-12-19T08:15:51Z'
+  cached_at: '2026-12-19T14:59:18Z'
 - url: https://tabelog.com/tokyo/A1309/A130905/13106935/
+  dateAdded: '2026-07-05'
+  status: love
+  chain: true
+  urls:
+  - https://www.ginza-renoir.co.jp/shopsearch/?brands%5B%5D=3
+  tags:
+  - コーヒー
   source_url: https://tabelog.com/tokyo/A1309/A130905/13106935/
   name: 喫茶室ルノアール 飯田橋西口店
   title: 喫茶室ルノアール 飯田橋西口店
@@ -824,15 +831,15 @@
   streetAddress: 富士見2-2-6 今井ビル 2F
   address: 東京都千代田区富士見2-2-6 今井ビル 2F
   telephone: 03-5226-6345
-  cached_at: '2026-12-16T13:19:59Z'
-  dateAdded: '2026-07-05'
-  status: love
-  chain: true
-  urls:
-  - https://www.ginza-renoir.co.jp/shopsearch/?brands%5B%5D=3
-  tags:
-  - コーヒー
+  cached_at: '2026-12-19T14:59:19Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13005660/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 良かった
+  - カレッタ汐留（良いビュー）
+  - 良いビュー
+  - 別名：ダイナミックキッチン＆バー 響 カレッタ汐留店
   source_url: https://tabelog.com/tokyo/A1301/A130103/13005660/
   name: ダイナミックキッチン＆バー 響 カレッタ汐留店
   title: ダイナミックキッチン＆バー 響 カレッタ汐留店
@@ -847,15 +854,16 @@
   streetAddress: 東新橋1-8-2 カレッタ汐留 46F
   address: 東京都港区東新橋1-8-2 カレッタ汐留 46F
   telephone: 050-3200-0679
-  cached_at: '2026-12-16T13:20:00Z'
+  cached_at: '2026-12-19T14:59:19Z'
+- url: https://tabelog.com/tokyo/A1301/A130103/13126134/
   dateAdded: '2026-06-21'
-  status: have_been
+  status: not_been
   tags:
+  - 行きたい
   - 良かった
   - カレッタ汐留（良いビュー）
   - 良いビュー
-  - 別名：ダイナミックキッチン＆バー 響 カレッタ汐留店
-- url: https://tabelog.com/tokyo/A1301/A130103/13126134/
+  - 別名：美寿思
   source_url: https://tabelog.com/tokyo/A1301/A130103/13126134/
   name: 美寿思
   title: 美寿思
@@ -870,16 +878,15 @@
   streetAddress: 東新橋1-8-1 カレッタ汐留 46F
   address: 東京都港区東新橋1-8-1 カレッタ汐留 46F
   telephone: 03-6218-4100
-  cached_at: '2026-12-16T13:20:00Z'
+  cached_at: '2026-12-19T14:59:20Z'
+- url: https://tabelog.com/tokyo/A1301/A130103/13132703/
   dateAdded: '2026-06-21'
-  status: not_been
+  status: love
   tags:
-  - 行きたい
   - 良かった
   - カレッタ汐留（良いビュー）
   - 良いビュー
-  - 別名：美寿思
-- url: https://tabelog.com/tokyo/A1301/A130103/13132703/
+  - 別名：北の味紀行と地酒 北海道 カレッタ汐留店
   source_url: https://tabelog.com/tokyo/A1301/A130103/13132703/
   name: 北の味紀行と地酒 北海道 カレッタ汐留店
   title: 北の味紀行と地酒 北海道 カレッタ汐留店
@@ -894,15 +901,16 @@
   streetAddress: 東新橋1-8-2 カレッタ汐留 46F
   address: 東京都港区東新橋1-8-2 カレッタ汐留 46F
   telephone: 03-6253-8577
-  cached_at: '2026-12-16T13:20:01Z'
+  cached_at: '2026-12-19T14:59:20Z'
+- url: https://tabelog.com/tokyo/A1301/A130103/13216976/
   dateAdded: '2026-06-21'
-  status: love
+  status: not_been
   tags:
+  - 行きたい
   - 良かった
   - カレッタ汐留（良いビュー）
   - 良いビュー
-  - 別名：北の味紀行と地酒 北海道 カレッタ汐留店
-- url: https://tabelog.com/tokyo/A1301/A130103/13216976/
+  - 別名：鉄板和食とワイン 萬鉄
   source_url: https://tabelog.com/tokyo/A1301/A130103/13216976/
   name: 鉄板和食とワイン 萬鉄
   title: 鉄板和食とワイン 萬鉄
@@ -917,16 +925,14 @@
   streetAddress: 東新橋1-8-2 カレッタ汐留 46F
   address: 東京都港区東新橋1-8-2 カレッタ汐留 46F
   telephone: 050-3159-7781
-  cached_at: '2026-12-16T13:20:01Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 良かった
-  - カレッタ汐留（良いビュー）
-  - 良いビュー
-  - 別名：鉄板和食とワイン 萬鉄
+  cached_at: '2026-12-19T14:59:21Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13020226/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - コンラッドホテル
+  - コンラッド東京(かざはな)・鉄板焼き
+  - 別名：日本料理 「風花」 コンラッド東京
   source_url: https://tabelog.com/tokyo/A1301/A130103/13020226/
   name: 日本料理 「風花」 コンラッド東京
   title: 日本料理 「風花」 コンラッド東京
@@ -941,13 +947,7 @@
   streetAddress: 東新橋1-9-1 コンラッド　東京 28F
   address: 東京都港区東新橋1-9-1 コンラッド　東京 28F
   telephone: 03-6388-8745
-  cached_at: '2026-12-16T13:20:02Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - コンラッドホテル
-  - コンラッド東京(かざはな)・鉄板焼き
-  - 別名：日本料理 「風花」 コンラッド東京
+  cached_at: '2026-12-19T14:59:21Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13060437/
   dateAdded: '2026-07-31'
   status: love
@@ -964,8 +964,13 @@
   streetAddress: 東新橋1-7-1 パークホテル東京 25F～34F
   address: 東京都港区東新橋1-7-1 パークホテル東京 25F～34F
   telephone: 03-6252-1111
-  cached_at: '2026-12-19T08:15:52Z'
+  cached_at: '2026-12-19T14:59:22Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13265371/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 三井ガーデンホテル銀座プレミア
   source_url: https://tabelog.com/tokyo/A1301/A130101/13265371/
   name: RISTORANTE E'VOLTA il cielo
   title: RISTORANTE E'VOLTA il cielo
@@ -980,13 +985,12 @@
   streetAddress: 銀座8-13-1 三井ガーデンホテル銀座プレミア 16F
   address: 東京都中央区銀座8-13-1 三井ガーデンホテル銀座プレミア 16F
   telephone: 03-3543-3381
-  cached_at: '2026-12-16T13:20:03Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 三井ガーデンホテル銀座プレミア
+  cached_at: '2026-12-19T14:59:22Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13207702/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 銀座シックス
   source_url: https://tabelog.com/tokyo/A1301/A130101/13207702/
   name: てんぷら山の上 Ginza
   title: てんぷら山の上 Ginza
@@ -1001,11 +1005,7 @@
   streetAddress: 銀座6-10-1 GINZA SIX 13F
   address: 東京都中央区銀座6-10-1 GINZA SIX 13F
   telephone: 03-6264-5516
-  cached_at: '2026-12-16T13:20:03Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 銀座シックス
+  cached_at: '2026-12-19T14:59:22Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13217830/
   dateAdded: '2026-06-21'
   status: not_been
@@ -1024,8 +1024,13 @@
   addressLocality: 中央区
   streetAddress: 銀座7-8-10 SHISEIDO THE STORE 4F
   address: 東京都中央区銀座7-8-10 SHISEIDO THE STORE 4F
-  cached_at: '2026-12-19T08:15:52Z'
+  cached_at: '2026-12-19T14:59:23Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13282758/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 銀座シックス
   source_url: https://tabelog.com/tokyo/A1301/A130101/13282758/
   name: 銀座 花りん
   title: 銀座 花りん
@@ -1040,12 +1045,7 @@
   streetAddress: 銀座7-6-19 ソワレ・ド・銀座弥生ビル B1F
   address: 東京都中央区銀座7-6-19 ソワレ・ド・銀座弥生ビル B1F
   telephone: 03-6824-5164
-  cached_at: '2026-12-16T13:20:04Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 銀座シックス
+  cached_at: '2026-12-19T14:59:23Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13019458/
   dateAdded: '2026-06-21'
   status: love
@@ -1066,14 +1066,21 @@
   streetAddress: 銀座3-6-1 松屋銀座  本店 8F
   address: 東京都中央区銀座3-6-1 松屋銀座  本店 8F
   telephone: 03-5159-8686
-  cached_at: '2026-12-19T08:15:53Z'
+  cached_at: '2026-12-19T14:59:24Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13230875/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 良かった
+  - 銀座三越
+  - 美味しい
+  - ピザとチーズ美味しい
   source_url: https://tabelog.com/tokyo/A1301/A130101/13230875/
   name: Italiana Tavola D’oro 銀座三越店
   title: Italiana Tavola D’oro 銀座三越店
   image: https://tblg.k-img.com/restaurant/images/Rvw/234294/320x320_rect_e426e663fd98da054a1c6dbc74b6782d.jpg
   tabelog_score: 3.43
-  area: 銀座
+  area: 東銀座
   cuisine: イタリアン、ピザ、ステーキ
   description: "【クリスマス＆忘年会/新年会に】日常を少し贅沢に。どんなシーンにも合う銀座イタリアン 【個室あり / 禁煙 / ネット予約可】"
   price_range: "￥6,000～￥7,999"
@@ -1082,15 +1089,13 @@
   streetAddress: 銀座4-6-16 銀座三越 11F
   address: 東京都中央区銀座4-6-16 銀座三越 11F
   telephone: 03-6263-2669
-  cached_at: '2026-12-16T13:20:05Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 良かった
-  - 銀座三越
-  - 美味しい
-  - ピザとチーズ美味しい
+  cached_at: '2026-12-19T14:59:24Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13115780/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 銀座三越
+  - 別名：中国菜 老四川 飄香 銀座三越店
   source_url: https://tabelog.com/tokyo/A1301/A130101/13115780/
   name: 中国菜 老四川 飄香 銀座三越店
   title: 中国菜 老四川 飄香 銀座三越店
@@ -1105,12 +1110,7 @@
   streetAddress: 銀座4-6-16 銀座三越新館 12F
   address: 東京都中央区銀座4-6-16 銀座三越新館 12F
   telephone: 03-3561-7024
-  cached_at: '2026-12-16T13:20:06Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - 銀座三越
-  - 別名：中国菜 老四川 飄香 銀座三越店
+  cached_at: '2026-12-19T14:59:25Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13193771/
   dateAdded: '2026-06-21'
   status: have_been
@@ -1129,8 +1129,13 @@
   addressLocality: 中央区
   streetAddress: 銀座5-2-1 銀座ノボ 10F
   address: 東京都中央区銀座5-2-1 銀座ノボ 10F
-  cached_at: '2026-12-19T08:15:53Z'
+  cached_at: '2026-12-19T14:59:25Z'
 - url: https://tabelog.com/tokyo/A1301/A130102/13100445/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - その他
+  - ヒビパ
   source_url: https://tabelog.com/tokyo/A1301/A130102/13100445/
   name: イル・バロッコ 有楽町店
   title: イル・バロッコ 有楽町店
@@ -1145,12 +1150,7 @@
   streetAddress: 有楽町2-1-16
   address: 東京都千代田区有楽町2-1-16
   telephone: 03-3508-7781
-  cached_at: '2026-12-16T13:20:07Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - その他
-  - ヒビパ
+  cached_at: '2026-12-19T14:59:26Z'
 - url: https://tabelog.com/tokyo/A1301/A130102/13312205/
   dateAdded: '2026-07-05'
   status: love
@@ -1170,8 +1170,11 @@
   streetAddress: 有楽町2-3-5 2F
   address: 東京都千代田区有楽町2-3-5 2F
   telephone: 03-6264-6721
-  cached_at: '2026-12-19T08:15:54Z'
+  cached_at: '2026-12-19T14:59:26Z'
 - url: https://tabelog.com/tokyo/A1301/A130102/13022891/
+  dateAdded: '2026-07-31'
+  status: love
+  chain: true
   source_url: https://tabelog.com/tokyo/A1301/A130102/13022891/
   name: 千房 有楽町ビックカメラ支店
   title: 千房 有楽町ビックカメラ支店
@@ -1186,10 +1189,7 @@
   streetAddress: 有楽町1-11-1 ビックカメラ有楽町店　６Ｆ
   address: 東京都千代田区有楽町1-11-1 ビックカメラ有楽町店　６Ｆ
   telephone: 050-1725-8701
-  cached_at: '2026-12-16T13:20:08Z'
-  dateAdded: '2026-07-31'
-  status: love
-  chain: true
+  cached_at: '2026-12-19T14:59:27Z'
 - url: https://tabelog.com/tokyo/A1301/A130102/13163159/
   dateAdded: '2026-06-21'
   status: love
@@ -1208,8 +1208,13 @@
   addressLocality: 中央区
   streetAddress: 銀座4-3-1 並木館コムサステージ銀座 B1F
   address: 東京都中央区銀座4-3-1 並木館コムサステージ銀座 B1F
-  cached_at: '2026-12-19T08:15:54Z'
+  cached_at: '2026-12-19T14:59:27Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13002617/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - その他
+  - 別名：明月庵 ぎんざ 田中屋 銀座本店
   source_url: https://tabelog.com/tokyo/A1301/A130101/13002617/
   name: 明月庵 ぎんざ 田中屋 銀座本店
   title: 明月庵 ぎんざ 田中屋 銀座本店
@@ -1224,13 +1229,10 @@
   streetAddress: 銀座6-6-19
   address: 東京都中央区銀座6-6-19
   telephone: 03-3571-8228
-  cached_at: '2026-12-16T13:20:09Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - その他
-  - 別名：明月庵 ぎんざ 田中屋 銀座本店
+  cached_at: '2026-12-19T14:59:27Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13143653/
+  dateAdded: '2026-07-31'
+  status: love
   source_url: https://tabelog.com/tokyo/A1301/A130101/13143653/
   name: UOKIN PICCOLO 銀座店
   title: UOKIN PICCOLO 銀座店
@@ -1246,10 +1248,10 @@
   streetAddress: 銀座1-3-6 銀座ベラメンテ １Ｆ・B1F
   address: 東京都中央区銀座1-3-6 銀座ベラメンテ １Ｆ・B1F
   telephone: 03-5524-5633
-  cached_at: '2026-12-16T13:20:10Z'
+  cached_at: '2026-12-19T14:59:28Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13296006/
   dateAdded: '2026-07-31'
   status: love
-- url: https://tabelog.com/tokyo/A1301/A130101/13296006/
   source_url: https://tabelog.com/tokyo/A1301/A130101/13296006/
   name: タイ・イサーン料理ヤムヤム 銀座
   title: タイ・イサーン料理ヤムヤム 銀座
@@ -1264,10 +1266,13 @@
   streetAddress: 銀座3-12-16 保立ビル 1F
   address: 東京都中央区銀座3-12-16 保立ビル 1F
   telephone: 03-3542-2199
-  cached_at: '2026-12-16T13:20:10Z'
-  dateAdded: '2026-07-31'
-  status: love
+  cached_at: '2026-12-19T14:59:28Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13213162/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - その他
   source_url: https://tabelog.com/tokyo/A1301/A130101/13213162/
   name: 鮮魚 日本酒 えどわん
   title: 鮮魚 日本酒 えどわん
@@ -1282,13 +1287,14 @@
   streetAddress: 銀座5-1-7 数寄屋橋ビル B1F
   address: 東京都中央区銀座5-1-7 数寄屋橋ビル B1F
   telephone: 03-3289-0026
-  cached_at: '2026-12-16T13:20:11Z'
+  cached_at: '2026-12-19T14:59:29Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13038540/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
   - その他
-- url: https://tabelog.com/tokyo/A1301/A130101/13038540/
+  - 居酒屋
   source_url: https://tabelog.com/tokyo/A1301/A130101/13038540/
   name: 銀座 KAN
   title: 銀座 KAN
@@ -1303,13 +1309,7 @@
   streetAddress: 銀座2-4-6 銀座ベルビア館 7Ｆ
   address: 東京都中央区銀座2-4-6 銀座ベルビア館 7Ｆ
   telephone: 03-3562-7557
-  cached_at: '2026-12-16T13:20:11Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - その他
-  - 居酒屋
+  cached_at: '2026-12-19T14:59:29Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13259421/
   dateAdded: '2026-06-21'
   status: not_been
@@ -1328,8 +1328,15 @@
   addressLocality: 中央区
   streetAddress: 銀座1-5-10 銀座ファーストファイブビル B1F
   address: 東京都中央区銀座1-5-10 銀座ファーストファイブビル B1F
-  cached_at: '2026-12-19T08:15:55Z'
+  cached_at: '2026-12-19T14:59:30Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13032924/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - その他
+  - "(げんしすみやき いろりや)"
+  - 別名：原始炭焼 いろり家 東銀座店
   source_url: https://tabelog.com/tokyo/A1301/A130101/13032924/
   name: 原始炭焼 いろり家 東銀座店
   title: 原始炭焼 いろり家 東銀座店
@@ -1344,15 +1351,14 @@
   streetAddress: 銀座3-11-11 銀座参番館２　Ｂ１Ｆ
   address: 東京都中央区銀座3-11-11 銀座参番館２　Ｂ１Ｆ
   telephone: 03-3547-7901
-  cached_at: '2026-12-16T13:20:12Z'
+  cached_at: '2026-12-19T14:59:30Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13261510/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
   - その他
-  - "(げんしすみやき いろりや)"
-  - 別名：原始炭焼 いろり家 東銀座店
-- url: https://tabelog.com/tokyo/A1301/A130101/13261510/
+  - 別名：焼肉 冷麺 ユッチャン。 銀座店
   source_url: https://tabelog.com/tokyo/A1301/A130101/13261510/
   name: 焼肉 冷麺 ユッチャン。 銀座店
   title: 焼肉 冷麺 ユッチャン。 銀座店
@@ -1367,13 +1373,7 @@
   streetAddress: 銀座7-8-7 銀座GREEN 11F
   address: 東京都中央区銀座7-8-7 銀座GREEN 11F
   telephone: 03-6228-5805
-  cached_at: '2026-12-16T13:20:13Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - その他
-  - 別名：焼肉 冷麺 ユッチャン。 銀座店
+  cached_at: '2026-12-19T14:59:31Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13002553/
   dateAdded: '2026-06-21'
   status: not_been
@@ -1394,8 +1394,13 @@
   addressLocality: 中央区
   streetAddress: 銀座6-4-16
   address: 東京都中央区銀座6-4-16
-  cached_at: '2026-12-19T08:15:55Z'
+  cached_at: '2026-12-19T14:59:31Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13014913/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - その他
   source_url: https://tabelog.com/tokyo/A1301/A130101/13014913/
   name: 銀座 岩戸
   title: 銀座 岩戸
@@ -1410,13 +1415,14 @@
   streetAddress: 銀座1-5-1
   address: 東京都中央区銀座1-5-1
   telephone: 03-3564-3835
-  cached_at: '2026-12-16T13:20:14Z'
+  cached_at: '2026-12-19T14:59:32Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13002473/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
   - その他
-- url: https://tabelog.com/tokyo/A1301/A130101/13002473/
+  - 別名：大衆割烹 三州屋 銀座本店
   source_url: https://tabelog.com/tokyo/A1301/A130101/13002473/
   name: 大衆割烹 三州屋 銀座本店
   title: 大衆割烹 三州屋 銀座本店
@@ -1431,14 +1437,13 @@
   streetAddress: 銀座2-3-4
   address: 東京都中央区銀座2-3-4
   telephone: 03-3564-2758
-  cached_at: '2026-12-16T13:20:14Z'
+  cached_at: '2026-12-19T14:59:32Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13160854/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
   - その他
-  - 別名：大衆割烹 三州屋 銀座本店
-- url: https://tabelog.com/tokyo/A1301/A130101/13160854/
   source_url: https://tabelog.com/tokyo/A1301/A130101/13160854/
   name: 銀座 圓
   title: 銀座 圓
@@ -1453,12 +1458,7 @@
   streetAddress: 銀座6-12-15 いちご銀座612ビル　2Ｆ
   address: 東京都中央区銀座6-12-15 いちご銀座612ビル　2Ｆ
   telephone: 03-5537-7420
-  cached_at: '2026-12-16T13:20:15Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - その他
+  cached_at: '2026-12-19T14:59:33Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13012780/
   dateAdded: '2026-06-21'
   status: not_been
@@ -1478,8 +1478,13 @@
   streetAddress: 銀座3-8-17 菊正ビル
   address: 東京都中央区銀座3-8-17 菊正ビル
   telephone: 03-3535-5769
-  cached_at: '2026-12-19T08:15:56Z'
+  cached_at: '2026-12-19T14:59:33Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13014394/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - その他
   source_url: https://tabelog.com/tokyo/A1301/A130101/13014394/
   name: 銀座 竹の庵 5丁目本店
   title: 銀座 竹の庵 5丁目本店
@@ -1495,12 +1500,7 @@
   streetAddress: 銀座5-6-13 西五番街ビル　４Ｆ
   address: 東京都中央区銀座5-6-13 西五番街ビル　４Ｆ
   telephone: 03-5537-0388
-  cached_at: '2026-12-16T13:20:16Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - その他
+  cached_at: '2026-12-19T14:59:34Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13234093/
   dateAdded: '2026-06-21'
   status: not_been
@@ -1522,8 +1522,15 @@
   streetAddress: 銀座6-6-7
   address: 東京都中央区銀座6-6-7
   telephone: 03-6837-1234
-  cached_at: '2026-12-19T08:15:56Z'
+  cached_at: '2026-12-19T14:59:34Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13012786/
+  dateAdded: '2026-06-21'
+  status: not_been
+  urls:
+  - https://umenohana-restaurant.co.jp/shop-list/info.php?id=910
+  tags:
+  - 行きたい
+  - その他
   source_url: https://tabelog.com/tokyo/A1301/A130101/13012786/
   name: 梅の花 銀座並木通店
   title: 梅の花 銀座並木通店
@@ -1538,15 +1545,15 @@
   streetAddress: 銀座2-3-6 銀座並木通りビル　５Ｆ
   address: 東京都中央区銀座2-3-6 銀座並木通りビル　５Ｆ
   telephone: 03-3538-2226
-  cached_at: '2026-12-16T13:20:17Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  urls:
-  - https://umenohana-restaurant.co.jp/shop-list/info.php?id=910
-  tags:
-  - 行きたい
-  - その他
+  cached_at: '2026-12-19T14:59:34Z'
 - url: https://tabelog.com/tokyo/A1301/A130102/13229621/
+  dateAdded: '2026-06-21'
+  status: have_been
+  urls:
+  - https://www.gate-hotel.jp/tokyo/rb/atokyo.html
+  tags:
+  - おすすめ
+  - その他
   source_url: https://tabelog.com/tokyo/A1301/A130102/13229621/
   name: Anchor Tokyo (ザ・ゲートホテル東京 by HULIC)
   title: Anchor Tokyo (ザ・ゲートホテル東京 by HULIC)
@@ -1561,15 +1568,12 @@
   streetAddress: 有楽町2-2-3 THE GATE HOTEL 東京 4F
   address: 東京都千代田区有楽町2-2-3 THE GATE HOTEL 東京 4F
   telephone: 03-6263-8230
-  cached_at: '2026-12-16T13:20:17Z'
+  cached_at: '2026-12-19T14:59:35Z'
+- url: https://tabelog.com/tokyo/A1308/A130801/13247290/
   dateAdded: '2026-06-21'
   status: have_been
-  urls:
-  - https://www.gate-hotel.jp/tokyo/rb/atokyo.html
   tags:
-  - おすすめ
-  - その他
-- url: https://tabelog.com/tokyo/A1308/A130801/13247290/
+  - 赤坂見附駅
   source_url: https://tabelog.com/tokyo/A1308/A130801/13247290/
   name: ひとりしゃぶしゃぶ 七代目 松五郎
   title: ひとりしゃぶしゃぶ 七代目 松五郎
@@ -1584,12 +1588,13 @@
   streetAddress: 赤坂3-7-12 ベストウェスタンホテルフィーノ東京赤坂 1F
   address: 東京都港区赤坂3-7-12 ベストウェスタンホテルフィーノ東京赤坂 1F
   telephone: 03-5544-9977
-  cached_at: '2026-12-16T13:20:18Z'
+  cached_at: '2026-12-19T14:59:35Z'
+- url: https://tabelog.com/tokyo/A1308/A130801/13151433/
   dateAdded: '2026-06-21'
-  status: have_been
+  status: love
   tags:
   - 赤坂見附駅
-- url: https://tabelog.com/tokyo/A1308/A130801/13151433/
+  - かつお・居酒屋
   source_url: https://tabelog.com/tokyo/A1308/A130801/13151433/
   name: わらやき屋 赤坂
   title: わらやき屋 赤坂
@@ -1604,12 +1609,7 @@
   streetAddress: 赤坂3-12-3 センチュリオンホテルレジデンシャル赤坂 1F
   address: 東京都港区赤坂3-12-3 センチュリオンホテルレジデンシャル赤坂 1F
   telephone: 03-3568-1340
-  cached_at: '2026-12-16T13:20:18Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 赤坂見附駅
-  - かつお・居酒屋
+  cached_at: '2026-12-19T14:59:36Z'
 - url: https://tabelog.com/tokyo/A1308/A130801/13000002/
   dateAdded: '2026-06-21'
   status: not_been
@@ -1629,8 +1629,13 @@
   streetAddress: 赤坂4-9-22
   address: 東京都港区赤坂4-9-22
   telephone: 03-3408-2331
-  cached_at: '2026-12-19T08:15:57Z'
+  cached_at: '2026-12-19T14:59:36Z'
 - url: https://tabelog.com/tokyo/A1308/A130801/13191917/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 赤坂見附駅
   source_url: https://tabelog.com/tokyo/A1308/A130801/13191917/
   name: ワイン食堂 ＴＡＫＥＷＡＫＡ
   title: ワイン食堂 ＴＡＫＥＷＡＫＡ
@@ -1645,13 +1650,14 @@
   streetAddress: 赤坂3-13-12
   address: 東京都港区赤坂3-13-12
   telephone: 050-3647-0607
-  cached_at: '2026-12-16T13:20:19Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 赤坂見附駅
+  cached_at: '2026-12-19T14:59:37Z'
 - url: https://tabelog.com/tokyo/A1308/A130801/13217714/
+  dateAdded: '2026-06-21'
+  status: have_been
+  urls:
+  - https://mitsui-shopping-park.com/urban/akasakabiztower-sd/store/600166.html
+  tags:
+  - 赤坂ビズタワー
   source_url: https://tabelog.com/tokyo/A1308/A130801/13217714/
   name: 東京赤坂 やぶそば
   title: 東京赤坂 やぶそば
@@ -1666,14 +1672,13 @@
   streetAddress: 赤坂5-3-1 赤坂Bizタワー 2F
   address: 東京都港区赤坂5-3-1 赤坂Bizタワー 2F
   telephone: 03-6277-7157
-  cached_at: '2026-12-16T13:20:20Z'
+  cached_at: '2026-12-19T14:59:37Z'
+- url: https://tabelog.com/tokyo/A1306/A130602/13021167/
   dateAdded: '2026-06-21'
   status: have_been
-  urls:
-  - https://mitsui-shopping-park.com/urban/akasakabiztower-sd/store/600166.html
   tags:
-  - 赤坂ビズタワー
-- url: https://tabelog.com/tokyo/A1306/A130602/13021167/
+  - 表参道ヒルズ
+  - 別名：やさい家めい 表参道ヒルズ店
   source_url: https://tabelog.com/tokyo/A1306/A130602/13021167/
   name: やさい家めい 表参道ヒルズ店
   title: やさい家めい 表参道ヒルズ店
@@ -1688,13 +1693,14 @@
   streetAddress: 神宮前4-12-10 表参道ヒルズ 本館 3Ｆ
   address: 東京都渋谷区神宮前4-12-10 表参道ヒルズ 本館 3Ｆ
   telephone: 03-5785-0606
-  cached_at: '2026-12-16T13:20:20Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - 表参道ヒルズ
-  - 別名：やさい家めい 表参道ヒルズ店
+  cached_at: '2026-12-19T14:59:38Z'
 - url: https://tabelog.com/tokyo/A1306/A130603/13249631/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 外苑前
+  - ザベルコモ
   source_url: https://tabelog.com/tokyo/A1306/A130603/13249631/
   name: THE BELCOMO
   title: THE BELCOMO
@@ -1709,14 +1715,13 @@
   streetAddress: 北青山2-14-4 THE AOYAMA GRAND HOTEL 4F
   address: 東京都港区北青山2-14-4 THE AOYAMA GRAND HOTEL 4F
   telephone: 03-6271-5429
-  cached_at: '2026-12-16T13:20:21Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 外苑前
-  - ザベルコモ
+  cached_at: '2026-12-19T14:59:38Z'
 - url: https://tabelog.com/tokyo/A1307/A130701/13009015/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 六本木ヒルズ
+  - 別名：フィオレンティーナ
   source_url: https://tabelog.com/tokyo/A1307/A130701/13009015/
   name: フィオレンティーナ
   title: フィオレンティーナ
@@ -1731,13 +1736,15 @@
   streetAddress: 六本木6-10-3 六本木ヒルズ　グランド　ハイアット　東京　１Ｆ
   address: 東京都港区六本木6-10-3 六本木ヒルズ　グランド　ハイアット　東京　１Ｆ
   telephone: 03-4333-8780
-  cached_at: '2026-12-16T13:20:21Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - 六本木ヒルズ
-  - 別名：フィオレンティーナ
+  cached_at: '2026-12-19T14:59:39Z'
 - url: https://tabelog.com/tokyo/A1307/A130701/13037362/
+  dateAdded: '2026-06-21'
+  status: not_been
+  urls:
+  - https://restaurant.imahan.com/menu-kisentei-midtown/
+  tags:
+  - 行きたい
+  - 東京ミッドタウン
   source_url: https://tabelog.com/tokyo/A1307/A130701/13037362/
   name: 鉄板焼ステーキ 喜扇亭 東京ミッドタウン店
   title: 鉄板焼ステーキ 喜扇亭 東京ミッドタウン店
@@ -1752,15 +1759,10 @@
   streetAddress: 赤坂9-7-4 東京ミッドタウン ガレリア ガーデンテラス 3F
   address: 東京都港区赤坂9-7-4 東京ミッドタウン ガレリア ガーデンテラス 3F
   telephone: 03-5413-7988
-  cached_at: '2026-12-16T13:20:22Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  urls:
-  - https://restaurant.imahan.com/menu-kisentei-midtown/
-  tags:
-  - 行きたい
-  - 東京ミッドタウン
+  cached_at: '2026-12-19T14:59:39Z'
 - url: https://tabelog.com/tokyo/A1308/A130803/13250053/
+  dateAdded: '2026-06-21'
+  status: love
   source_url: https://tabelog.com/tokyo/A1308/A130803/13250053/
   name: キタノアームスラウンジ
   title: キタノアームスラウンジ
@@ -1775,9 +1777,7 @@
   streetAddress: 平河町2-16-15 ザ・キタノホテル東京 9F
   address: 東京都千代田区平河町2-16-15 ザ・キタノホテル東京 9F
   telephone: 03-6261-7097
-  cached_at: '2026-12-16T13:20:23Z'
-  dateAdded: '2026-06-21'
-  status: love
+  cached_at: '2026-12-19T14:59:40Z'
 - url: https://tabelog.com/tokyo/A1307/A130701/13175214/
   dateAdded: '2026-06-21'
   status: not_been
@@ -1798,8 +1798,12 @@
   streetAddress: 六本木4-11-11 六本木GMビル 4F
   address: 東京都港区六本木4-11-11 六本木GMビル 4F
   telephone: 050-1794-8119
-  cached_at: '2026-12-19T08:15:57Z'
+  cached_at: '2026-12-19T14:59:40Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13239413/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 三越前駅・室町
   source_url: https://tabelog.com/tokyo/A1302/A130202/13239413/
   name: OSAKAきっちん コレド室町店
   title: OSAKAきっちん コレド室町店
@@ -1813,11 +1817,7 @@
   addressLocality: 中央区
   streetAddress: 日本橋室町3-2-1 コレド室町テラス B1F
   address: 東京都中央区日本橋室町3-2-1 コレド室町テラス B1F
-  cached_at: '2026-12-16T13:20:24Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - 三越前駅・室町
+  cached_at: '2026-12-19T14:59:41Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13000308/
   dateAdded: '2026-06-21'
   status: love
@@ -1838,7 +1838,7 @@
   streetAddress: 日本橋室町2-1-2 日本橋三井タワー 千疋屋総本店 1F
   address: 東京都中央区日本橋室町2-1-2 日本橋三井タワー 千疋屋総本店 1F
   telephone: 03-3241-0877
-  cached_at: '2026-12-19T08:15:58Z'
+  cached_at: '2026-12-19T14:59:41Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13058319/
   dateAdded: '2026-06-21'
   status: love
@@ -1858,7 +1858,7 @@
   streetAddress: 日本橋室町1-4-1 日本橋三越本店本館 B1F
   address: 東京都中央区日本橋室町1-4-1 日本橋三越本店本館 B1F
   telephone: 03-3241-3311
-  cached_at: '2026-12-19T08:15:58Z'
+  cached_at: '2026-12-19T14:59:41Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13145027/
   dateAdded: '2026-06-21'
   status: love
@@ -1877,7 +1877,7 @@
   streetAddress: 日本橋室町1-4-1 日本橋三越本店 本館 B1F
   address: 東京都中央区日本橋室町1-4-1 日本橋三越本店 本館 B1F
   telephone: 03-3241-4225
-  cached_at: '2026-12-19T08:15:59Z'
+  cached_at: '2026-12-19T14:59:42Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13006473/
   dateAdded: '2026-06-21'
   status: have_been
@@ -1895,8 +1895,15 @@
   addressLocality: 中央区
   streetAddress: 日本橋1-2-5
   address: 東京都中央区日本橋1-2-5
-  cached_at: '2026-12-19T08:15:59Z'
+  cached_at: '2026-12-19T14:59:42Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13025634/
+  dateAdded: '2026-06-21'
+  status: love
+  chain: true
+  urls:
+  - https://nihonbashi-mitsukoshi.manten-boshi.com/
+  tags:
+  - 三越前駅・室町
   source_url: https://tabelog.com/tokyo/A1302/A130202/13025634/
   name: グリル満天星 麻布十番 日本橋三越店
   title: グリル満天星 麻布十番 日本橋三越店
@@ -1912,15 +1919,13 @@
   streetAddress: 日本橋室町1-3-10 日本橋三越本店新館 9Ｆ
   address: 東京都中央区日本橋室町1-3-10 日本橋三越本店新館 9Ｆ
   telephone: 03-3275-2800
-  cached_at: '2026-12-16T13:20:26Z'
+  cached_at: '2026-12-19T14:59:43Z'
+- url: https://tabelog.com/tokyo/A1302/A130202/13167366/
   dateAdded: '2026-06-21'
   status: love
-  chain: true
-  urls:
-  - https://nihonbashi-mitsukoshi.manten-boshi.com/
   tags:
   - 三越前駅・室町
-- url: https://tabelog.com/tokyo/A1302/A130202/13167366/
+  - "（東北イタリアン）"
   source_url: https://tabelog.com/tokyo/A1302/A130202/13167366/
   name: イル バーカロ アルマ
   title: イル バーカロ アルマ
@@ -1935,13 +1940,12 @@
   streetAddress: 日本橋室町1-5-5 コレド室町3 1F
   address: 東京都中央区日本橋室町1-5-5 コレド室町3 1F
   telephone: 03-6262-3178
-  cached_at: '2026-12-16T13:20:26Z'
+  cached_at: '2026-12-19T14:59:43Z'
+- url: https://tabelog.com/tokyo/A1302/A130202/13166510/
   dateAdded: '2026-06-21'
   status: love
   tags:
   - 三越前駅・室町
-  - "（東北イタリアン）"
-- url: https://tabelog.com/tokyo/A1302/A130202/13166510/
   source_url: https://tabelog.com/tokyo/A1302/A130202/13166510/
   name: 日本橋だし場　はなれ
   title: 日本橋だし場　はなれ
@@ -1956,11 +1960,7 @@
   streetAddress: 日本橋室町2-3-1 COREDO室町2 1F
   address: 東京都中央区日本橋室町2-3-1 COREDO室町2 1F
   telephone: 03-5205-8704
-  cached_at: '2026-12-16T13:20:27Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 三越前駅・室町
+  cached_at: '2026-12-19T14:59:44Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13108338/
   dateAdded: '2026-06-21'
   status: have_been
@@ -1980,7 +1980,7 @@
   addressLocality: 中央区
   streetAddress: 日本橋1-4-1 コレド日本橋 4F
   address: 東京都中央区日本橋1-4-1 コレド日本橋 4F
-  cached_at: '2026-12-19T08:16:00Z'
+  cached_at: '2026-12-19T14:59:44Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13006196/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2002,7 +2002,7 @@
   streetAddress: 日本橋2-4-1 日本橋タカシマヤ 8F
   address: 東京都中央区日本橋2-4-1 日本橋タカシマヤ 8F
   telephone: 03-3211-4111
-  cached_at: '2026-12-19T08:16:00Z'
+  cached_at: '2026-12-19T14:59:44Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13000130/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2024,7 +2024,7 @@
   streetAddress: 日本橋2-4-1 日本橋髙島屋 B2F
   address: 東京都中央区日本橋2-4-1 日本橋髙島屋 B2F
   telephone: 03-3246-4768
-  cached_at: '2026-12-19T08:16:01Z'
+  cached_at: '2026-12-19T14:59:45Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13043634/
   dateAdded: '2026-06-21'
   status: not_been
@@ -2046,8 +2046,15 @@
   streetAddress: 日本橋2-4-1 日本橋タカシマヤ 8F
   address: 東京都中央区日本橋2-4-1 日本橋タカシマヤ 8F
   telephone: 03-3211-4111
-  cached_at: '2026-12-19T08:16:01Z'
+  cached_at: '2026-12-19T14:59:45Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13247938/
+  dateAdded: '2026-06-21'
+  status: have_been
+  urls:
+  - https://www.takashimaya.co.jp/nihombashi/specialtystores/shop/176902
+  tags:
+  - 日本橋駅・高島屋前 > 高島屋日本橋店
+  - 天ぷら
   source_url: https://tabelog.com/tokyo/A1302/A130202/13247938/
   name: 銀座 天一 日本橋高島屋店
   title: 銀座 天一 日本橋高島屋店
@@ -2062,15 +2069,16 @@
   streetAddress: 日本橋2-4-1 日本橋高島屋S.C.本館 8F
   address: 東京都中央区日本橋2-4-1 日本橋高島屋S.C.本館 8F
   telephone: 03-3272-3677
-  cached_at: '2026-12-16T13:20:30Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  urls:
-  - https://www.takashimaya.co.jp/nihombashi/specialtystores/shop/176902
-  tags:
-  - 日本橋駅・高島屋前 > 高島屋日本橋店
-  - 天ぷら
+  cached_at: '2026-12-19T14:59:46Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13274531/
+  dateAdded: '2026-06-21'
+  status: not_been
+  urls:
+  - https://www.takashimaya.co.jp/nihombashi/specialtystores/shop/237501
+  tags:
+  - 行きたい
+  - 日本橋駅・高島屋前 > 高島屋日本橋店
+  - そば・焼き鳥
   source_url: https://tabelog.com/tokyo/A1302/A130202/13274531/
   name: 鳥かく
   title: 鳥かく
@@ -2085,15 +2093,7 @@
   streetAddress: 日本橋2-5-1 日本橋高島屋S.C. 新館 6F
   address: 東京都中央区日本橋2-5-1 日本橋高島屋S.C. 新館 6F
   telephone: 03-6265-1948
-  cached_at: '2026-12-16T13:20:30Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  urls:
-  - https://www.takashimaya.co.jp/nihombashi/specialtystores/shop/237501
-  tags:
-  - 行きたい
-  - 日本橋駅・高島屋前 > 高島屋日本橋店
-  - そば・焼き鳥
+  cached_at: '2026-12-19T14:59:46Z'
 - url: https://tabelog.com/tokyo/A1302/A130202/13006483/
   dateAdded: '2026-06-21'
   status: not_been
@@ -2114,8 +2114,13 @@
   streetAddress: 日本橋1-2-5 榮太楼ビル1階
   address: 東京都中央区日本橋1-2-5 榮太楼ビル1階
   telephone: 03-3271-7785
-  cached_at: '2026-12-19T08:16:02Z'
+  cached_at: '2026-12-19T14:59:47Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13219534/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 神田駅
+  - 別名：串カツあらた 神田店
   source_url: https://tabelog.com/tokyo/A1310/A131002/13219534/
   name: 串カツあらた 神田店
   title: 串カツあらた 神田店
@@ -2130,13 +2135,13 @@
   streetAddress: 内神田3-19-7 神田北口駅前ビル 1F
   address: 東京都千代田区内神田3-19-7 神田北口駅前ビル 1F
   telephone: 050-1722-7773
-  cached_at: '2026-12-16T13:20:31Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 神田駅
-  - 別名：串カツあらた 神田店
+  cached_at: '2026-12-19T14:59:47Z'
 - url: https://tabelog.com/tokyo/A1302/A130204/13228336/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 水天宮前駅
   source_url: https://tabelog.com/tokyo/A1302/A130204/13228336/
   name: Garlic x Garlic Kitchen
   title: Garlic x Garlic Kitchen
@@ -2151,13 +2156,14 @@
   streetAddress: 日本橋人形町1-12-11 リガーレ日本橋人形町 A-110
   address: 東京都中央区日本橋人形町1-12-11 リガーレ日本橋人形町 A-110
   telephone: 03-5695-2029
-  cached_at: '2026-12-16T13:20:31Z'
+  cached_at: '2026-12-19T14:59:48Z'
+- url: https://tabelog.com/tokyo/A1302/A130204/13201969/
   dateAdded: '2026-06-21'
   status: not_been
   tags:
   - 行きたい
   - 水天宮前駅
-- url: https://tabelog.com/tokyo/A1302/A130204/13201969/
+  - 別名：日本橋 蕎ノ字
   source_url: https://tabelog.com/tokyo/A1302/A130204/13201969/
   name: 日本橋 蕎ノ字
   title: 日本橋 蕎ノ字
@@ -2172,13 +2178,7 @@
   streetAddress: 日本橋人形町2-22-11 井上ビル 1F
   address: 東京都中央区日本橋人形町2-22-11 井上ビル 1F
   telephone: 03-5643-1566
-  cached_at: '2026-12-16T13:20:32Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 水天宮前駅
-  - 別名：日本橋 蕎ノ字
+  cached_at: '2026-12-19T14:59:48Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13164545/
   dateAdded: '2026-07-05'
   status: love
@@ -2199,8 +2199,17 @@
   streetAddress: 丸の内1-9-1 大丸東京 B1F
   address: 東京都千代田区丸の内1-9-1 大丸東京 B1F
   telephone: 03-6273-4175
-  cached_at: '2026-12-19T08:16:02Z'
+  cached_at: '2026-12-19T14:59:49Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13017380/
+  dateAdded: '2026-06-21'
+  status: have_been
+  urls:
+  - https://www.restaurants-park.jp/restaurant/?id=22
+  tags:
+  - 良かった
+  - 新宿高島屋
+  - 良いビュー
+  - "（良いビューそば）"
   source_url: https://tabelog.com/tokyo/A1304/A130401/13017380/
   name: 小松庵総本家 新宿高島屋店
   title: 小松庵総本家 新宿高島屋店
@@ -2215,16 +2224,7 @@
   streetAddress: 千駄ヶ谷5-24-2 新宿タカシマヤ 13F
   address: 東京都渋谷区千駄ヶ谷5-24-2 新宿タカシマヤ 13F
   telephone: 03-5361-1865
-  cached_at: '2026-12-16T13:20:33Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  urls:
-  - https://www.restaurants-park.jp/restaurant/?id=22
-  tags:
-  - 良かった
-  - 新宿高島屋
-  - 良いビュー
-  - "（良いビューそば）"
+  cached_at: '2026-12-19T14:59:49Z'
 - url: https://tabelog.com/tokyo/A1308/A130803/13199422/
   dateAdded: '2026-07-05'
   status: love
@@ -2247,7 +2247,7 @@
   streetAddress: 紀尾井町1-3 東京ガーデンテラス紀尾井町 紀尾井テラス 3F
   address: 東京都千代田区紀尾井町1-3 東京ガーデンテラス紀尾井町 紀尾井テラス 3F
   telephone: 03-3237-5800
-  cached_at: '2026-12-19T08:16:03Z'
+  cached_at: '2026-12-19T14:59:50Z'
 - url: https://tabelog.com/tokyo/A1304/A130403/13230084/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2267,8 +2267,13 @@
   streetAddress: 千駄ヶ谷5-24-2 高島屋タイムズスクエアビル 12F
   address: 東京都渋谷区千駄ヶ谷5-24-2 高島屋タイムズスクエアビル 12F
   telephone: 03-5361-1852
-  cached_at: '2026-12-19T08:16:03Z'
+  cached_at: '2026-12-19T14:59:50Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13004277/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 新宿高島屋
+  - 別名：名代とんかつ かつくら 新宿髙島屋店
   source_url: https://tabelog.com/tokyo/A1304/A130401/13004277/
   name: 名代とんかつ かつくら 新宿髙島屋店
   title: 名代とんかつ かつくら 新宿髙島屋店
@@ -2283,13 +2288,13 @@
   streetAddress: 千駄ヶ谷5-24-2 新宿タカシマヤ 14F
   address: 東京都渋谷区千駄ヶ谷5-24-2 新宿タカシマヤ 14F
   telephone: 03-5361-1878
-  cached_at: '2026-12-16T13:20:35Z'
+  cached_at: '2026-12-19T14:59:51Z'
+- url: https://tabelog.com/tokyo/A1304/A130401/13017378/
   dateAdded: '2026-06-21'
   status: have_been
   tags:
   - 新宿高島屋
-  - 別名：名代とんかつ かつくら 新宿髙島屋店
-- url: https://tabelog.com/tokyo/A1304/A130401/13017378/
+  - 別名：天ぷら新宿つな八 新宿高島屋店
   source_url: https://tabelog.com/tokyo/A1304/A130401/13017378/
   name: 天ぷら新宿つな八 新宿高島屋店
   title: 天ぷら新宿つな八 新宿高島屋店
@@ -2304,13 +2309,14 @@
   streetAddress: 千駄ヶ谷5-24-2 新宿タカシマヤ 13F
   address: 東京都渋谷区千駄ヶ谷5-24-2 新宿タカシマヤ 13F
   telephone: 03-5361-1860
-  cached_at: '2026-12-16T13:20:35Z'
+  cached_at: '2026-12-19T14:59:51Z'
+- url: https://tabelog.com/tokyo/A1304/A130401/13030980/
   dateAdded: '2026-06-21'
   status: have_been
+  urls:
+  - https://www.restaurants-park.jp/restaurant/?id=12
   tags:
   - 新宿高島屋
-  - 別名：天ぷら新宿つな八 新宿高島屋店
-- url: https://tabelog.com/tokyo/A1304/A130401/13030980/
   source_url: https://tabelog.com/tokyo/A1304/A130401/13030980/
   name: 新宿中村屋 オリーブハウス ダイニング 新宿高島屋店
   title: 新宿中村屋 オリーブハウス ダイニング 新宿高島屋店
@@ -2325,14 +2331,13 @@
   streetAddress: 千駄ヶ谷5-24-2 新宿タカシマヤ 13F
   address: 東京都渋谷区千駄ヶ谷5-24-2 新宿タカシマヤ 13F
   telephone: 03-5361-1861
-  cached_at: '2026-12-16T13:20:36Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  urls:
-  - https://www.restaurants-park.jp/restaurant/?id=12
-  tags:
-  - 新宿高島屋
+  cached_at: '2026-12-19T14:59:52Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13004255/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 小田急ホテル センチュリーサザンタワー
+  - 別名：19階 スカイ レストラン デコレーション キッチン
   source_url: https://tabelog.com/tokyo/A1304/A130401/13004255/
   name: サザンタワーダイニング
   title: サザンタワーダイニング
@@ -2347,13 +2352,13 @@
   streetAddress: 代々木2-2-1 小田急ホテルセンチュリーサザンタワー 20F
   address: 東京都渋谷区代々木2-2-1 小田急ホテルセンチュリーサザンタワー 20F
   telephone: 03-5354-2172
-  cached_at: '2026-12-16T13:20:36Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 小田急ホテル センチュリーサザンタワー
-  - 別名：19階 スカイ レストラン デコレーション キッチン
+  cached_at: '2026-12-19T14:59:52Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13021121/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 新宿三丁目
+  - "（チャチャ ユウダチ）"
   source_url: https://tabelog.com/tokyo/A1304/A130401/13021121/
   name: 茶茶 白雨
   title: 茶茶 白雨
@@ -2369,12 +2374,7 @@
   streetAddress: 新宿3-26-18 カワノビル 6F
   address: 東京都新宿区新宿3-26-18 カワノビル 6F
   telephone: 03-5368-6303
-  cached_at: '2026-12-16T13:20:37Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - 新宿三丁目
-  - "（チャチャ ユウダチ）"
+  cached_at: '2026-12-19T14:59:53Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13004303/
   dateAdded: '2026-06-21'
   status: not_been
@@ -2393,8 +2393,15 @@
   addressLocality: 新宿区
   streetAddress: 新宿3-32-10 新宿Ｔ＆Ｔビル　Ｂ１Ｆ・Ｂ２Ｆ
   address: 東京都新宿区新宿3-32-10 新宿Ｔ＆Ｔビル　Ｂ１Ｆ・Ｂ２Ｆ
-  cached_at: '2026-12-19T08:16:04Z'
+  cached_at: '2026-12-19T14:59:53Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13202070/
+  dateAdded: '2026-06-21'
+  status: love
+  urls:
+  - https://www.keioplaza.co.jp/restaurant/list/aurora
+  tags:
+  - 都庁前駅・西新宿
+  - 京王プラザホテル
   source_url: https://tabelog.com/tokyo/A1304/A130401/13202070/
   name: スカイラウンジ オーロラ
   title: スカイラウンジ オーロラ
@@ -2409,15 +2416,15 @@
   streetAddress: 西新宿2-2-1 京王プラザホテル 本館 45F
   address: 東京都新宿区西新宿2-2-1 京王プラザホテル 本館 45F
   telephone: 03-5322-8151
-  cached_at: '2026-12-16T13:20:38Z'
+  cached_at: '2026-12-19T14:59:54Z'
+- url: https://tabelog.com/tokyo/A1304/A130401/13004207/
   dateAdded: '2026-06-21'
   status: love
   urls:
-  - https://www.keioplaza.co.jp/restaurant/list/aurora
+  - https://restaurants.tokyo.park.hyatt.co.jp/plb.html
   tags:
   - 都庁前駅・西新宿
-  - 京王プラザホテル
-- url: https://tabelog.com/tokyo/A1304/A130401/13004207/
+  - パークハイアット
   source_url: https://tabelog.com/tokyo/A1304/A130401/13004207/
   name: ピーク・ラウンジ
   title: ピーク・ラウンジ
@@ -2432,15 +2439,14 @@
   streetAddress: 西新宿3-7-1 パークハイアット東京　４１Ｆ
   address: 東京都新宿区西新宿3-7-1 パークハイアット東京　４１Ｆ
   telephone: 03-5323-3461
-  cached_at: '2026-12-16T13:20:38Z'
+  cached_at: '2026-12-19T14:59:54Z'
+- url: https://tabelog.com/tokyo/A1304/A130401/13075579/
   dateAdded: '2026-06-21'
   status: love
   urls:
-  - https://restaurants.tokyo.park.hyatt.co.jp/plb.html
+  - https://www.google.com/maps/place/%E3%80%92160-0023+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF%EF%BC%97%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%90%E2%88%92%EF%BC%91%EF%BC%98+%E5%B0%8F%E6%BB%9D%E6%A9%8B%E3%83%91%E3%82%B7%E3%83%95%E3%82%A3%E3%82%AB%E3%83%93%E3%83%AB+3F+%E9%89%84%E6%9D%BF%E4%BA%8C%E7%99%BE%E2%84%83+%E8%A5%BF%E6%96%B0%E5%AE%BF%E5%BA%97/@35.6944905,139.6986151,12z/data=!4m6!3m5!1s0x60188cd6358f55c7:0xf9ca79631a9a6105!8m2!3d35.6944905!4d139.6986151!16s%2Fg%2F1xpwjsd1?hl=ja-JP&gl=jp
   tags:
   - 都庁前駅・西新宿
-  - パークハイアット
-- url: https://tabelog.com/tokyo/A1304/A130401/13075579/
   source_url: https://tabelog.com/tokyo/A1304/A130401/13075579/
   name: 鉄板二百℃ 西新宿店
   title: 鉄板二百℃ 西新宿店
@@ -2455,14 +2461,15 @@
   streetAddress: 西新宿7-10-18 小滝橋パシフィカビル3F
   address: 東京都新宿区西新宿7-10-18 小滝橋パシフィカビル3F
   telephone: 03-5337-1305
-  cached_at: '2026-12-16T13:20:39Z'
-  dateAdded: '2026-06-21'
-  status: love
-  urls:
-  - https://www.google.com/maps/place/%E3%80%92160-0023+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF%EF%BC%97%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%90%E2%88%92%EF%BC%91%EF%BC%98+%E5%B0%8F%E6%BB%9D%E6%A9%8B%E3%83%91%E3%82%B7%E3%83%95%E3%82%A3%E3%82%AB%E3%83%93%E3%83%AB+3F+%E9%89%84%E6%9D%BF%E4%BA%8C%E7%99%BE%E2%84%83+%E8%A5%BF%E6%96%B0%E5%AE%BF%E5%BA%97/@35.6944905,139.6986151,12z/data=!4m6!3m5!1s0x60188cd6358f55c7:0xf9ca79631a9a6105!8m2!3d35.6944905!4d139.6986151!16s%2Fg%2F1xpwjsd1?hl=ja-JP&gl=jp
-  tags:
-  - 都庁前駅・西新宿
+  cached_at: '2026-12-19T14:59:55Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13279736/
+  dateAdded: '2026-06-21'
+  status: not_been
+  urls:
+  - https://www.kimptonshinjuku.com/jp/tokyo-restaurants/rooftop-bar-86/
+  tags:
+  - 行きたい
+  - 都庁前駅・西新宿
   source_url: https://tabelog.com/tokyo/A1304/A130401/13279736/
   name: '86'
   title: '86'
@@ -2477,15 +2484,15 @@
   streetAddress: 西新宿3-4-7 キンプトン新宿東京 17F
   address: 東京都新宿区西新宿3-4-7 キンプトン新宿東京 17F
   telephone: 03-6258-1414
-  cached_at: '2026-12-16T13:20:39Z'
+  cached_at: '2026-12-19T14:59:55Z'
+- url: https://tabelog.com/tokyo/A1304/A130401/13032487/
   dateAdded: '2026-06-21'
   status: not_been
-  urls:
-  - https://www.kimptonshinjuku.com/jp/tokyo-restaurants/rooftop-bar-86/
   tags:
   - 行きたい
+  - おすすめ
   - 都庁前駅・西新宿
-- url: https://tabelog.com/tokyo/A1304/A130401/13032487/
+  - 別名：ワダイナー き
   source_url: https://tabelog.com/tokyo/A1304/A130401/13032487/
   name: WA-DINNER き
   title: WA-DINNER き
@@ -2501,14 +2508,7 @@
   streetAddress: 西新宿7-9-17 第一伊藤ビル　Ｂ１Ｆ
   address: 東京都新宿区西新宿7-9-17 第一伊藤ビル　Ｂ１Ｆ
   telephone: 03-3360-3701
-  cached_at: '2026-12-16T13:20:40Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - おすすめ
-  - 都庁前駅・西新宿
-  - 別名：ワダイナー き
+  cached_at: '2026-12-19T14:59:56Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13006772/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2527,8 +2527,15 @@
   streetAddress: 新宿3-14-1 伊勢丹新宿店 B1F
   address: 東京都新宿区新宿3-14-1 伊勢丹新宿店 B1F
   telephone: 03-3341-1512
-  cached_at: '2026-12-19T08:16:04Z'
+  cached_at: '2026-12-19T14:59:56Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13040134/
+  dateAdded: '2026-06-21'
+  status: love
+  urls:
+  - https://nangokusyuka.co.jp/store/vege_china.html
+  tags:
+  - 伊勢丹
+  - ベジチャイナ
   source_url: https://tabelog.com/tokyo/A1304/A130401/13040134/
   name: 純中華 南国酒家 伊勢丹新宿店
   title: 純中華 南国酒家 伊勢丹新宿店
@@ -2543,15 +2550,14 @@
   streetAddress: 新宿3-14-1 伊勢丹新宿店 7F
   address: 東京都新宿区新宿3-14-1 伊勢丹新宿店 7F
   telephone: 03-5919-7688
-  cached_at: '2026-12-16T13:20:41Z'
-  dateAdded: '2026-06-21'
-  status: love
-  urls:
-  - https://nangokusyuka.co.jp/store/vege_china.html
-  tags:
-  - 伊勢丹
-  - ベジチャイナ
+  cached_at: '2026-12-19T14:59:57Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13255204/
+  dateAdded: '2026-07-05'
+  status: love
+  chain: true
+  tags:
+  - 東京駅
+  - 大丸東京店
   source_url: https://tabelog.com/tokyo/A1302/A130201/13255204/
   name: 銀座アスター 大丸東京店
   title: 銀座アスター 大丸東京店
@@ -2566,13 +2572,7 @@
   streetAddress: 丸の内1-9-1 大丸東京店 12F
   address: 東京都千代田区丸の内1-9-1 大丸東京店 12F
   telephone: 03-6810-0712
-  cached_at: '2026-12-16T13:20:41Z'
-  dateAdded: '2026-07-05'
-  status: love
-  chain: true
-  tags:
-  - 東京駅
-  - 大丸東京店
+  cached_at: '2026-12-19T14:59:57Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13110889/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2593,7 +2593,7 @@
   addressLocality: 新宿区
   streetAddress: 西新宿1-3 小田急百貨店新宿店本館　１２Ｆ
   address: 東京都新宿区西新宿1-3 小田急百貨店新宿店本館　１２Ｆ
-  cached_at: '2026-12-19T08:16:05Z'
+  cached_at: '2026-12-19T14:59:58Z'
 - url: https://tabelog.com/tokyo/A1304/A130401/13281004/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2611,8 +2611,16 @@
   addressLocality: 新宿区
   streetAddress: 西新宿1-5-1 小田急百貨店新宿店 B1F
   address: 東京都新宿区西新宿1-5-1 小田急百貨店新宿店 B1F
-  cached_at: '2026-12-19T08:16:05Z'
+  cached_at: '2026-12-19T14:59:58Z'
 - url: https://tabelog.com/tokyo/A1318/A131807/13004248/
+  dateAdded: '2026-06-21'
+  status: love
+  chain: true
+  urls:
+  - https://www.jojoen.co.jp/shop/jojoen/operacity/
+  tags:
+  - オペラシティー
+  - 53階
   source_url: https://tabelog.com/tokyo/A1318/A131807/13004248/
   name: 叙々苑 東京オペラシティ５３店
   title: 叙々苑 東京オペラシティ５３店
@@ -2627,16 +2635,13 @@
   streetAddress: 西新宿3-20-2 東京オペラシティ 53F
   address: 東京都新宿区西新宿3-20-2 東京オペラシティ 53F
   telephone: 03-5353-0089
-  cached_at: '2026-12-16T13:20:42Z'
-  dateAdded: '2026-06-21'
+  cached_at: '2026-12-19T14:59:59Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13025594/
+  dateAdded: '2026-07-05'
   status: love
   chain: true
-  urls:
-  - https://www.jojoen.co.jp/shop/jojoen/operacity/
   tags:
-  - オペラシティー
-  - 53階
-- url: https://tabelog.com/tokyo/A1301/A130101/13025594/
+  - 銀座・コリドー通り
   source_url: https://tabelog.com/tokyo/A1301/A130101/13025594/
   name: プロント 銀座コリドー店
   title: プロント 銀座コリドー店
@@ -2651,12 +2656,7 @@
   streetAddress: 銀座6-2 コリドー街
   address: 東京都中央区銀座6-2 コリドー街
   telephone: 03-3571-7715
-  cached_at: '2026-12-16T13:20:43Z'
-  dateAdded: '2026-07-05'
-  status: love
-  chain: true
-  tags:
-  - 銀座・コリドー通り
+  cached_at: '2026-12-19T14:59:59Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13137848/
   dateAdded: '2026-06-21'
   status: love
@@ -2677,8 +2677,14 @@
   streetAddress: 丸の内1-9-1 東京駅一番街 1F
   address: 東京都千代田区丸の内1-9-1 東京駅一番街 1F
   telephone: 03-3216-6717
-  cached_at: '2026-12-19T08:16:05Z'
+  cached_at: '2026-12-19T14:59:59Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13072553/
+  dateAdded: '2026-06-21'
+  status: have_been
+  urls:
+  - https://www.shangri-la.com/jp/tokyo/shangrila/dining/bars-lounges/lobby-lounge/
+  tags:
+  - 東京駅
   source_url: https://tabelog.com/tokyo/A1302/A130201/13072553/
   name: ザ・ロビーラウンジ
   title: ザ・ロビーラウンジ
@@ -2693,14 +2699,13 @@
   streetAddress: 丸の内1-8-3 丸の内トラストタワー本館 シャングリ・ラ 東京 28Ｆ
   address: 東京都千代田区丸の内1-8-3 丸の内トラストタワー本館 シャングリ・ラ 東京 28Ｆ
   telephone: 03-6739-7877
-  cached_at: '2026-12-16T13:20:44Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  urls:
-  - https://www.shangri-la.com/jp/tokyo/shangrila/dining/bars-lounges/lobby-lounge/
-  tags:
-  - 東京駅
+  cached_at: '2026-12-19T15:00:00Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13320088/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 東京駅
   source_url: https://tabelog.com/tokyo/A1302/A130201/13320088/
   name: TOKYO STATION CAFE THE NORTH DOME
   title: TOKYO STATION CAFE THE NORTH DOME
@@ -2715,13 +2720,12 @@
   streetAddress: 丸の内1-9-1 JR東日本東京駅丸の内北口改札外
   address: 東京都千代田区丸の内1-9-1 JR東日本東京駅丸の内北口改札外
   telephone: '080-3703-9456'
-  cached_at: '2026-12-16T13:20:44Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 東京駅
+  cached_at: '2026-12-19T15:00:00Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13189541/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 東京駅
   source_url: https://tabelog.com/tokyo/A1302/A130201/13189541/
   name: サラベス 東京店
   title: サラベス 東京店
@@ -2736,11 +2740,7 @@
   streetAddress: 丸の内1-8-2 鉃鋼ビルディング南館 2・3F
   address: 東京都千代田区丸の内1-8-2 鉃鋼ビルディング南館 2・3F
   telephone: 03-6206-3551
-  cached_at: '2026-12-16T13:20:45Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - 東京駅
+  cached_at: '2026-12-19T15:00:01Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13050213/
   dateAdded: '2026-06-21'
   status: love
@@ -2759,7 +2759,7 @@
   addressLocality: 中央区
   streetAddress: 八重洲2-1 八重洲地下街 B1F
   address: 東京都中央区八重洲2-1 八重洲地下街 B1F
-  cached_at: '2026-12-19T08:16:06Z'
+  cached_at: '2026-12-19T15:00:01Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13147493/
   dateAdded: '2026-06-21'
   status: not_been
@@ -2782,7 +2782,7 @@
   streetAddress: 丸の内1-9-1 東京ステーションホテル 2F
   address: 東京都千代田区丸の内1-9-1 東京ステーションホテル 2F
   telephone: 03-5220-2346
-  cached_at: '2026-12-19T08:16:06Z'
+  cached_at: '2026-12-19T15:00:02Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13221765/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2804,7 +2804,7 @@
   streetAddress: 丸の内1-9-1 東京駅一番街 2F 東京グルメゾン
   address: 東京都千代田区丸の内1-9-1 東京駅一番街 2F 東京グルメゾン
   telephone: 050-3176-6657
-  cached_at: '2026-12-19T08:16:07Z'
+  cached_at: '2026-12-19T15:00:02Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13146635/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2826,7 +2826,7 @@
   streetAddress: 丸の内1-9-1 大丸東京店 12F
   address: 東京都千代田区丸の内1-9-1 大丸東京店 12F
   telephone: 03-6269-9092
-  cached_at: '2026-12-19T08:16:07Z'
+  cached_at: '2026-12-19T15:00:03Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13046509/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2848,7 +2848,7 @@
   streetAddress: 丸の内1-9-1 大丸東京店 12F
   address: 東京都千代田区丸の内1-9-1 大丸東京店 12F
   telephone: 03-6895-2881
-  cached_at: '2026-12-19T08:16:08Z'
+  cached_at: '2026-12-19T15:00:03Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13154437/
   dateAdded: '2026-06-21'
   status: have_been
@@ -2870,8 +2870,13 @@
   streetAddress: 丸の内1-9-1 大丸東京店 3F
   address: 東京都千代田区丸の内1-9-1 大丸東京店 3F
   telephone: 03-5860-3542
-  cached_at: '2026-12-19T08:16:08Z'
+  cached_at: '2026-12-19T15:00:04Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13160937/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 大手町
+  - ザ・ラウンジ・バイ・アマン
   source_url: https://tabelog.com/tokyo/A1302/A130201/13160937/
   name: やきとり・かまめし・ワイン 鳥勘助 大手町店
   title: やきとり・かまめし・ワイン 鳥勘助 大手町店
@@ -2886,13 +2891,15 @@
   streetAddress: 大手町1-5-5 OOTEMORI B2F
   address: 東京都千代田区大手町1-5-5 OOTEMORI B2F
   telephone: 03-6269-9596
-  cached_at: '2026-12-16T13:20:48Z'
+  cached_at: '2026-12-19T15:00:04Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13180843/
   dateAdded: '2026-06-21'
-  status: love
+  status: have_been
+  urls:
+  - https://www.aman.com/ja-jp/hotels/aman-tokyo/dining/lounge-aman
   tags:
   - 大手町
-  - ザ・ラウンジ・バイ・アマン
-- url: https://tabelog.com/tokyo/A1302/A130201/13180843/
+  - やきとり・かまめし・ワイン 鳥勘助 大手町店
   source_url: https://tabelog.com/tokyo/A1302/A130201/13180843/
   name: ザ・ラウンジ byアマン
   title: ザ・ラウンジ byアマン
@@ -2907,15 +2914,14 @@
   streetAddress: 大手町1-5-6 大手町タワー 33F
   address: 東京都千代田区大手町1-5-6 大手町タワー 33F
   telephone: 03-5224-3339
-  cached_at: '2026-12-16T13:20:48Z'
+  cached_at: '2026-12-19T15:00:05Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13249495/
   dateAdded: '2026-06-21'
-  status: have_been
+  status: love
   urls:
-  - https://www.aman.com/ja-jp/hotels/aman-tokyo/dining/lounge-aman
+  - https://www.fourseasons.com/jp/otemachi/dining/restaurants/virtu/
   tags:
   - 大手町
-  - やきとり・かまめし・ワイン 鳥勘助 大手町店
-- url: https://tabelog.com/tokyo/A1302/A130201/13249495/
   source_url: https://tabelog.com/tokyo/A1302/A130201/13249495/
   name: ヴェルテュ
   title: ヴェルテュ
@@ -2930,14 +2936,12 @@
   streetAddress: 大手町1-2-1 フォーシーズンズホテル東京大手町 39F
   address: 東京都千代田区大手町1-2-1 フォーシーズンズホテル東京大手町 39F
   telephone: 03-6810-0655
-  cached_at: '2026-12-16T13:20:49Z'
+  cached_at: '2026-12-19T15:00:05Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13136061/
   dateAdded: '2026-06-21'
   status: love
-  urls:
-  - https://www.fourseasons.com/jp/otemachi/dining/restaurants/virtu/
   tags:
   - 大手町
-- url: https://tabelog.com/tokyo/A1302/A130201/13136061/
   source_url: https://tabelog.com/tokyo/A1302/A130201/13136061/
   name: なかめのてっぺん 丸の内
   title: なかめのてっぺん 丸の内
@@ -2952,12 +2956,13 @@
   streetAddress: 丸の内1-4-1 丸の内永楽ビルディング iiyo!!（イーヨ!!） B1F
   address: 東京都千代田区丸の内1-4-1 丸の内永楽ビルディング iiyo!!（イーヨ!!） B1F
   telephone: 03-6273-4901
-  cached_at: '2026-12-16T13:20:49Z'
+  cached_at: '2026-12-19T15:00:05Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13038489/
   dateAdded: '2026-06-21'
   status: love
   tags:
-  - 大手町
-- url: https://tabelog.com/tokyo/A1302/A130201/13038489/
+  - 丸ビル
+  - 別名：鉄板焼 天 本丸
   source_url: https://tabelog.com/tokyo/A1302/A130201/13038489/
   name: 鉄板焼 天 本丸
   title: 鉄板焼 天 本丸
@@ -2973,12 +2978,7 @@
   streetAddress: 丸の内1-5-1 新丸の内ビルディング 5F
   address: 東京都千代田区丸の内1-5-1 新丸の内ビルディング 5F
   telephone: 03-3211-6633
-  cached_at: '2026-12-16T13:20:50Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 丸ビル
-  - 別名：鉄板焼 天 本丸
+  cached_at: '2026-12-19T15:00:06Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13038480/
   dateAdded: '2026-06-21'
   status: love
@@ -2999,8 +2999,13 @@
   streetAddress: 丸の内1-5-1 新丸の内ビルディング 5F
   address: 東京都千代田区丸の内1-5-1 新丸の内ビルディング 5F
   telephone: 03-5224-8686
-  cached_at: '2026-12-19T08:16:09Z'
+  cached_at: '2026-12-19T15:00:06Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13096429/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 丸ビル
   source_url: https://tabelog.com/tokyo/A1302/A130201/13096429/
   name: まんてん鮨 丸の内
   title: まんてん鮨 丸の内
@@ -3015,13 +3020,10 @@
   streetAddress: 丸の内2-6-1 丸の内ブリックスクエア B1F
   address: 東京都千代田区丸の内2-6-1 丸の内ブリックスクエア B1F
   telephone: 03-6269-9100
-  cached_at: '2026-12-16T13:20:51Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 丸ビル
+  cached_at: '2026-12-19T15:00:07Z'
 - url: https://tabelog.com/tokyo/A1301/A130102/13226598/
+  dateAdded: '2026-06-21'
+  status: have_been
   source_url: https://tabelog.com/tokyo/A1301/A130102/13226598/
   name: Morton's The Steakhouse 丸の内
   title: Morton's The Steakhouse 丸の内
@@ -3036,10 +3038,13 @@
   streetAddress: 丸の内3-2-3 丸の内二重橋ビル 二重橋スクエア 2F
   address: 東京都千代田区丸の内3-2-3 丸の内二重橋ビル 二重橋スクエア 2F
   telephone: 03-6270-3900
-  cached_at: '2026-12-16T13:20:52Z'
+  cached_at: '2026-12-19T15:00:07Z'
+- url: https://tabelog.com/tokyo/A1303/A130301/13188242/
   dateAdded: '2026-06-21'
   status: have_been
-- url: https://tabelog.com/tokyo/A1303/A130301/13188242/
+  tags:
+  - ヒカリエ・レストラン街
+  - 別名：宮崎料理 万作 渋谷ヒカリエ店
   source_url: https://tabelog.com/tokyo/A1303/A130301/13188242/
   name: 宮崎料理 万作 渋谷ヒカリエ店
   title: 宮崎料理 万作 渋谷ヒカリエ店
@@ -3054,13 +3059,13 @@
   streetAddress: 渋谷2-21-1 渋谷ヒカリエ 6F
   address: 東京都渋谷区渋谷2-21-1 渋谷ヒカリエ 6F
   telephone: 03-6712-6450
-  cached_at: '2026-12-16T13:20:52Z'
+  cached_at: '2026-12-19T15:00:08Z'
+- url: https://tabelog.com/tokyo/A1303/A130301/13240513/
   dateAdded: '2026-06-21'
   status: have_been
   tags:
-  - ヒカリエ・レストラン街
-  - 別名：宮崎料理 万作 渋谷ヒカリエ店
-- url: https://tabelog.com/tokyo/A1303/A130301/13240513/
+  - 渋谷スクランブルスクエア - ショップ & レストラン
+  - 別名：しゃぶしゃぶつかだ 渋谷スクランブルスクエア
   source_url: https://tabelog.com/tokyo/A1303/A130301/13240513/
   name: しゃぶしゃぶつかだ 渋谷スクランブルスクエア
   title: しゃぶしゃぶつかだ 渋谷スクランブルスクエア
@@ -3075,13 +3080,14 @@
   streetAddress: 渋谷2-24-12 渋谷スクランブルスクエア 12F
   address: 東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 12F
   telephone: 03-6427-3613
-  cached_at: '2026-12-16T13:20:53Z'
+  cached_at: '2026-12-19T15:00:08Z'
+- url: https://tabelog.com/tokyo/A1303/A130301/13239293/
   dateAdded: '2026-06-21'
   status: have_been
+  urls:
+  - https://teppan-yaki10shibuya.com/
   tags:
   - 渋谷スクランブルスクエア - ショップ & レストラン
-  - 別名：しゃぶしゃぶつかだ 渋谷スクランブルスクエア
-- url: https://tabelog.com/tokyo/A1303/A130301/13239293/
   source_url: https://tabelog.com/tokyo/A1303/A130301/13239293/
   name: TEPPANYAKI 10 SHIBUYA
   title: TEPPANYAKI 10 SHIBUYA
@@ -3096,14 +3102,14 @@
   streetAddress: 渋谷2-24-12 渋谷スクランブルスクエア 12F
   address: 東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 12F
   telephone: 03-6452-6229
-  cached_at: '2026-12-16T13:20:53Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  urls:
-  - https://teppan-yaki10shibuya.com/
-  tags:
-  - 渋谷スクランブルスクエア - ショップ & レストラン
+  cached_at: '2026-12-19T15:00:09Z'
 - url: https://tabelog.com/tokyo/A1303/A130303/13197255/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 代官山
+  - 別名：ファロ
   source_url: https://tabelog.com/tokyo/A1303/A130303/13197255/
   name: falò
   title: falò
@@ -3118,13 +3124,7 @@
   streetAddress: 代官山町14-10 LUZ代官山 B1F
   address: 東京都渋谷区代官山町14-10 LUZ代官山 B1F
   telephone: 03-6455-0206
-  cached_at: '2026-12-16T13:20:54Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 代官山
-  - 別名：ファロ
+  cached_at: '2026-12-19T15:00:09Z'
 - url: https://tabelog.com/tokyo/A1303/A130301/13018962/
   dateAdded: '2026-06-21'
   status: have_been
@@ -3143,8 +3143,13 @@
   addressLocality: 渋谷区
   streetAddress: 宇田川町29-4
   address: 東京都渋谷区宇田川町29-4
-  cached_at: '2026-12-19T08:16:10Z'
+  cached_at: '2026-12-19T15:00:10Z'
 - url: https://tabelog.com/tokyo/A1303/A130301/13173001/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 道の店
   source_url: https://tabelog.com/tokyo/A1303/A130301/13173001/
   name: 八百屋カフェ SHIBUYA
   title: 八百屋カフェ SHIBUYA
@@ -3159,13 +3164,12 @@
   streetAddress: 道玄坂1-14-9 ソシアル道玄坂ビル B1F
   address: 東京都渋谷区道玄坂1-14-9 ソシアル道玄坂ビル B1F
   telephone: 03-6416-4747
-  cached_at: '2026-12-16T13:20:55Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 道の店
+  cached_at: '2026-12-19T15:00:10Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13156119/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 東京ドームシティー > 和牛一頭焼肉 牛兵衛 草庵
   source_url: https://tabelog.com/tokyo/A1310/A131003/13156119/
   name: 牛兵衛 草庵　 東京ドームホテル店
   title: 牛兵衛 草庵　 東京ドームホテル店
@@ -3180,11 +3184,7 @@
   streetAddress: 後楽1-3-61 東京ドームホテル 2F
   address: 東京都文京区後楽1-3-61 東京ドームホテル 2F
   telephone: 03-5805-1129
-  cached_at: '2026-12-16T13:20:55Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - 東京ドームシティー > 和牛一頭焼肉 牛兵衛 草庵
+  cached_at: '2026-12-19T15:00:11Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13048861/
   dateAdded: '2026-06-21'
   status: have_been
@@ -3204,8 +3204,12 @@
   addressLocality: 文京区
   streetAddress: 後楽1-3-61 東京ドームシティ　ミーツポート　５Ｆ
   address: 東京都文京区後楽1-3-61 東京ドームシティ　ミーツポート　５Ｆ
-  cached_at: '2026-12-19T08:16:10Z'
+  cached_at: '2026-12-19T15:00:11Z'
 - url: https://tabelog.com/tokyo/A1309/A130905/13219049/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 神楽坂
   source_url: https://tabelog.com/tokyo/A1309/A130905/13219049/
   name: 鮨・酒・肴 杉玉 神楽坂
   title: 鮨・酒・肴 杉玉 神楽坂
@@ -3220,12 +3224,10 @@
   streetAddress: 神楽坂4-2 阿波屋ビル 1F
   address: 東京都新宿区神楽坂4-2 阿波屋ビル 1F
   telephone: 03-5206-3633
-  cached_at: '2026-12-16T13:20:56Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 神楽坂
+  cached_at: '2026-12-19T15:00:12Z'
 - url: https://tabelog.com/tokyo/A1309/A130906/13117749/
+  dateAdded: '2026-07-31'
+  status: love
   source_url: https://tabelog.com/tokyo/A1309/A130906/13117749/
   name: 九段下 鳥福
   title: 九段下 鳥福
@@ -3240,9 +3242,7 @@
   streetAddress: 九段北1-3-4 九段清新ビル 1・2F
   address: 東京都千代田区九段北1-3-4 九段清新ビル 1・2F
   telephone: 03-3261-7606
-  cached_at: '2026-12-16T13:20:57Z'
-  dateAdded: '2026-07-31'
-  status: love
+  cached_at: '2026-12-19T15:00:12Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13000282/
   dateAdded: '2026-06-21'
   status: have_been
@@ -3261,8 +3261,12 @@
   addressLocality: 千代田区
   streetAddress: 神田神保町2-1 岩波神保町ビル別館 １Ｆ
   address: 東京都千代田区神田神保町2-1 岩波神保町ビル別館 １Ｆ
-  cached_at: '2026-12-19T08:16:10Z'
+  cached_at: '2026-12-19T15:00:13Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13241579/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 道の店
   source_url: https://tabelog.com/tokyo/A1310/A131003/13241579/
   name: 焼き鳥とワイン＋ビストロおでん 3B 神保町
   title: 焼き鳥とワイン＋ビストロおでん 3B 神保町
@@ -3277,11 +3281,7 @@
   streetAddress: 神田神保町1-18-10 三光ビル1F
   address: 東京都千代田区神田神保町1-18-10 三光ビル1F
   telephone: 03-6811-0388
-  cached_at: '2026-12-16T13:20:58Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 道の店
+  cached_at: '2026-12-19T15:00:13Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13029964/
   dateAdded: '2026-06-21'
   status: love
@@ -3302,8 +3302,13 @@
   streetAddress: 神田神保町1-5-10 堀内神保町ビル B1F
   address: 東京都千代田区神田神保町1-5-10 堀内神保町ビル B1F
   telephone: 03-3295-7070
-  cached_at: '2026-12-19T08:16:11Z'
+  cached_at: '2026-12-19T15:00:13Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13022740/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 道の店
+  - 別名：はちまき
   source_url: https://tabelog.com/tokyo/A1310/A131003/13022740/
   name: はちまき
   title: はちまき
@@ -3318,13 +3323,14 @@
   streetAddress: 神田神保町1-19
   address: 東京都千代田区神田神保町1-19
   telephone: 03-3291-6222
-  cached_at: '2026-12-16T13:20:59Z'
+  cached_at: '2026-12-19T15:00:14Z'
+- url: https://tabelog.com/tokyo/A1310/A131003/13095234/
   dateAdded: '2026-06-21'
-  status: have_been
+  status: love
+  urls:
+  - https://www.hotelniwa.jp/hospitality/restaurant/
   tags:
   - 道の店
-  - 別名：はちまき
-- url: https://tabelog.com/tokyo/A1310/A131003/13095234/
   source_url: https://tabelog.com/tokyo/A1310/A131003/13095234/
   name: ダイニング 流
   title: ダイニング 流
@@ -3339,13 +3345,7 @@
   streetAddress: 神田三崎町1-1-16 庭のホテル 東京
   address: 東京都千代田区神田三崎町1-1-16 庭のホテル 東京
   telephone: 03-3293-1141
-  cached_at: '2026-12-16T13:20:59Z'
-  dateAdded: '2026-06-21'
-  status: love
-  urls:
-  - https://www.hotelniwa.jp/hospitality/restaurant/
-  tags:
-  - 道の店
+  cached_at: '2026-12-19T15:00:14Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13042316/
   dateAdded: '2026-06-21'
   status: have_been
@@ -3364,8 +3364,14 @@
   addressLocality: 千代田区
   streetAddress: 神田神保町2-24-6
   address: 東京都千代田区神田神保町2-24-6
-  cached_at: '2026-12-19T08:16:11Z'
+  cached_at: '2026-12-19T15:00:15Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13000349/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - 道の店
+  - 別名：松榮亭
   source_url: https://tabelog.com/tokyo/A1310/A131002/13000349/
   name: 松榮亭
   title: 松榮亭
@@ -3380,13 +3386,7 @@
   streetAddress: 神田淡路町2-8
   address: 東京都千代田区神田淡路町2-8
   telephone: 03-3251-5511
-  cached_at: '2026-12-16T13:21:00Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - 道の店
-  - 別名：松榮亭
+  cached_at: '2026-12-19T15:00:16Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13000630/
   dateAdded: '2026-06-21'
   status: not_been
@@ -3406,7 +3406,7 @@
   streetAddress: 神田司町2-15-2
   address: 東京都千代田区神田司町2-15-2
   telephone: 03-3294-5433
-  cached_at: '2026-12-19T08:16:12Z'
+  cached_at: '2026-12-19T15:00:16Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13006360/
   dateAdded: '2026-06-21'
   status: not_been
@@ -3427,8 +3427,13 @@
   streetAddress: 神田淡路町2-2
   address: 東京都千代田区神田淡路町2-2
   telephone: 03-3255-2525
-  cached_at: '2026-12-19T08:16:12Z'
+  cached_at: '2026-12-19T15:00:17Z'
 - url: https://tabelog.com/tokyo/A1310/A131001/13237878/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 焼き鳥
+  - 別名：鳥光國 秋葉原アキバトリム店
   source_url: https://tabelog.com/tokyo/A1310/A131001/13237878/
   name: 鳥光國 秋葉原アキバトリム店
   title: 鳥光國 秋葉原アキバトリム店
@@ -3443,12 +3448,7 @@
   streetAddress: 神田佐久間町1-6-5 TX秋葉原阪急ビル 5F
   address: 東京都千代田区神田佐久間町1-6-5 TX秋葉原阪急ビル 5F
   telephone: 03-6381-1988
-  cached_at: '2026-12-16T13:21:02Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 焼き鳥
-  - 別名：鳥光國 秋葉原アキバトリム店
+  cached_at: '2026-12-19T15:00:17Z'
 - url: https://tabelog.com/tokyo/A1311/A131102/13003667/
   dateAdded: '2026-06-21'
   status: not_been
@@ -3462,14 +3462,20 @@
   tabelog_score: 3.6
   area: 浅草（つくばＥＸＰ）
   cuisine: すき焼き、鍋
-  price_range: "&nbsp;"
+  price_range: "￥6,000～￥7,999"
   addressRegion: 東京都
   addressLocality: 台東区
   streetAddress: 浅草2-17-10
   address: 東京都台東区浅草2-17-10
   telephone: 03-3841-6416
-  cached_at: '2026-12-19T08:16:13Z'
+  cached_at: '2026-12-19T15:00:18Z'
 - url: https://tabelog.com/tokyo/A1312/A131203/13140977/
+  dateAdded: '2026-06-21'
+  status: not_been
+  tags:
+  - 行きたい
+  - そらまち
+  - 別名：天空ラウンジ トップ オブ ツリー 東京スカイツリータウン・ソラマチ店
   source_url: https://tabelog.com/tokyo/A1312/A131203/13140977/
   name: 天空LOUNGE TOP of TREE 東京スカイツリータウン・ソラマチ店
   title: 天空LOUNGE TOP of TREE 東京スカイツリータウン・ソラマチ店
@@ -3484,14 +3490,12 @@
   streetAddress: 押上1-1-2         東京スカイツリータウン ソラマチ 31F
   address: 東京都墨田区押上1-1-2         東京スカイツリータウン ソラマチ 31F
   telephone: 03-5809-7377
-  cached_at: '2026-12-16T13:21:03Z'
-  dateAdded: '2026-06-21'
-  status: not_been
-  tags:
-  - 行きたい
-  - そらまち
-  - 別名：天空ラウンジ トップ オブ ツリー 東京スカイツリータウン・ソラマチ店
+  cached_at: '2026-12-19T15:00:18Z'
 - url: https://tabelog.com/tokyo/A1311/A131101/13021434/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 道の店
   source_url: https://tabelog.com/tokyo/A1311/A131101/13021434/
   name: 東天紅 上野店
   title: 東天紅 上野店
@@ -3506,12 +3510,13 @@
   streetAddress: 池之端1-4-1
   address: 東京都台東区池之端1-4-1
   telephone: 03-3828-5111
-  cached_at: '2026-12-16T13:21:03Z'
+  cached_at: '2026-12-19T15:00:19Z'
+- url: https://tabelog.com/tokyo/A1311/A131101/13213663/
   dateAdded: '2026-06-21'
   status: love
   tags:
   - 道の店
-- url: https://tabelog.com/tokyo/A1311/A131101/13213663/
+  - 別名：てんぷら 下村
   source_url: https://tabelog.com/tokyo/A1311/A131101/13213663/
   name: てんぷら 下村
   title: てんぷら 下村
@@ -3526,12 +3531,7 @@
   streetAddress: 三筋1-11-13
   address: 東京都台東区三筋1-11-13
   telephone: 03-5809-2866
-  cached_at: '2026-12-16T13:21:03Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 道の店
-  - 別名：てんぷら 下村
+  cached_at: '2026-12-19T15:00:19Z'
 - url: https://tabelog.com/tokyo/A1313/A131307/13227096/
   dateAdded: '2026-06-21'
   status: not_been
@@ -3550,8 +3550,13 @@
   streetAddress: 豊洲6-5-1 豊洲市場内6街区 水産仲卸売場棟 3F
   address: 東京都江東区豊洲6-5-1 豊洲市場内6街区 水産仲卸売場棟 3F
   telephone: 03-6633-0042
-  cached_at: '2026-12-19T08:16:13Z'
+  cached_at: '2026-12-19T15:00:20Z'
 - url: https://tabelog.com/tokyo/A1305/A130501/13003948/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - 道の店
+  - 居酒屋
   source_url: https://tabelog.com/tokyo/A1305/A130501/13003948/
   name: てしごとや
   title: てしごとや
@@ -3566,12 +3571,7 @@
   streetAddress: 西池袋1-33-3 岩田ビル　１Ｆ・２Ｆ
   address: 東京都豊島区西池袋1-33-3 岩田ビル　１Ｆ・２Ｆ
   telephone: 03-3985-7182
-  cached_at: '2026-12-16T13:21:04Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - 道の店
-  - 居酒屋
+  cached_at: '2026-12-19T15:00:20Z'
 - url: https://tabelog.com/tokyo/A1319/A131902/13030601/
   dateAdded: '2026-06-21'
   status: have_been
@@ -3593,8 +3593,13 @@
   streetAddress: 中野5-56-16 村酒場田園ビル １Ｆ
   address: 東京都中野区中野5-56-16 村酒場田園ビル １Ｆ
   telephone: 03-3387-1116
-  cached_at: '2026-12-19T08:16:14Z'
+  cached_at: '2026-12-19T15:00:21Z'
 - url: https://tabelog.com/tokyo/A1303/A130301/13013728/
+  dateAdded: '2026-07-05'
+  status: love
+  chain: true
+  tags:
+  - 道の店
   source_url: https://tabelog.com/tokyo/A1303/A130301/13013728/
   name: タパス＆タパス 渋谷宮益坂店
   title: タパス＆タパス 渋谷宮益坂店
@@ -3610,13 +3615,12 @@
   streetAddress: 渋谷1-13-9 たくぎんビル　Ｂ１Ｆ
   address: 東京都渋谷区渋谷1-13-9 たくぎんビル　Ｂ１Ｆ
   telephone: 03-3409-3445
-  cached_at: '2026-12-16T13:21:05Z'
-  dateAdded: '2026-07-05'
-  status: love
-  chain: true
-  tags:
-  - 道の店
+  cached_at: '2026-12-19T15:00:21Z'
 - url: https://tabelog.com/aichi/A2301/A230101/23079423/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - "(キシメンサリョウイシコン)"
   source_url: https://tabelog.com/aichi/A2301/A230101/23079423/
   name: 棊子麺茶寮 いしこん
   title: 棊子麺茶寮 いしこん
@@ -3631,12 +3635,12 @@
   streetAddress: 名駅4-7-1 ミッドランドスクエア B1F
   address: 愛知県名古屋市中村区名駅4-7-1 ミッドランドスクエア B1F
   telephone: 052-462-9242
-  cached_at: '2026-12-16T13:21:06Z'
+  cached_at: '2026-12-19T15:00:22Z'
+- url: https://tabelog.com/aichi/A2301/A230103/23000134/
   dateAdded: '2026-06-21'
   status: love
   tags:
-  - "(キシメンサリョウイシコン)"
-- url: https://tabelog.com/aichi/A2301/A230103/23000134/
+  - 別名：名古屋名物 みそかつ 矢場とん 矢場町本店
   source_url: https://tabelog.com/aichi/A2301/A230103/23000134/
   name: 名古屋名物 みそかつ 矢場とん 矢場町本店
   title: 名古屋名物 みそかつ 矢場とん 矢場町本店
@@ -3651,12 +3655,12 @@
   streetAddress: 大須3-6-18
   address: 愛知県名古屋市中区大須3-6-18
   telephone: 052-252-8810
-  cached_at: '2026-12-16T13:21:06Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 別名：名古屋名物 みそかつ 矢場とん 矢場町本店
+  cached_at: '2026-12-19T15:00:22Z'
 - url: https://tabelog.com/aichi/A2301/A230101/23045792/
+  dateAdded: '2026-06-21'
+  status: have_been
+  tags:
+  - "(たつむら)・ひつまぶし"
   source_url: https://tabelog.com/aichi/A2301/A230101/23045792/
   name: 竜むら
   title: 竜むら
@@ -3671,12 +3675,14 @@
   streetAddress: 名駅4-4-10 名古屋クロスコートタワー B1F
   address: 愛知県名古屋市中村区名駅4-4-10 名古屋クロスコートタワー B1F
   telephone: 052-551-1133
-  cached_at: '2026-12-16T13:21:07Z'
-  dateAdded: '2026-06-21'
-  status: have_been
-  tags:
-  - "(たつむら)・ひつまぶし"
+  cached_at: '2026-12-19T15:00:22Z'
 - url: https://tabelog.com/aichi/A2301/A230101/23076285/
+  dateAdded: '2026-06-21'
+  status: love
+  urls:
+  - https://www.tori-kai.com/shop/unimall.html
+  tags:
+  - "(とりかい)"
   source_url: https://tabelog.com/aichi/A2301/A230101/23076285/
   name: 鳥開総本家 名駅ユニモール店
   title: 鳥開総本家 名駅ユニモール店
@@ -3691,13 +3697,7 @@
   streetAddress: 名駅4-5-26
   address: 愛知県名古屋市中村区名駅4-5-26
   telephone: 052-433-3900
-  cached_at: '2026-12-16T13:21:07Z'
-  dateAdded: '2026-06-21'
-  status: love
-  urls:
-  - https://www.tori-kai.com/shop/unimall.html
-  tags:
-  - "(とりかい)"
+  cached_at: '2026-12-19T15:00:23Z'
 - url: https://tabelog.com/aichi/A2301/A230101/23081170/
   dateAdded: '2026-06-21'
   status: love
@@ -3716,7 +3716,7 @@
   streetAddress: 椿町15-27 名駅太閤通口ビル 2F
   address: 愛知県名古屋市中村区椿町15-27 名駅太閤通口ビル 2F
   telephone: 052-452-1650
-  cached_at: '2026-12-19T08:16:14Z'
+  cached_at: '2026-12-19T15:00:23Z'
 - url: https://tabelog.com/aichi/A2301/A230101/23058422/
   dateAdded: '2026-06-21'
   status: not_been
@@ -3737,8 +3737,12 @@
   streetAddress: 名駅1-1-4 JR名古屋駅
   address: 愛知県名古屋市中村区名駅1-1-4 JR名古屋駅
   telephone: 052-581-0330
-  cached_at: '2026-12-19T08:16:15Z'
+  cached_at: '2026-12-19T15:00:24Z'
 - url: https://tabelog.com/osaka/A2701/A270101/27121470/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - 別名：すし酒場 さしす ホワイティうめだ店
   source_url: https://tabelog.com/osaka/A2701/A270101/27121470/
   name: すし酒場 さしす ホワイティうめだ店
   title: すし酒場 さしす ホワイティうめだ店
@@ -3753,11 +3757,7 @@
   streetAddress: 角田町梅田地下街2-8 ノースモール2
   address: 大阪府大阪市北区角田町梅田地下街2-8 ノースモール2
   telephone: 06-6130-9780
-  cached_at: '2026-12-16T13:21:09Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 別名：すし酒場 さしす ホワイティうめだ店
+  cached_at: '2026-12-19T15:00:24Z'
 - url: https://tabelog.com/osaka/A2701/A270102/27000116/
   dateAdded: '2026-06-21'
   status: love
@@ -3776,7 +3776,7 @@
   addressLocality: 大阪市中央区
   streetAddress: 平野町1-6-11 平一ビル　１Ｆ
   address: 大阪府大阪市中央区平野町1-6-11 平一ビル　１Ｆ
-  cached_at: '2026-12-19T08:16:15Z'
+  cached_at: '2026-12-19T15:00:25Z'
 - url: https://tabelog.com/osaka/A2701/A270101/27001902/
   dateAdded: '2026-06-21'
   status: love
@@ -3793,8 +3793,10 @@
   streetAddress: 角田町2-5 ホワイティうめだノースモール
   address: 大阪府大阪市北区角田町2-5 ホワイティうめだノースモール
   telephone: 06-6311-6445
-  cached_at: '2026-12-19T08:16:15Z'
+  cached_at: '2026-12-19T15:00:25Z'
 - url: https://tabelog.com/osaka/A2701/A270101/27129935/
+  dateAdded: '2026-06-21'
+  status: love
   source_url: https://tabelog.com/osaka/A2701/A270101/27129935/
   name: 鮨酒場てっぺい
   title: 鮨酒場てっぺい
@@ -3809,9 +3811,7 @@
   streetAddress: 堂山町梅田地下街3-1 イーストモールNOMOKA
   address: 大阪府大阪市北区堂山町梅田地下街3-1 イーストモールNOMOKA
   telephone: 06-6314-0050
-  cached_at: '2026-12-16T13:21:10Z'
-  dateAdded: '2026-06-21'
-  status: love
+  cached_at: '2026-12-19T15:00:26Z'
 - url: https://tabelog.com/osaka/A2701/A270104/27112899/
   dateAdded: '2026-06-21'
   status: not_been
@@ -3831,8 +3831,12 @@
   streetAddress: 常盤町2-1-3 ハイネス常磐 1F
   address: 大阪府大阪市中央区常盤町2-1-3 ハイネス常磐 1F
   telephone: 06-4792-8262
-  cached_at: '2026-12-19T08:16:16Z'
+  cached_at: '2026-12-19T15:00:26Z'
 - url: https://tabelog.com/kyoto/A2601/A260201/26031295/
+  dateAdded: '2026-06-21'
+  status: love
+  urls:
+  - https://libertejapon.com/kyoto/
   source_url: https://tabelog.com/kyoto/A2601/A260201/26031295/
   name: リベルテ・パティスリー・ブーランジェリー 京都店
   title: リベルテ・パティスリー・ブーランジェリー 京都店
@@ -3847,12 +3851,12 @@
   streetAddress: 京都市中京区東洞院通六角下る御射山町273 プラウド京都東洞院 1F
   address: 京都府-京都市中京区東洞院通六角下る御射山町273 プラウド京都東洞院 1F
   telephone: 075-366-4361
-  cached_at: '2026-12-16T13:21:11Z'
+  cached_at: '2026-12-19T15:00:27Z'
+- url: https://tabelog.com/kyoto/A2601/A260201/26021180/
   dateAdded: '2026-06-21'
   status: love
-  urls:
-  - https://libertejapon.com/kyoto/
-- url: https://tabelog.com/kyoto/A2601/A260201/26021180/
+  tags:
+  - 別名：豆腐料理とおばんざい まるたけえびす豆八 京都 先斗町
   source_url: https://tabelog.com/kyoto/A2601/A260201/26021180/
   name: 豆腐料理とおばんざい まるたけえびす豆八 京都 先斗町
   title: 豆腐料理とおばんざい まるたけえびす豆八 京都 先斗町
@@ -3868,11 +3872,7 @@
   streetAddress: 四条通先斗町上ル西側22
   address: 京都府京都市中京区四条通先斗町上ル西側22
   telephone: 075-211-2469
-  cached_at: '2026-12-16T13:21:11Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - 別名：豆腐料理とおばんざい まるたけえびす豆八 京都 先斗町
+  cached_at: '2026-12-19T15:00:27Z'
 - url: https://tabelog.com/kyoto/A2601/A260101/26003760/
   dateAdded: '2026-06-21'
   status: love
@@ -3889,8 +3889,13 @@
   streetAddress: 烏丸通塩小路下る東塩小路町901 ジェイアール京都伊勢丹 11F
   address: 京都府京都市下京区烏丸通塩小路下る東塩小路町901 ジェイアール京都伊勢丹 11F
   telephone: 075-352-6233
-  cached_at: '2026-12-19T08:16:17Z'
+  cached_at: '2026-12-19T15:00:28Z'
 - url: https://tabelog.com/miyagi/A0401/A040101/4019641/
+  dateAdded: '2026-06-21'
+  status: love
+  tags:
+  - やばい美味しかった
+  - "（やばい美味しかった魚の居酒屋）"
   source_url: https://tabelog.com/miyagi/A0401/A040101/4019641/
   name: 牡鹿半島 朝市店
   title: 牡鹿半島 朝市店
@@ -3905,13 +3910,10 @@
   streetAddress: 中央4-3-1 東四市場1F-A号
   address: 宮城県仙台市青葉区中央4-3-1 東四市場1F-A号
   telephone: 022-797-4022
-  cached_at: '2026-12-16T13:21:12Z'
-  dateAdded: '2026-06-21'
-  status: love
-  tags:
-  - やばい美味しかった
-  - "（やばい美味しかった魚の居酒屋）"
+  cached_at: '2026-12-19T15:00:28Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13283586/
+  dateAdded: '2026-11-01'
+  status: love
   source_url: https://tabelog.com/tokyo/A1301/A130103/13283586/
   name: 奥新 鮨屋のうおきん
   title: 奥新 鮨屋のうおきん
@@ -3926,10 +3928,10 @@
   streetAddress: 新橋4-6-5
   address: 東京都港区新橋4-6-5
   telephone: 03-5408-9412
-  cached_at: '2026-12-16T13:21:13Z'
+  cached_at: '2026-12-19T15:00:28Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13287108/
   dateAdded: '2026-11-01'
   status: love
-- url: https://tabelog.com/tokyo/A1301/A130101/13287108/
   source_url: https://tabelog.com/tokyo/A1301/A130101/13287108/
   name: 俺のフレンチ・イタリアン 銀座歌舞伎座前
   title: 俺のフレンチ・イタリアン 銀座歌舞伎座前
@@ -3944,10 +3946,12 @@
   streetAddress: 銀座5-13-19 デュープレックス銀座タワー 5/13 2F
   address: 東京都中央区銀座5-13-19 デュープレックス銀座タワー 5/13 2F
   telephone: 03-6264-2602
-  cached_at: '2026-12-16T13:21:13Z'
-  dateAdded: '2026-11-01'
-  status: love
+  cached_at: '2026-12-19T15:00:29Z'
 - url: https://tabelog.com/tokyo/A1301/A130101/13243545/
+  dateAdded: '2026-11-01'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1301/A130101/13243545/
   name: 銀だこハイボール横丁 東銀座店
   title: 銀だこハイボール横丁 東銀座店
@@ -3962,12 +3966,14 @@
   streetAddress: 銀座5-13-19 3F
   address: 東京都中央区銀座5-13-19 3F
   telephone: 03-6260-6130
-  cached_at: '2026-12-16T13:21:14Z'
+  cached_at: '2026-12-19T15:00:30Z'
+- url: https://tabelog.com/tokyo/A1301/A130103/13305225/
   dateAdded: '2026-11-01'
   status: not_been
+  urls:
+  - https://res-reserve.com/ja/restaurants/komyuniti-yotel-ginza
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1301/A130103/13305225/
   source_url: https://tabelog.com/tokyo/A1301/A130103/13305225/
   name: KOMYUNITI YOTEL東京銀座
   title: KOMYUNITI YOTEL東京銀座
@@ -3982,14 +3988,12 @@
   streetAddress: 新橋1-7-7 YOTEL東京銀座 1F
   address: 東京都港区新橋1-7-7 YOTEL東京銀座 1F
   telephone: 03-6274-6301
-  cached_at: '2026-12-16T13:21:14Z'
+  cached_at: '2026-12-19T15:00:30Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13173949/
   dateAdded: '2026-11-01'
   status: not_been
-  urls:
-  - https://res-reserve.com/ja/restaurants/komyuniti-yotel-ginza
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1301/A130101/13173949/
   source_url: https://tabelog.com/tokyo/A1301/A130101/13173949/
   name: 俺のイタリアン 銀座
   title: 俺のイタリアン 銀座
@@ -4004,12 +4008,12 @@
   streetAddress: 銀座1-8-19 ONE GINZA B1F
   address: 東京都中央区銀座1-8-19 ONE GINZA B1F
   telephone: 03-5579-9915
-  cached_at: '2026-12-16T13:21:15Z'
+  cached_at: '2026-12-19T15:00:31Z'
+- url: https://tabelog.com/tokyo/A1310/A131003/13298800/
   dateAdded: '2026-11-01'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1310/A131003/13298800/
   source_url: https://tabelog.com/tokyo/A1310/A131003/13298800/
   name: 欲張りバル CANTINA 水道橋西口店
   title: 欲張りバル CANTINA 水道橋西口店
@@ -4024,12 +4028,12 @@
   streetAddress: 神田三崎町3-6-1
   address: 東京都千代田区神田三崎町3-6-1
   telephone: 03-6261-1910
-  cached_at: '2026-12-16T13:21:15Z'
+  cached_at: '2026-12-19T15:00:31Z'
+- url: https://tabelog.com/tokyo/A1310/A131003/13157895/
   dateAdded: '2026-11-01'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1310/A131003/13157895/
   source_url: https://tabelog.com/tokyo/A1310/A131003/13157895/
   name: BETTOLA SANBAL
   title: BETTOLA SANBAL
@@ -4044,12 +4048,12 @@
   streetAddress: 神田神保町1-105 神保町三井ビル 1F
   address: 東京都千代田区神田神保町1-105 神保町三井ビル 1F
   telephone: 03-5280-7338
-  cached_at: '2026-12-16T13:21:16Z'
+  cached_at: '2026-12-19T15:00:32Z'
+- url: https://tabelog.com/tokyo/A1310/A131003/13216336/
   dateAdded: '2026-11-01'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1310/A131003/13216336/
   source_url: https://tabelog.com/tokyo/A1310/A131003/13216336/
   name: 神保町イタリアン クオーレドーロ
   title: 神保町イタリアン クオーレドーロ
@@ -4064,11 +4068,7 @@
   streetAddress: 神田神保町1-14-16 2F
   address: 東京都千代田区神田神保町1-14-16 2F
   telephone: 03-3518-2307
-  cached_at: '2026-12-16T13:21:16Z'
-  dateAdded: '2026-11-01'
-  status: not_been
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T15:00:32Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13231135/
   dateAdded: '2026-11-01'
   status: not_been
@@ -4087,8 +4087,12 @@
   streetAddress: 神田神保町2-2-32
   address: 東京都千代田区神田神保町2-2-32
   telephone: 03-6380-9390
-  cached_at: '2026-12-19T08:16:17Z'
+  cached_at: '2026-12-19T15:00:33Z'
 - url: https://tabelog.com/tokyo/A1310/A131003/13312850/
+  dateAdded: '2026-11-01'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1310/A131003/13312850/
   name: Kiro;
   title: Kiro;
@@ -4103,12 +4107,10 @@
   streetAddress: 神田神保町1-37-1 REDO神保町 1F
   address: 東京都千代田区神田神保町1-37-1 REDO神保町 1F
   telephone: '080-8888-8030'
-  cached_at: '2026-12-16T13:21:17Z'
-  dateAdded: '2026-11-01'
-  status: not_been
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T15:00:33Z'
 - url: https://tabelog.com/yamagata/A0603/A060301/6004348/
+  dateAdded: '2026-11-01'
+  status: love
   source_url: https://tabelog.com/yamagata/A0603/A060301/6004348/
   name: 平田牧場 庄内空港店
   title: 平田牧場 庄内空港店
@@ -4123,10 +4125,12 @@
   streetAddress: 浜中字村東30-3 庄内空港3階フロア
   address: 山形県酒田市浜中字村東30-3 庄内空港3階フロア
   telephone: 0234-91-1529
-  cached_at: '2026-12-16T13:21:18Z'
+  cached_at: '2026-12-19T15:00:34Z'
+- url: https://tabelog.com/tokyo/A1310/A131003/13204470/
   dateAdded: '2026-11-01'
   status: love
-- url: https://tabelog.com/tokyo/A1310/A131003/13204470/
+  tags:
+  - 油ぽかった
   source_url: https://tabelog.com/tokyo/A1310/A131003/13204470/
   name: 炭火ビストロ ゴーバル 神保町店
   title: 炭火ビストロ ゴーバル 神保町店
@@ -4141,11 +4145,7 @@
   streetAddress: 神田神保町1-5-11
   address: 東京都千代田区神田神保町1-5-11
   telephone: 03-5577-6860
-  cached_at: '2026-12-16T13:21:18Z'
-  dateAdded: '2026-11-01'
-  status: love
-  tags:
-  - 油ぽかった
+  cached_at: '2026-12-19T15:00:34Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13286321/
   dateAdded: '2026-11-01'
   status: not_been
@@ -4165,7 +4165,7 @@
   streetAddress: "丸の内1-9-1 東京駅 八重洲口 \Lグランルーフ 2Ｆ グランスタ八重洲"
   address: "東京都千代田区丸の内1-9-1 東京駅 八重洲口 \Lグランルーフ 2Ｆ グランスタ八重洲"
   telephone: 03-6627-2100
-  cached_at: '2026-12-19T08:16:17Z'
+  cached_at: '2026-12-19T15:00:35Z'
 - url: https://tabelog.com/tokyo/A1308/A130803/13148552/
   dateAdded: '2026-11-01'
   status: not_been
@@ -4184,8 +4184,12 @@
   streetAddress: 隼町1-1
   address: 東京都千代田区隼町1-1
   telephone: 03-3288-0111
-  cached_at: '2026-12-19T08:16:18Z'
+  cached_at: '2026-12-19T15:00:35Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13285388/
+  dateAdded: '2026-11-28'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1301/A130103/13285388/
   name: 魚豪商 コダマ 新橋本店
   title: 魚豪商 コダマ 新橋本店
@@ -4200,12 +4204,12 @@
   streetAddress: 新橋4-19-10 タカソビル 1F A
   address: 東京都港区新橋4-19-10 タカソビル 1F A
   telephone: 03-5860-1622
-  cached_at: '2026-12-16T13:21:20Z'
+  cached_at: '2026-12-19T15:00:36Z'
+- url: https://tabelog.com/tokyo/A1301/A130103/13170716/
   dateAdded: '2026-11-28'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1301/A130103/13170716/
   source_url: https://tabelog.com/tokyo/A1301/A130103/13170716/
   name: 銀座 串かつ凡
   title: 銀座 串かつ凡
@@ -4220,12 +4224,12 @@
   streetAddress: 銀座8-2-8 銀座高本ビル 3F
   address: 東京都中央区銀座8-2-8 銀座高本ビル 3F
   telephone: 03-6274-6649
-  cached_at: '2026-12-16T13:21:20Z'
+  cached_at: '2026-12-19T15:00:36Z'
+- url: https://tabelog.com/tokyo/A1302/A130201/13275096/
   dateAdded: '2026-11-28'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1302/A130201/13275096/
   source_url: https://tabelog.com/tokyo/A1302/A130201/13275096/
   name: SHUTTERS 東京駅八重洲北
   title: SHUTTERS 東京駅八重洲北
@@ -4240,11 +4244,7 @@
   streetAddress: 丸の内1-9-1 JR東京駅 グランスタ八重北 1F 八重北食堂
   address: 東京都千代田区丸の内1-9-1 JR東京駅 グランスタ八重北 1F 八重北食堂
   telephone: 03-6810-0355
-  cached_at: '2026-12-16T13:21:21Z'
-  dateAdded: '2026-11-28'
-  status: not_been
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T15:00:37Z'
 - url: https://tabelog.com/tokyo/A1302/A130201/13275247/
   dateAdded: '2026-11-28'
   status: have_been
@@ -4261,8 +4261,10 @@
   streetAddress: 丸の内2-4-1 丸の内ビルディング 1F
   address: 東京都千代田区丸の内2-4-1 丸の内ビルディング 1F
   telephone: 03-6833-3810
-  cached_at: '2026-12-19T08:16:18Z'
+  cached_at: '2026-12-19T15:00:37Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13237203/
+  dateAdded: '2026-12-16'
+  status: love
   source_url: https://tabelog.com/tokyo/A1310/A131002/13237203/
   name: フレンチビストロ Tchin-Tchin GORO 神田駅前店
   title: フレンチビストロ Tchin-Tchin GORO 神田駅前店
@@ -4277,10 +4279,12 @@
   streetAddress: 鍛冶町2-13-8 ルークス神田A
   address: 東京都千代田区鍛冶町2-13-8 ルークス神田A
   telephone: 03-6206-0563
-  cached_at: '2026-12-16T13:21:22Z'
-  dateAdded: '2026-12-16'
-  status: love
+  cached_at: '2026-12-19T15:00:37Z'
 - url: https://tabelog.com/tokyo/A1310/A131002/13144418/
+  dateAdded: '2026-12-16'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1310/A131002/13144418/
   name: ブラッスリー セント・ベルナルデュス 神田
   title: ブラッスリー セント・ベルナルデュス 神田
@@ -4295,12 +4299,12 @@
   streetAddress: 内神田3-6-2 アーバンネット神田ビル 1F
   address: 東京都千代田区内神田3-6-2 アーバンネット神田ビル 1F
   telephone: 03-6206-8269
-  cached_at: '2026-12-16T13:21:22Z'
+  cached_at: '2026-12-19T15:00:38Z'
+- url: https://tabelog.com/tokyo/A1310/A131002/13195301/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1310/A131002/13195301/
   source_url: https://tabelog.com/tokyo/A1310/A131002/13195301/
   name: 神田バンバール da Cicciolino
   title: 神田バンバール da Cicciolino
@@ -4315,12 +4319,12 @@
   streetAddress: 内神田3-17-5 UKビル1F
   address: 東京都千代田区内神田3-17-5 UKビル1F
   telephone: 03-3251-2822
-  cached_at: '2026-12-16T13:21:23Z'
+  cached_at: '2026-12-19T15:00:39Z'
+- url: https://tabelog.com/tokyo/A1310/A131002/13309723/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1310/A131002/13309723/
   source_url: https://tabelog.com/tokyo/A1310/A131002/13309723/
   name: 炉端焼きHOTARU
   title: 炉端焼きHOTARU
@@ -4335,12 +4339,13 @@
   streetAddress: 鍛冶町2-13-9 第一鍛冶町高架下1F A区画
   address: 東京都千代田区鍛冶町2-13-9 第一鍛冶町高架下1F A区画
   telephone: 03-5207-2408
-  cached_at: '2026-12-16T13:21:23Z'
+  cached_at: '2026-12-19T15:00:39Z'
+- url: https://tabelog.com/tokyo/A1301/A130101/13225313/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1301/A130101/13225313/
+  - 美味しそう
   source_url: https://tabelog.com/tokyo/A1301/A130101/13225313/
   name: 青山シャンウェイ 銀座店
   title: 青山シャンウェイ 銀座店
@@ -4355,13 +4360,12 @@
   streetAddress: 銀座7-12-5 銀星ビル 1F
   address: 東京都中央区銀座7-12-5 銀星ビル 1F
   telephone: 03-6260-6996
-  cached_at: '2026-12-16T13:21:24Z'
+  cached_at: '2026-12-19T15:00:39Z'
+- url: https://tabelog.com/hokkaido/A0101/A010101/1055235/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-  - 美味しそう
-- url: https://tabelog.com/hokkaido/A0101/A010101/1055235/
   source_url: https://tabelog.com/hokkaido/A0101/A010101/1055235/
   name: 寿司と炉端焼 四季花まる 北口店
   title: 寿司と炉端焼 四季花まる 北口店
@@ -4376,12 +4380,12 @@
   streetAddress: 北七条西1-2-6 NCO札幌 B1F
   address: 北海道札幌市北区北七条西1-2-6 NCO札幌 B1F
   telephone: 011-726-0870
-  cached_at: '2026-12-16T13:21:24Z'
+  cached_at: '2026-12-19T15:00:40Z'
+- url: https://tabelog.com/tokyo/A1304/A130401/13212516/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1304/A130401/13212516/
   source_url: https://tabelog.com/tokyo/A1304/A130401/13212516/
   name: ROBATA幸 2nd
   title: ROBATA幸 2nd
@@ -4396,12 +4400,12 @@
   streetAddress: 西新宿7-15-17 東光ビル 3F
   address: 東京都新宿区西新宿7-15-17 東光ビル 3F
   telephone: 03-5937-3108
-  cached_at: '2026-12-16T13:21:25Z'
+  cached_at: '2026-12-19T15:00:40Z'
+- url: https://tabelog.com/tokyo/A1304/A130401/13305714/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1304/A130401/13305714/
   source_url: https://tabelog.com/tokyo/A1304/A130401/13305714/
   name: ビストロ リタ 新宿店
   title: ビストロ リタ 新宿店
@@ -4409,19 +4413,19 @@
   tabelog_score: 3.46
   area: 新宿西口
   cuisine: イタリアン、ダイニングバー
-  description: "｟Xmasコース受付中｠【新宿駅徒歩3分】大人が集まるワンランク上のイタリアンバル 【個室あり / クーポンあり / ネット予約可】"
+  description: "《土日祝12時〜営業中》【新宿駅徒歩3分】大人が集まるワンランク上のイタリアンバル 【個室あり / クーポンあり / ネット予約可】"
   price_range: "￥4,000～￥4,999"
   addressRegion: 東京都
   addressLocality: 新宿区
   streetAddress: 西新宿7-15-17 東光ビル B1F
   address: 東京都新宿区西新宿7-15-17 東光ビル B1F
   telephone: 03-5358-9570
-  cached_at: '2026-12-16T13:21:25Z'
+  cached_at: '2026-12-19T15:00:41Z'
+- url: https://tabelog.com/tokyo/A1304/A130401/13122366/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1304/A130401/13122366/
   source_url: https://tabelog.com/tokyo/A1304/A130401/13122366/
   name: CONA 新宿三丁目店
   title: CONA 新宿三丁目店
@@ -4436,12 +4440,12 @@
   streetAddress: 新宿3-11-12 永谷テイクエイト １Ｆ
   address: 東京都新宿区新宿3-11-12 永谷テイクエイト １Ｆ
   telephone: 03-3354-8823
-  cached_at: '2026-12-16T13:21:26Z'
+  cached_at: '2026-12-19T15:00:41Z'
+- url: https://tabelog.com/tokyo/A1303/A130301/13009706/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1303/A130301/13009706/
   source_url: https://tabelog.com/tokyo/A1303/A130301/13009706/
   name: 小割烹おはし  渋谷
   title: 小割烹おはし  渋谷
@@ -4456,12 +4460,12 @@
   streetAddress: 渋谷1-12-1 カレイド渋谷宮益坂　１Ｆ
   address: 東京都渋谷区渋谷1-12-1 カレイド渋谷宮益坂　１Ｆ
   telephone: 03-5766-1955
-  cached_at: '2026-12-16T13:21:26Z'
+  cached_at: '2026-12-19T15:00:42Z'
+- url: https://tabelog.com/tokyo/A1302/A130202/13117739/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1302/A130202/13117739/
   source_url: https://tabelog.com/tokyo/A1302/A130202/13117739/
   name: Che Voglia!  三越前コレド室町1
   title: Che Voglia!  三越前コレド室町1
@@ -4476,12 +4480,12 @@
   streetAddress: 日本橋室町2-2-1 コレド室町 2F
   address: 東京都中央区日本橋室町2-2-1 コレド室町 2F
   telephone: 03-6225-2200
-  cached_at: '2026-12-16T13:21:27Z'
+  cached_at: '2026-12-19T15:00:42Z'
+- url: https://tabelog.com/tokyo/A1310/A131002/13315793/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1310/A131002/13315793/
   source_url: https://tabelog.com/tokyo/A1310/A131002/13315793/
   name: イタリアン酒場56 神田駅前店
   title: イタリアン酒場56 神田駅前店
@@ -4496,12 +4500,12 @@
   streetAddress: 内神田3-13-9 YK神田ビル 1F・2F
   address: 東京都千代田区内神田3-13-9 YK神田ビル 1F・2F
   telephone: 03-6260-8662
-  cached_at: '2026-12-16T13:21:27Z'
+  cached_at: '2026-12-19T15:00:43Z'
+- url: https://tabelog.com/tokyo/A1310/A131002/13179696/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1310/A131002/13179696/
   source_url: https://tabelog.com/tokyo/A1310/A131002/13179696/
   name: トラットリア・リトルマルコ
   title: トラットリア・リトルマルコ
@@ -4516,12 +4520,12 @@
   streetAddress: 神田淡路町1-4-1 友泉淡路町ビル１Ｆ
   address: 東京都千代田区神田淡路町1-4-1 友泉淡路町ビル１Ｆ
   telephone: 03-3525-4768
-  cached_at: '2026-12-16T13:21:28Z'
+  cached_at: '2026-12-19T15:00:43Z'
+- url: https://tabelog.com/tokyo/A1302/A130203/13314657/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1302/A130203/13314657/
   source_url: https://tabelog.com/tokyo/A1302/A130203/13314657/
   name: Talk Shop
   title: Talk Shop
@@ -4536,12 +4540,12 @@
   streetAddress: 日本橋兜町12-1 キャプション by Hyatt 兜町 東京 1F
   address: 東京都中央区日本橋兜町12-1 キャプション by Hyatt 兜町 東京 1F
   telephone: 03-4588-1234
-  cached_at: '2026-12-16T13:21:29Z'
+  cached_at: '2026-12-19T15:00:44Z'
+- url: https://tabelog.com/tokyo/A1307/A130702/13309313/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1307/A130702/13309313/
   source_url: https://tabelog.com/tokyo/A1307/A130702/13309313/
   name: Atrevío
   title: Atrevío
@@ -4556,11 +4560,7 @@
   streetAddress: 元麻布3-10-1 ルミークスイート麻布十番 1F
   address: 東京都港区元麻布3-10-1 ルミークスイート麻布十番 1F
   telephone: 03-6434-9585
-  cached_at: '2026-12-16T13:21:29Z'
-  dateAdded: '2026-12-16'
-  status: not_been
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T15:00:44Z'
 - url: https://tabelog.com/fukuoka/A4001/A400103/40064233/
   dateAdded: '2026-12-16'
   status: not_been
@@ -4579,8 +4579,12 @@
   streetAddress: 今泉1-17-14 IMAIZUMI二十四節季ビル 2F
   address: 福岡県福岡市中央区今泉1-17-14 IMAIZUMI二十四節季ビル 2F
   telephone: '092-406-4729'
-  cached_at: '2026-12-19T08:16:19Z'
+  cached_at: '2026-12-19T15:00:44Z'
 - url: https://tabelog.com/tokyo/A1308/A130802/13002181/
+  dateAdded: '2026-12-16'
+  status: not_been
+  tags:
+  - 行きたい
   source_url: https://tabelog.com/tokyo/A1308/A130802/13002181/
   name: 中国料理「花梨」
   title: 中国料理「花梨」
@@ -4595,12 +4599,12 @@
   streetAddress: 赤坂1-12-33 ANAインターコンチネンタルホテル東京 3F
   address: 東京都港区赤坂1-12-33 ANAインターコンチネンタルホテル東京 3F
   telephone: 03-3505-1185
-  cached_at: '2026-12-16T13:21:30Z'
+  cached_at: '2026-12-19T15:00:45Z'
+- url: https://tabelog.com/tokyo/A1304/A130403/13193560/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1304/A130403/13193560/
   source_url: https://tabelog.com/tokyo/A1304/A130403/13193560/
   name: SUSHI TOKYO TEN、 新宿店
   title: SUSHI TOKYO TEN、 新宿店
@@ -4615,12 +4619,12 @@
   streetAddress: 千駄ヶ谷5-24-55 NEWoMan 新宿 2F フードホール
   address: 東京都渋谷区千駄ヶ谷5-24-55 NEWoMan 新宿 2F フードホール
   telephone: 03-6274-8540
-  cached_at: '2026-12-16T13:21:30Z'
+  cached_at: '2026-12-19T15:00:45Z'
+- url: https://tabelog.com/tokyo/A1307/A130701/13043229/
   dateAdded: '2026-12-16'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1307/A130701/13043229/
   source_url: https://tabelog.com/tokyo/A1307/A130701/13043229/
   name: すし天
   title: すし天
@@ -4636,12 +4640,12 @@
   streetAddress: 西麻布4-4-16 NISHIAZABU4416ビル 2Ｆ
   address: 東京都港区西麻布4-4-16 NISHIAZABU4416ビル 2Ｆ
   telephone: 03-3797-6776
-  cached_at: '2026-12-16T13:21:31Z'
-  dateAdded: '2026-12-16'
+  cached_at: '2026-12-19T15:00:46Z'
+- url: https://tabelog.com/tokyo/A1301/A130103/13147783/
+  dateAdded: '2026-12-18'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1301/A130103/13147783/
   source_url: https://tabelog.com/tokyo/A1301/A130103/13147783/
   name: ピッツェリア テルツォ オケイ
   title: ピッツェリア テルツォ オケイ
@@ -4656,12 +4660,12 @@
   streetAddress: 新橋1-15-10 長井ビル 1F
   address: 東京都港区新橋1-15-10 長井ビル 1F
   telephone: 03-6205-4057
-  cached_at: '2026-12-18T08:25:10Z'
+  cached_at: '2026-12-19T15:00:46Z'
+- url: https://tabelog.com/tokyo/A1301/A130103/13201289/
   dateAdded: '2026-12-18'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1301/A130103/13201289/
   source_url: https://tabelog.com/tokyo/A1301/A130103/13201289/
   name: ラッツ デ ワイン フレッサイン新橋店
   title: ラッツ デ ワイン フレッサイン新橋店
@@ -4676,12 +4680,12 @@
   streetAddress: 新橋1-15-4 相鉄フレッサイン新橋 日比谷口別館 1F
   address: 東京都港区新橋1-15-4 相鉄フレッサイン新橋 日比谷口別館 1F
   telephone: 03-6457-9477
-  cached_at: '2026-12-18T08:25:11Z'
+  cached_at: '2026-12-19T15:00:47Z'
+- url: https://tabelog.com/tokyo/A1301/A130103/13122451/
   dateAdded: '2026-12-18'
   status: not_been
   tags:
   - 行きたい
-- url: https://tabelog.com/tokyo/A1301/A130103/13122451/
   source_url: https://tabelog.com/tokyo/A1301/A130103/13122451/
   name: エッセンシャルクッキング
   title: エッセンシャルクッキング
@@ -4696,11 +4700,7 @@
   streetAddress: 新橋3-11-5 新橋協同ビル 1F
   address: 東京都港区新橋3-11-5 新橋協同ビル 1F
   telephone: 03-5408-3257
-  cached_at: '2026-12-18T08:25:11Z'
-  dateAdded: '2026-12-18'
-  status: not_been
-  tags:
-  - 行きたい
+  cached_at: '2026-12-19T15:00:47Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13238318/
   dateAdded: '2026-12-19'
   status: not_been
@@ -4722,7 +4722,7 @@
   streetAddress: 新橋1-1-13 THE BLOSSOM HIBIYA 18F
   address: 東京都港区新橋1-1-13 THE BLOSSOM HIBIYA 18F
   telephone: 03-3519-8116
-  cached_at: '2026-12-19T08:16:20Z'
+  cached_at: '2026-12-19T15:00:48Z'
 - url: https://tabelog.com/tokyo/A1301/A130103/13292558/
   dateAdded: '2026-12-19'
   status: not_been
@@ -4745,5 +4745,45 @@
   streetAddress: 内幸町1-5-2 メルキュール東京日比谷 B1F
   address: 東京都千代田区内幸町1-5-2 メルキュール東京日比谷 B1F
   telephone: 03-3528-8392
-  cached_at: '2026-12-19T08:16:20Z'
+  cached_at: '2026-12-19T15:00:48Z'
+- url: https://tabelog.com/tokyo/A1310/A131003/13158592/
+  dateAdded: '2026-12-19'
+  status: not_been
+  tags:
+  - 行きたい
+  source_url: https://tabelog.com/tokyo/A1310/A131003/13158592/
+  name: 冨田書店
+  title: 冨田書店
+  image: https://tblg.k-img.com/restaurant/images/Rvw/184058/640x640_rect_96a82952e3f160ab08df17fac7bb74dc.jpg
+  tabelog_score: 3.49
+  area: 水道橋
+  cuisine: ビストロ、イタリアン、居酒屋
+  description: 炭火焼とワインの古民家レストラン 。臨場感溢れるカウンター！2階広々空間！ 【個室あり / 禁煙 / ネット予約可】
+  price_range: "￥4,000～￥4,999"
+  addressRegion: 東京都
+  addressLocality: 千代田区
+  streetAddress: 神田三崎町2-21-9 1F・2F
+  address: 東京都千代田区神田三崎町2-21-9 1F・2F
+  telephone: 03-6272-9758
+  cached_at: '2026-12-19T15:00:49Z'
+- url: https://tabelog.com/tokyo/A1310/A131003/13266325/
+  dateAdded: '2026-12-19'
+  status: not_been
+  tags:
+  - 行きたい
+  source_url: https://tabelog.com/tokyo/A1310/A131003/13266325/
+  name: 欲張りバル CANTINA
+  title: 欲張りバル CANTINA
+  image: https://tblg.k-img.com/restaurant/images/Rvw/179018/640x640_rect_d0332475ce2db35c23d3c6c4cb3ca727.jpg
+  tabelog_score: 3.4
+  area: 水道橋
+  cuisine: イタリアン、バル、居酒屋
+  description: "【三崎町のど真ん中！】三浦野菜と美味しいワインのお店！ 【分煙 / ネット予約可】"
+  price_range: "￥4,000～￥4,999"
+  addressRegion: 東京都
+  addressLocality: 千代田区
+  streetAddress: 神田三崎町2-17-2 日宝水道橋ビル 1F
+  address: 東京都千代田区神田三崎町2-17-2 日宝水道橋ビル 1F
+  telephone: 03-6380-8330
+  cached_at: '2026-12-19T15:00:49Z'
 

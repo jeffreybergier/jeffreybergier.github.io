@@ -1400,6 +1400,16 @@
   - https://www.mercure-tokyo-hibiya.com/ja/restaurant-cafe-bar/la-scene/
   tags:
   - 行きたい
+- url: https://tabelog.com/tokyo/A1310/A131003/13158592/
+  dateAdded: "2026-12-19"
+  status: not_been
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1310/A131003/13266325/
+  dateAdded: "2026-12-19"
+  status: not_been
+  tags:
+  - 行きたい
 
 # Not found / needs a manually chosen Tabelog restaurant URL.
 #

@@ -1386,6 +1386,20 @@
   status: not_been
   tags:
   - 行きたい
+- url: https://tabelog.com/tokyo/A1301/A130103/13238318/
+  dateAdded: "2026-12-19"
+  status: not_been
+  urls:
+  - https://www.jrk-hotels.co.jp/Hibiya/restaurant/#Bar
+  tags:
+  - 行きたい
+- url: https://tabelog.com/tokyo/A1301/A130103/13292558/
+  dateAdded: "2026-12-19"
+  status: not_been
+  urls:
+  - https://www.mercure-tokyo-hibiya.com/ja/restaurant-cafe-bar/la-scene/
+  tags:
+  - 行きたい
 
 # Not found / needs a manually chosen Tabelog restaurant URL.
 #

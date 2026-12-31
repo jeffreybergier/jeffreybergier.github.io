@@ -10,6 +10,7 @@ const assets = path.join(__dirname, '../source/assets');
 const initSqlJs = require('../source/assets/js/sql-wasm.js');
 const Meals = require('./planner_days.js');
 const { mergeLegacyNotes } = require('../source/assets/js/planner-notes.js');
+const { calendarWindow } = require('../source/assets/js/planner-view.js');
 const { parsePlan, operateMeal, monday, loadPlan } = require('./planner_meal_store.js');
 const { upgradeCalendar } = require('./planner_version.js');
 const { parseCommand } = require('./planner.js');
@@ -116,8 +117,8 @@ function previewOptions(args) {
   if (!['--calendar-stdin', '--from-planner'].includes(mode)) throw new Error('Use planner-update preview for a private calendar copy.');
   let exportArgs;
   if (mode === '--from-planner') {
-    const today = japanToday();
-    const dates = rest.length && !rest[0].startsWith('--') ? rest.splice(0, 2) : [Meals.shift(today, -6), Meals.shift(today, 14)];
+    const { first, last } = calendarWindow(japanToday());
+    const dates = rest.length && !rest[0].startsWith('--') ? rest.splice(0, 2) : [first, last];
     exportArgs = ['preview-calendar', ...dates];
     parseCommand(exportArgs); // check before starting the credential service
   }

@@ -327,7 +327,6 @@ test('today lunch and the weekend work note appear in both saved-slot views', (t
   // 2026-12-12T14:00:00Z is 11:00 p.m. JST on Dec 12; 15:00Z would already be Dec 13 in Japan.
   view().renderPlanner(output, { events, todos: [] }, new Date('2026-12-12T14:00:00Z'), document);
   const days = flatten(output).filter(n => n.tag === 'tbody');
-  assert.equal(days.length, 21);
   const today = days[6];
   const audit = today.children[0].children;
   const eventRows = today.children.filter(row => row.className === 'planner-event-row');
@@ -354,19 +353,18 @@ test('daily plan covers today when its date has no saved plans', () => {
   const output = document.createElement('div');
   view().renderPlanner(output, { events: [], todos: [] }, new Date('2026-12-12T14:00:00Z'), document);
   const days = flatten(output).filter(n => n.tag === 'tbody');
-  assert.equal(days.length, 21);
   assert.match(days[6].children[0].children[0].textContent, /^今日 · /);
   assert.equal(days[6].children[0].children[2].textContent, '未定');
 });
 
-test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot states', () => {
+test('daily plan shows 6 muted days, Japan Today, and 21 days ahead with 3 slot states', () => {
   const output = document.createElement('div');
   const events = [
     { date: '2026-12-26', kind: 'dinner', title: 'First visible dinner', confirmed: 0 },
     { date: '2027-01-01', kind: 'work_departure', title: '08:10', confirmed: 1 },
     { date: '2027-01-01', kind: 'dinner', title: '<b>Coop kit</b>', confirmed: 0 },
-    { date: '2027-01-15', kind: 'lunch', title: 'Provided by work', confirmed: 1 },
-    { date: '2027-01-16', kind: 'dinner', title: 'Outside window', confirmed: 1 },
+    { date: '2027-01-22', kind: 'lunch', title: 'Provided by work', confirmed: 1 },
+    { date: '2027-01-23', kind: 'dinner', title: 'Outside window', confirmed: 1 },
   ];
   view().renderPlanner(output, { events, todos: [] },
     new Date('2026-12-31T15:00:00Z'), document);
@@ -374,17 +372,17 @@ test('daily plan shows 6 muted days, Japan Today, and 14 days ahead with 3 slot 
   const header = flatten(daily).find(n => n.tag === 'thead').children[0];
   assert.deepEqual(header.children.map(n => n.textContent), ['日付', '出勤', '昼食', '献立', '夕食']);
   const days = flatten(daily).filter(n => n.tag === 'tbody').map(n => n.children[0]);
-  assert.equal(days.length, 21);
+  assert.equal(days.length, 28);
   assert.equal(days.filter(n => n.className === 'planner-day-past').length, 6);
   assert.equal(days[5].className, 'planner-day-past');
   assert.equal(days[6].className, 'planner-day-today');
   assert.match(days[6].children[0].textContent, /^今日 · /);
-  assert.deepEqual(days.map(n => n.children.length), Array(21).fill(5));
+  assert.deepEqual(days.map(n => n.children.length), Array(28).fill(5));
   assert.deepEqual(days[0].children[4].children[0].children.map(n => n.textContent), ['First visible dinner', '未確定']);
   assert.equal(days[0].children[4].children[0].className, 'planner-slot-item');
   assert.ok(flatten(days[5]).some(n => n.textContent === '未定'));
   assert.equal(flatten(days[5]).some(n => n.className === 'planner-slot-warning'), false);
-  assert.ok(flatten(days[20].children[2]).some(node => node.textContent === 'Provided by work'));
+  assert.ok(flatten(days.at(-1).children[2]).some(node => node.textContent === 'Provided by work'));
   const [, work, lunch, planning, dinner] = days[6].children;
   assert.ok(flatten(work).some(node => node.textContent === '08:10'));
   assert.equal(work.className, '');
@@ -442,9 +440,9 @@ test('Show later dates appends scheduled dates within the same calendar', () => 
   const days = () => flatten(calendar).filter(n => n.tag === 'tbody');
   const button = flatten(calendar).find(n => n.tag === 'button');
   assert.equal(button.textContent, '以降の日付を表示');
-  assert.equal(days().length, 21);
+  assert.equal(days().length, 28);
   button.onclick();
-  assert.equal(days().length, 24);
+  assert.equal(days().length, 31);
   const [later, farther, mealOnly] = days().slice(-3);
   assert.ok(flatten(later).some(n => n.textContent === 'Cafeteria'));
   assert.ok(flatten(later).some(n => n.textContent === 'Later event'));

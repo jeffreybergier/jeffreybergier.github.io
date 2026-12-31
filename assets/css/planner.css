@@ -29,6 +29,8 @@
 .planner-days tbody:nth-of-type(even) { background: #000; }
 
 .planner-days {
+  /* Use the same foreground with or without the site's table theme. */
+  color: #e4e4e4;
   table-layout: fixed;
   width: 100%;
   margin: .65rem 0 0;

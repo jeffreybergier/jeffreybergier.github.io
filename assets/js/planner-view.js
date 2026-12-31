@@ -101,6 +101,10 @@ const PlannerView = (() => {
     return day.toISOString().slice(0, 10);
   }
 
+  function calendarWindow(today) {
+    return { first: shiftDate(today, -6), last: shiftDate(today, 21) };
+  }
+
   function eventTime(event) {
     if (event.end_date_exclusive) {
       const finalDay = lastAllDay(event);
@@ -202,8 +206,7 @@ const PlannerView = (() => {
     }
     for (const entries of bySlot.values()) entries.sort((a, b) =>
       compare(a.starts_at_utc ?? '\uffff', b.starts_at_utc ?? '\uffff') || (a.id ?? 0) - (b.id ?? 0));
-    const first = shiftDate(today, -6);
-    const last = shiftDate(today, 14);
+    const { first, last } = calendarWindow(today);
     const eventsByDate = groupEvents(snapshot.events, first);
     const panel = node('section', null, 'planner-panel');
     panel.append(node('h2', '一日の予定'), node('p', '日本時間 (JST)', 'planner-meta'));
@@ -305,7 +308,7 @@ const PlannerView = (() => {
     output.append(renderDailyPlan(snapshot, today, node), tasks);
   }
 
-  return { readPlanner, groupEvents, sortTodos, renderPlanner };
+  return { readPlanner, groupEvents, sortTodos, calendarWindow, renderPlanner };
 })();
 
 // The browser loads this as a deferred script; Node uses the same code in tests.

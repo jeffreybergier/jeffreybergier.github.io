@@ -282,6 +282,26 @@ test('planning entries share notes with the event list and multiple dinners expa
   assert.match(text(second), /みそ汁/);
 });
 
+test('daily plan warns on unconfirmed prep from today onward without warning on empty planning cells', () => {
+  const output = document.createElement('div');
+  const events = [
+    { id: 1, date: '2027-01-03', kind: 'meal_planning', title: 'Past prep', confirmed: 0 },
+    { id: 2, date: '2027-01-04', kind: 'meal_planning', title: 'Chop cabbage', confirmed: 0 },
+    { id: 3, date: '2027-01-04', kind: 'meal_planning', title: 'Buy eggs', confirmed: 1 },
+    { id: 4, date: '2027-01-05', kind: 'meal_planning', title: 'Make pickles', confirmed: 0 },
+  ];
+  view().renderPlanner(output, { events, todos: [] }, new Date('2027-01-04T04:00:00Z'), document);
+  const cells = flatten(output).filter(n => n.tag === 'tbody').map(n => n.children[0].children[3]);
+  const states = cell => cell.children.map(item => [
+    item.children[0].textContent, item.className.includes('planner-slot-warning'), item.children[1]?.textContent,
+  ]);
+  assert.deepEqual(states(cells[5]), [['Past prep', false, '未確定']]);
+  assert.deepEqual(states(cells[6]), [['Chop cabbage', true, '未確定'], ['Buy eggs', false, undefined]]);
+  assert.deepEqual(states(cells[7]), [['Make pickles', true, '未確定']]);
+  assert.equal(cells[8].textContent, '—');
+  assert.equal(cells[8].className, '');
+});
+
 test('calendar notes keep recipe URLs clickable without swallowing punctuation or interpreting HTML', () => {
   const output = document.createElement('div');
   const urls = ['https://example.com/daikon', 'https://example.com/onion?size=1&unit=whole'];

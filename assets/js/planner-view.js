@@ -226,14 +226,14 @@ const PlannerView = (() => {
       heading.scope = 'rowgroup';
       row.append(heading);
       const notes = dayNotes(date, node);
+      const currentOrFuture = date >= today;
       for (const slot of slotLabels.keys()) {
         const entries = bySlot.get(`${date}/${slot}`) || [];
         const optional = slot === 'meal_planning';
-        const warn = date >= today && !optional;
-        const cell = node('td', null, !entries.length && warn ? 'planner-slot-warning' : '');
+        const cell = node('td', null, !entries.length && currentOrFuture && !optional ? 'planner-slot-warning' : '');
         if (!entries.length) cell.textContent = optional ? '—' : '未定';
         for (const plan of entries) {
-          const item = node('div', null, warn && !plan.confirmed ? 'planner-slot-item planner-slot-warning' : 'planner-slot-item');
+          const item = node('div', null, currentOrFuture && !plan.confirmed ? 'planner-slot-item planner-slot-warning' : 'planner-slot-item');
           const time = eventTime(plan);
           const label = time ? `${time} · ${plan.title}` : plan.title;
           item.append(notes.control(plan, label));
